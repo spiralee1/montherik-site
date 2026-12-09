@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration Montherik</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .tableau { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  .tableau th, .tableau td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+  .tableau th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); font-weight: 700; }
+  .tableau tr.inactive td { background: var(--rouge-clair); }
+  .defileur { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .onglets { display: flex; gap: 4px; margin-bottom: 14px; border-bottom: 1px solid var(--bord); }
+  .onglets button {
+    background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 12px;
+    font: inherit; font-size: .9rem; font-weight: 600; color: var(--encre-douce); cursor: pointer;
+  }
+  .onglets button.actif { color: var(--vert); border-bottom-color: var(--vert); }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partner</a>
+    <span class="pousse badge">Administration</span>
+  </div>
+</header>
+
+<main class="enveloppe" style="padding-bottom:26px" id="principal">
+  <div class="carte marge-haut-2 etroit">
+    <h1 style="font-size:1.2rem">Administration Montherik</h1>
+    <p class="doux">Espace réservé à Montherik. Les partenaires n’y ont aucun accès.</p>
+    <form id="form-connexion">
+      <div class="champ">
+        <label for="mot">Mot de passe d’administration</label>
+        <input id="mot" type="password" autocomplete="current-password" required>
+        <div class="aide">Il correspond à la variable d’environnement <code>MP_ADMIN</code> du serveur.</div>
+      </div>
+      <button class="bouton bouton-large" type="submit">Entrer</button>
+    </form>
+    <div class="erreur cache" id="erreur-connexion" style="margin-top:10px"></div>
+  </div>
+</main>
+
+<script type="module">
+import { adminListe, adminActiver, adminOffres, adminMajOffres, toast, echapper, prix } from '/api-client.js';
+
+const $ = (s) => document.querySelector(s);
+let MOT = '';
+
+$('#form-connexion').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  MOT = $('#mot').value;
+  try {
+    await adminListe(MOT);
+    sessionStorage.setItem('mp_admin', MOT);
+    dessiner();
+  } catch (e) {
+    const z = $('#erreur-connexion');
+    z.textContent = e.corps?.message || e.message;
+    z.classList.remove('cache');
+  }
+});
+
+/* une session déjà ouverte se rouvre toute seule */
+const dejaLa = sessionStorage.getItem('mp_admin');
+if (dejaLa) {
+  MOT = dejaLa;
+  adminListe(MOT).then(dessiner).catch(() => sessionStorage.removeItem('mp_admin'));
+}
+
+async function dessiner() {
+  const [{ vitrines }, { offres }] = await Promise.all([adminListe(MOT), adminOffres(MOT)]);
+  $('#principal').innerHTML = `
+    <h1 class="marge-haut-2" style="font-size:1.3rem">Administration Montherik</h1>
+    <div class="onglets">
+      <button class="actif" data-onglet="vitrines">Vitrines (${vitrines.length})</button>
+      <button data-onglet="offres">Offres et téléchargement</button>
+    </div>
+
+    <div id="onglet-vitrines">
+      <div class="carte defileur">
+        ${vitrines.length === 0 ? '<p class="muet" style="margin:0">Aucune vitrine pour le moment.</p>' : `
+        <table class="tableau">
+          <thead><tr><th>Marque</th><th>Partenaire</th><th>Code</th><th>Pays</th><th>WhatsApp</th><th>Moyens</th><th>État</th><th></th></tr></thead>
+          <tbody>
+            ${vitrines.map((v) => `
+              <tr class="${v.active ? '' : 'inactive'}" data-id="${v.id}">
+                <td><a href="/p/${echapper(v.slug)}" target="_blank" rel="noopener">${echapper(v.marque)}</a><div class="doux">${echapper(v.slug)}</div></td>
+                <td>${echapper(v.representant)}</td>
+                <td><code>${echapper(v.code)}</code>
+                  ${v.codeActif ? '' : '<div><span class="badge badge-rouge">code désactivé</span></div>'}</td>
+                <td>${echapper(v.pays)}</td>
+                <td>${echapper(v.whatsapp)}</td>
+                <td>${v.moyens}</td>
+                <td>${v.active ? '<span class="badge badge-vert">active</span>' : '<span class="badge badge-rouge">désactivée</span>'}</td>
+                <td>
+                  <button class="bouton bouton-petit ${v.active ? 'bouton-danger' : ''}" data-basculer="${v.id}" data-actif="${v.active}">
+                    ${v.active ? 'Désactiver' : 'Réactiver'}</button>
+                  <button class="bouton bouton-petit bouton-clair" style="margin-top:4px" data-code="${v.id}" data-codeactif="${v.codeActif}" data-valeur="${echapper(v.code)}">
+                    ${v.codeActif ? 'Gérer le code' : 'Code : réactiver'}</button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>`}
+      </div>
+      <p class="doux marge-haut">Désactiver une vitrine la rend inaccessible au public. Le code partenaire reste
+      dans l’application PharmaCaisse : c’est le registre qui garde la trace de qui l’a présentée.</p>
+    </div>
+
+    <div id="onglet-offres" class="cache">
+      <div class="carte">
+        <h2 style="font-size:1.02rem">Informations commerciales officielles</h2>
+        <p class="doux">Ces informations remplacent celles affichées sur toutes les vitrines. Un partenaire ne peut pas les modifier.</p>
+        <form id="form-offres">
+          <div class="champ">
+            <label>Tarif standard (dollars)</label>
+            <div class="ligne">
+              <input id="std-mensuel" type="number" step="0.01" min="0" value="${offres.prixStandard?.mensuel ?? 19.99}" placeholder="19.99">
+              <input id="std-annuel" type="number" step="0.01" min="0" value="${offres.prixStandard?.annuel ?? 199.99}" placeholder="199.99">
+            </div>
+            <div class="aide">Mensuel puis annuel. C'est le prix barré sur les vitrines.</div>
+          </div>
+          <div class="champ">
+            <label>Tarif partenaire (dollars)</label>
+            <div class="ligne">
+              <input id="part-mensuel" type="number" step="0.01" min="0" value="${offres.prixPartenaire?.mensuel ?? 14.99}" placeholder="14.99">
+              <input id="part-annuel" type="number" step="0.01" min="0" value="${offres.prixPartenaire?.annuel ?? 149.99}" placeholder="149.99">
+            </div>
+            <div class="aide">Mensuel puis annuel. L'économie affichée est la différence entre les deux grilles.</div>
+          </div>
+          <div class="champ">
+            <label>Offre de lancement</label>
+            <div class="ligne">
+              <input id="lancement-prix" type="number" step="0.01" min="0" value="${offres.offreLancement?.prix ?? 99.99}" placeholder="99.99">
+              <input id="lancement-mois" type="number" min="1" value="${offres.offreLancement?.mois ?? 12}" placeholder="12">
+              <input id="lancement-limite" type="number" min="1" value="${offres.offreLancement?.limite ?? 20}" placeholder="20">
+            </div>
+            <div class="aide">Prix, nombre de mois, nombre d'officines. Laisser le prix à 0 ou décocher ci-dessous retire l'offre.</div>
+            <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:600">
+              <input id="lancement-actif" type="checkbox" ${offres.offreLancement?.actif === false ? '' : 'checked'} style="width:auto">
+              Afficher l'offre de lancement
+            </label>
+          </div>
+          <div class="champ">
+            <label>Formules annoncées (ancienne présentation)</label>
+            <div id="tarifs">
+              ${offres.tarifs.map((t, i) => `
+                <div class="ligne" style="margin-bottom:8px" data-tarif="${i}">
+                  <input data-t="libelle" value="${echapper(t.libelle)}" placeholder="Libellé">
+                  <div class="ligne">
+                    <input data-t="prix" type="number" step="0.01" value="${t.prix}" placeholder="Prix">
+                    <input data-t="devise" value="${echapper(t.devise)}" placeholder="USD" maxlength="4">
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="champ">
+            <label for="lien">Lien officiel de téléchargement</label>
+            <input id="lien" value="${echapper(offres.lienTelechargement || '')}" placeholder="https://…">
+            <div class="aide">Laissez vide tant que l’adresse n’est pas certaine : la vitrine écrira alors « lien non renseigné » plutôt que d’afficher une adresse inventée. Vérifiez-la avant de la changer, elle s’affiche sur toutes les vitrines.</div>
+          </div>
+          <div class="champ">
+            <label for="site-montherik">Adresse du site Montherik</label>
+            <input id="site-montherik" value="${echapper(offres.siteMontherik || '')}" placeholder="https://…">
+            <div class="aide">Le lien « Ouvrir le site Montherik » posé sur chaque vitrine.</div>
+          </div>
+          <div class="champ">
+            <label for="essai">Durée de l’essai gratuit (jours)</label>
+            <input id="essai" type="number" min="0" max="365" value="${Number(offres.essaiJours ?? 30)}">
+            <div class="aide">Annoncée sur les vitrines. 30 jours par défaut.</div>
+          </div>
+          <div class="champ">
+            <label for="commission">Part du partenaire (%)</label>
+            <input id="commission" type="number" min="0" max="100" value="${offres.commissionPartenaire}">
+            <div class="aide">Le complément (${100 - offres.commissionPartenaire} %) revient à Montherik.</div>
+          </div>
+          <button class="bouton" type="submit">Mettre à jour les offres</button>
+        </form>
+      </div>
+      <div class="carte">
+        <h3 style="font-size:.95rem">Ce que voit une vitrine aujourd’hui</h3>
+        <div class="tarifs" style="margin-top:8px">
+          ${offres.tarifs.map((t) => `<div class="tarif"><div class="libelle">${echapper(t.libelle)}</div>
+            <div class="prix">${prix(t.prix, t.devise)}</div></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('[data-onglet]').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('[data-onglet]').forEach((x) => x.classList.toggle('actif', x === b));
+      $('#onglet-vitrines').classList.toggle('cache', b.dataset.onglet !== 'vitrines');
+      $('#onglet-offres').classList.toggle('cache', b.dataset.onglet !== 'offres');
+    };
+  });
+
+  document.querySelectorAll('[data-basculer]').forEach((b) => {
+    b.onclick = async () => {
+      const actif = b.dataset.actif === 'true';
+      b.disabled = true;
+      try {
+        await adminActiver(MOT, b.dataset.basculer, !actif);
+        toast(actif ? 'Vitrine désactivée.' : 'Vitrine réactivée.');
+        dessiner();
+      } catch (e) {
+        toast(e.corps?.message || 'Échec.');
+        b.disabled = false;
+      }
+    };
+  });
+
+  document.querySelectorAll('[data-code]').forEach((b) => {
+    b.onclick = async () => {
+      const id = b.dataset.code;
+      const actif = b.dataset.codeactif === 'true';
+      const choix = prompt(
+        `Code actuel : ${b.dataset.valeur}\n\n` +
+        'Tapez un nouveau code pour le remplacer, ou laissez vide pour seulement changer son état.',
+        ''
+      );
+      if (choix === null) return;
+      const corps = {};
+      if (choix.trim()) {
+        corps.code = choix.trim().toUpperCase();
+      } else {
+        corps.actif = !actif;
+      }
+      try {
+        const r = await fetch(`/api/admin/vitrines/${id}/code`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-admin': MOT },
+          body: JSON.stringify(corps)
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.message || 'Échec.');
+        toast('Code mis à jour.');
+        dessiner();
+      } catch (e) {
+        toast(e.message);
+      }
+    };
+  });
+
+  $('#form-offres').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const tarifs = [...document.querySelectorAll('[data-tarif]')].map((z) => ({
+      libelle: z.querySelector('[data-t=libelle]').value,
+      prix: Number(z.querySelector('[data-t=prix]').value),
+      devise: z.querySelector('[data-t=devise]').value.toUpperCase(),
+      mois: 1
+    }));
+    try {
+      await adminMajOffres(MOT, {
+        tarifs,
+        lienTelechargement: $('#lien').value.trim(),
+        prixStandard: {
+          mensuel: Number($('#std-mensuel').value),
+          annuel: Number($('#std-annuel').value)
+        },
+        prixPartenaire: {
+          mensuel: Number($('#part-mensuel').value),
+          annuel: Number($('#part-annuel').value)
+        },
+        offreLancement: {
+          actif: $('#lancement-actif').checked,
+          prix: Number($('#lancement-prix').value),
+          mois: Number($('#lancement-mois').value),
+          limite: Number($('#lancement-limite').value)
+        },
+        siteMontherik: $('#site-montherik').value.trim(),
+        essaiJours: Number($('#essai').value),
+        commissionPartenaire: Number($('#commission').value)
+      });
+      toast('Offres mises à jour.');
+      dessiner();
+    } catch (e) {
+      toast(e.corps?.message || 'Échec.');
+    }
+  };
+}
+</script>
+</body>
+</html>

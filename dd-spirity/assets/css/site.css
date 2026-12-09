@@ -1,0 +1,1203 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   MONTHERIK SOFTWARE — feuille de style du site officiel
+   ──────────────────────────────────────────────────────────────────────────────
+   Direction : « AZUR ». Le site est CLAIR.
+
+     · Le blanc n'est pas un fond vide : c'est une matière. Il occupe la page par
+       grandes surfaces, séparées par des filets d'un dixième de millimètre et
+       par des compositions qui débordent volontairement de la grille.
+     · Le bleu ciel est la couleur identitaire. Il apparaît en dégradés très
+       progressifs, en halos, en arcs, en aplats doux — jamais en aplat criard.
+     · Le noir ne sert qu'au contraste : le texte, quelques filets, une ombre.
+
+   Deux voix typographiques, et rien d'autre :
+     · INSTRUMENT SERIF — les grandes phrases, italique pour ce qui engage ;
+     · INSTRUMENT SANS  — la lecture, et les étiquettes en petites capitales
+                          espacées (aucune police technique : le site n'est pas
+                          une console).
+
+   Aucune ressource extérieure, aucune bibliothèque, aucun mouvement gratuit :
+   tout le mouvement est en transform / opacity / clip-path et suit une seule
+   courbe, et il s'arrête net si le système demande moins d'animation.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────── les caractères ─────────────────────────── */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;
+  src:url(../typo/InstrumentSerif-Regular.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;
+  src:url(../typo/InstrumentSerif-Italic.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;
+  src:url(../typo/InstrumentSans-400.woff2) format('woff2')}
+
+/* ─────────────────────────── les mesures ─────────────────────────── */
+:root{
+  /* matières */
+  --blanc:#FFFFFF;
+  --nuage:#F5FAFD;
+  --azur-50:#EDF6FC;
+  --azur-100:#DCEEF9;
+  --azur-200:#BFE1F3;
+  --azur-300:#96CEEC;
+  --azur-400:#63B5E3;
+  --azur:#3FA0D8;
+  --azur-600:#1F7FB4;
+  --azur-700:#15638F;
+  --azur-900:#0A3E58;
+  --encre:#0C1A24;
+
+  /* encres de texte */
+  --texte:#16242E;
+  --texte-doux:#4E6273;
+  --texte-pale:#8698A6;
+
+  /* filets */
+  --filet:rgba(12,26,36,.10);
+  --filet-fort:rgba(12,26,36,.22);
+  --filet-azur:rgba(63,160,216,.28);
+
+  /* voix */
+  --voix:'Instrument Serif',Charter,'Iowan Old Style',Georgia,serif;
+  --lecture:'Instrument Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+
+  /* échelle typographique fluide */
+  --t-immense:clamp(44px,7.2vw,116px);
+  --t-grand:clamp(34px,4.6vw,72px);
+  --t-titre:clamp(28px,3.4vw,50px);
+  --t-sous:clamp(23px,2.6vw,36px);
+  --t-chapo:clamp(18px,1.7vw,24px);
+  --t-corps:clamp(15.5px,1.02vw,17.5px);
+  --t-etiquette:11px;
+
+  /* rythme */
+  --e1:8px;--e2:16px;--e3:26px;--e4:44px;--e5:72px;--e6:112px;--e7:168px;
+  --marge:clamp(20px,5vw,84px);
+  --page:1560px;
+  --barre:76px;
+
+  /* mouvement : une seule courbe */
+  --sortie:cubic-bezier(.19,1,.22,1);
+  --douce:cubic-bezier(.4,0,.2,1);
+
+  /* l'ombre unique du site : très large, très douce, bleutée */
+  --ombre:0 48px 110px -40px rgba(10,62,88,.30), 0 12px 34px -18px rgba(10,62,88,.18);
+  --ombre-douce:0 30px 70px -40px rgba(10,62,88,.22);
+}
+
+/* ─────────────────────────── socle ─────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* le défilement doux est posé sur html SEULEMENT après chargement (JS), pour ne pas
+   transformer :root en boîte défilante — ce qui fausse les observateurs d'intersection » */
+html.defilement-doux{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--blanc);color:var(--texte);
+  font-family:var(--lecture);font-size:var(--t-corps);line-height:1.66;
+  font-weight:400;letter-spacing:-.004em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+/* le grain du papier, presque invisible : il empêche les dégradés de « bander » */
+body::after{
+  content:'';position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--azur-200);color:var(--encre)}
+:focus-visible{outline:2px solid var(--azur-600);outline-offset:4px;border-radius:2px}
+
+/* ─────────────────────────── la barre ─────────────────────────── */
+.barre{
+  position:fixed;inset:0 0 auto;z-index:60;height:var(--barre);
+  display:flex;align-items:center;gap:clamp(14px,3vw,52px);
+  padding-inline:var(--marge);color:var(--texte);
+  transition:background .55s var(--sortie),box-shadow .5s,border-color .5s,height .45s var(--sortie);
+  border-bottom:1px solid transparent;
+}
+.barre--posee{
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border-color:var(--filet);height:64px;
+}
+.marque{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.marque__sceau{width:34px;height:34px;flex:0 0 auto;transition:transform .9s var(--sortie)}
+.marque:hover .marque__sceau{transform:rotate(-14deg) scale(1.04)}
+.marque__mot{font-family:var(--voix);font-size:27px;line-height:.94;letter-spacing:-.015em}
+.marque__mot i{font-style:normal;color:var(--azur)}
+.marque__sous{display:block;font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--texte-pale);margin-top:4px}
+
+.barre__nav{display:flex;align-items:center;gap:clamp(12px,2vw,32px);margin-left:auto;white-space:nowrap}
+.barre__lien{position:relative;font-size:13.5px;letter-spacing:.01em;color:var(--texte-doux);
+  padding-block:5px;transition:color .3s}
+.barre__lien::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--azur);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--sortie)}
+.barre__lien:hover,.barre__lien[aria-current]{color:var(--encre)}
+.barre__lien:hover::after,.barre__lien[aria-current]::after{transform:scaleX(1)}
+
+.barre__appel{
+  display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;
+  font-size:13.5px;color:var(--encre);padding:11px 20px;border-radius:999px;
+  background:var(--azur-50);border:1px solid var(--filet-azur);
+  transition:background .4s var(--sortie),color .4s,transform .4s var(--sortie),border-color .4s;
+}
+.barre__appel svg{width:14px;height:14px;transition:transform .45s var(--sortie)}
+.barre__appel:hover{background:var(--azur);color:#fff;border-color:var(--azur);transform:translateY(-1px)}
+.barre__appel:hover svg{transform:translateX(4px)}
+
+.burger{display:none;width:44px;height:44px;position:relative;margin-left:6px}
+.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:var(--encre);
+  transition:transform .5s var(--sortie),opacity .3s}
+.burger i:nth-child(1){top:18px}
+.burger i:nth-child(2){top:25px}
+body.menu-ouvert .burger i:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+body.menu-ouvert .burger i:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+
+/* le menu de téléphone : du blanc, une typographie large, une lisière d'azur */
+.panneau{
+  position:fixed;inset:0;z-index:59;background:var(--blanc);
+  padding:calc(var(--barre) + 40px) var(--marge) 40px;
+  display:grid;align-content:center;
+  clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--sortie);
+}
+body.menu-ouvert .panneau{clip-path:inset(0 0 0 0)}
+.panneau a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+  padding:20px 0;border-bottom:1px solid var(--filet);
+  font-family:var(--voix);font-size:clamp(28px,8vw,44px);line-height:1;
+  opacity:0;transform:translateY(22px);transition:opacity .5s,transform .7s var(--sortie)}
+body.menu-ouvert .panneau a{opacity:1;transform:none}
+.panneau a small{font-family:var(--lecture);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--azur-600)}
+.panneau__pied{margin-top:38px;font-size:12.5px;line-height:2;color:var(--texte-doux)}
+
+/* ─────────────────────────── les outils d'écriture ─────────────────────────── */
+.voix{font-family:var(--voix);font-weight:400;letter-spacing:-.012em}
+.voix i{font-style:italic;color:var(--azur-600)}
+.etiquette{display:inline-flex;align-items:center;gap:12px;font-size:var(--t-etiquette);
+  letter-spacing:.3em;text-transform:uppercase;color:var(--azur-600)}
+.etiquette::before{content:'';width:28px;height:1px;background:currentColor;opacity:.6;flex:0 0 auto}
+.chapo{font-size:var(--t-chapo);line-height:1.48;color:var(--texte-doux);max-width:46ch;text-wrap:pretty}
+.corps p{color:var(--texte-doux);max-width:62ch}
+.corps p + p{margin-top:16px}
+.corps strong{color:var(--encre);font-weight:400}
+.filet{height:1px;background:var(--filet);border:0;margin:0}
+
+/* les boutons : deux formes, jamais trois */
+.bouton{
+  display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;
+  font-size:14px;letter-spacing:.01em;position:relative;overflow:hidden;
+  transition:transform .45s var(--sortie),background .4s,color .4s,border-color .4s,box-shadow .5s;
+}
+.bouton svg{width:15px;height:15px;flex:0 0 auto;transition:transform .45s var(--sortie)}
+.bouton:hover{transform:translateY(-2px)}
+.bouton:hover svg{transform:translateX(4px)}
+.bouton--plein{background:var(--azur);color:#fff;box-shadow:0 18px 34px -16px rgba(31,127,180,.6)}
+.bouton--plein:hover{background:var(--azur-600);box-shadow:0 24px 44px -18px rgba(31,127,180,.7)}
+.bouton--ligne{border:1px solid var(--filet-fort);color:var(--encre)}
+.bouton--ligne:hover{border-color:var(--encre);background:var(--nuage)}
+.bouton--blanc{background:#fff;color:var(--azur-700);border:1px solid rgba(255,255,255,.6)}
+.bouton--blanc:hover{background:var(--blanc);box-shadow:0 20px 40px -18px rgba(10,62,88,.4)}
+.bouton--attente{background:var(--azur-50);color:var(--texte-pale);border:1px solid var(--filet);
+  cursor:not-allowed}
+.bouton--attente:hover{transform:none}
+
+.lien-fleche{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--azur-700);
+  border-bottom:1px solid var(--filet-azur);padding-bottom:4px;
+  transition:gap .45s var(--sortie),border-color .4s}
+.lien-fleche:hover{gap:18px;border-color:var(--azur)}
+.lien-fleche svg{width:14px;height:14px}
+
+/* ─────────────────────────── 1. L'ENTRÉE ─────────────────────────── */
+.entree{
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:calc(var(--barre) + clamp(18px,3.4vh,44px)) var(--marge) clamp(26px,3.4vh,44px);
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  background:
+    radial-gradient(120% 90% at 78% -10%,var(--azur-100) 0%,rgba(220,238,249,0) 58%),
+    radial-gradient(90% 80% at 6% 108%,var(--azur-50) 0%,rgba(237,246,252,0) 60%),
+    var(--blanc);
+}
+/* la grille de composition : six colonnes, presque invisibles */
+.entree__grille{position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(to right,rgba(63,160,216,.10) 1px,transparent 1px);
+  background-size:calc(100% / 6) 100%}
+/* les halos : deux disques flous qui respirent */
+.halo{position:absolute;border-radius:50%;z-index:-1;pointer-events:none;
+  filter:blur(46px);will-change:transform}
+.halo--a{width:44vw;height:44vw;max-width:640px;max-height:640px;right:-9vw;top:-14vh;
+  background:radial-gradient(circle at 40% 40%,rgba(99,181,227,.55),rgba(220,238,249,0) 68%)}
+.halo--b{width:30vw;height:30vw;max-width:420px;max-height:420px;left:-6vw;bottom:2vh;
+  background:radial-gradient(circle at 50% 50%,rgba(150,206,236,.5),rgba(237,246,252,0) 70%)}
+
+.entree__page{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:clamp(30px,4.4vw,72px);align-items:center;width:100%;max-width:var(--page);margin-inline:auto}
+
+.entree__dire{max-width:min(100%,48ch);position:relative;z-index:2}
+.entree__titre{font-family:var(--voix);font-size:var(--t-immense);line-height:.92;
+  letter-spacing:-.03em;margin-top:20px;max-width:15ch;overflow-wrap:break-word;hyphens:none}
+.entree__titre .l2{display:block;font-style:italic;color:var(--azur-600);padding-left:.04em}
+.entree__texte{margin-top:clamp(16px,2.4vh,24px);font-size:var(--t-chapo);line-height:1.52;
+  color:var(--texte-doux);max-width:42ch}
+.entree__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3.4vh,36px)}
+
+/* le cadre du film : une plaque blanche posée sur la composition, inclinée de 2° */
+/* le cadre doit porter une LARGEUR : en « shrink-to-fit » avec un aspect-ratio et aucune
+   largeur définie, il se réduisait à rien (le même piège que sur téléphone). » */
+.cadre-film{position:relative;perspective:1200px;width:100%;max-width:520px;justify-self:end}
+.cadre-film__plaque{
+  position:relative;border-radius:26px;background:var(--blanc);padding:12px;
+  box-shadow:var(--ombre);transform:rotate(-1.4deg);
+  transition:transform 1s var(--sortie),box-shadow 1s var(--sortie);
+}
+.cadre-film:hover .cadre-film__plaque{transform:rotate(0deg) translateY(-4px)}
+.cadre-film__interieur{position:relative;border-radius:18px;overflow:hidden;background:var(--azur-50);
+  aspect-ratio:16/11}
+.cadre-film video,.cadre-film img{width:100%;height:100%;object-fit:cover;display:block}
+/* l'emplacement réservé : une composition, pas un trou */
+.emplacement{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(16px,2vw,26px);color:var(--azur-900);
+  background:
+    radial-gradient(120% 90% at 20% 10%,#EAF6FD 0%,rgba(234,246,253,0) 62%),
+    linear-gradient(160deg,var(--azur-100),var(--azur-200) 62%,var(--azur-300))}
+.emplacement__arc{position:absolute;border:1px solid rgba(255,255,255,.7);border-radius:50%;
+  pointer-events:none}
+.emplacement__arc--1{width:150%;height:150%;left:-32%;top:-38%}
+.emplacement__arc--2{width:108%;height:108%;left:-6%;top:6%;border-color:rgba(255,255,255,.45)}
+.emplacement__sphere{position:absolute;right:-14%;bottom:-16%;width:62%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#FFFFFF 0%,#CFEAF8 34%,#7FC4E6 74%,#3F9FD6 100%);
+  box-shadow:inset -18px -22px 50px rgba(10,62,88,.18), 0 30px 60px -20px rgba(10,62,88,.35);
+  animation:flotter 14s var(--douce) infinite}
+@keyframes flotter{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-14px,-18px,0) scale(1.02)}
+}
+.emplacement__haut,.emplacement__bas{position:relative;z-index:1}
+.emplacement__haut{display:flex;justify-content:flex-end;gap:12px}
+.emplacement__titre{font-family:var(--voix);font-size:clamp(20px,2.1vw,29px);line-height:1.04;
+  max-width:14ch;color:var(--azur-900)}
+.emplacement__note{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(10,62,88,.62);text-align:right;line-height:1.9}
+.emplacement__bas{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(10,62,88,.66)}
+/* quand un film est réellement fourni, l'emplacement disparaît */
+.cadre-film.avec-film .emplacement{display:none}
+
+/* la petite fiche posée sur le coin du cadre */
+/* la petite fiche est posée sur le bord gauche du cadre, à mi-hauteur : elle ne
+   recouvre ni l'étiquette du film ni son titre. » */
+.fiche-flottante{
+  position:absolute;left:-22px;top:-22px;transform:none;z-index:3;background:var(--blanc);
+  border-radius:16px;padding:14px 18px;box-shadow:var(--ombre-douce);
+  border:1px solid var(--filet);transition:transform .8s var(--sortie)}
+.cadre-film:hover .fiche-flottante{transform:translateY(-3px)}
+.fiche-flottante b{display:block;font-family:var(--voix);font-size:19px;line-height:1.1}
+.fiche-flottante span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--texte-pale);margin-top:5px}
+
+/* le pied de l'entrée : trois repères alignés sur la grille */
+.entree__bas{position:relative;max-width:var(--page);margin:clamp(22px,3.6vh,40px) auto 0;width:100%;
+  display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--filet);padding-top:18px}
+.entree__reperes{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--texte-pale)}
+.entree__reperes b{color:var(--texte);font-weight:400;letter-spacing:.02em;text-transform:none;font-size:13.5px}
+.defiler{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--azur-600)}
+.defiler i{display:block;width:1px;height:32px;background:linear-gradient(to bottom,var(--azur),transparent);
+  animation:descendre 2.8s var(--douce) infinite}
+@keyframes descendre{0%{transform:scaleY(.15);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(.15);transform-origin:bottom}}
+
+/* ─────────────────────────── 2. une section éditoriale ─────────────────────────── */
+/* une section EST le conteneur observé : elle ne doit pas créer de contexte qui la
+   sortirait du champ de l'observateur » */
+.section{position:relative;padding-block:clamp(72px,11vw,164px)}
+.section__page{max-width:var(--page);margin-inline:auto;padding-inline:var(--marge)}
+.section--nuage{background:var(--nuage)}
+.section--azur{
+  background:
+    radial-gradient(90% 120% at 88% 0%,var(--azur-200) 0%,rgba(191,225,243,0) 58%),
+    linear-gradient(168deg,var(--azur-50) 0%,var(--azur-100) 46%,var(--azur-200) 100%);
+  color:var(--azur-900);
+}
+.section--azur .chapo,.section--azur .corps p{color:rgba(10,62,88,.78)}
+.section--azur .etiquette{color:var(--azur-700)}
+.section--azur .voix i{color:var(--azur-700)}
+
+/* identité : colonne étroite + grande colonne, décalées (asymétrie assumée) */
+.identite{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);
+  gap:clamp(26px,5vw,90px);align-items:start}
+.identite__marge{position:sticky;top:calc(var(--barre) + 30px)}
+.identite__faits{margin-top:28px;border-top:1px solid var(--filet)}
+.identite__fait{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid var(--filet)}
+.identite__fait dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--texte-pale)}
+.identite__fait dd{font-size:15.5px;color:var(--encre)}
+.identite__dit{font-family:var(--voix);font-size:var(--t-grand);line-height:1.02;letter-spacing:-.03em;
+  text-wrap:balance}
+.identite__texte{margin-top:clamp(24px,3vw,38px);columns:2;column-gap:clamp(26px,3.4vw,54px)}
+.identite__texte p{color:var(--texte-doux);font-size:15.8px;line-height:1.72;break-inside:avoid;
+  margin-bottom:16px}
+.identite__texte p strong{color:var(--encre);font-weight:400}
+
+/* vision : une grande phrase seule, avec une composition abstraite derrière */
+.vision{position:relative;overflow:hidden}
+.vision__dit{font-family:var(--voix);font-size:var(--t-grand);line-height:.98;letter-spacing:-.03em;
+  max-width:24ch;text-wrap:balance}
+.vision__texte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);
+  margin-top:clamp(34px,5vw,64px);position:relative;z-index:1}
+.vision__texte p{font-size:15.4px;line-height:1.68;color:rgba(10,62,88,.8)}
+.vision__texte h2{font-size:22px;letter-spacing:-.01em;color:var(--azur-900);margin-bottom:10px;
+  font-weight:400;font-family:var(--voix);line-height:1.15}
+/* l'anneau : un cercle d'azur qui déborde de la section */
+.anneau{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.75);pointer-events:none}
+.anneau--a{width:min(70vw,760px);aspect-ratio:1;right:-16vw;top:-20%;}
+.anneau--b{width:min(48vw,520px);aspect-ratio:1;right:-6vw;top:6%;border-color:rgba(255,255,255,.5)}
+.anneau--c{width:min(30vw,320px);aspect-ratio:1;right:8vw;top:30%;border-color:rgba(255,255,255,.35)}
+
+/* approche : une liste de principes, deux colonnes, filets qui se tracent */
+.approche{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 clamp(28px,5vw,80px)}
+.principe{position:relative;padding:clamp(20px,2.4vw,30px) 0;border-top:1px solid var(--filet)}
+.principe__trait{position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--azur);
+  transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--sortie)}
+.principe.vu .principe__trait{transform:scaleX(1)}
+.principe h3{font-family:var(--voix);font-size:clamp(21px,2.1vw,28px);line-height:1.1;
+  letter-spacing:-.02em}
+.principe p{margin-top:10px;font-size:15.2px;line-height:1.66;color:var(--texte-doux);max-width:44ch}
+
+/* univers technologique : une composition discrète, deux entrées seulement */
+.univers{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:clamp(26px,4vw,72px);
+  align-items:center}
+.univers__liste{margin-top:0}
+.univers__entree{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:clamp(14px,2vw,24px);align-items:center;padding:clamp(18px,2.2vw,26px) 0;
+  border-top:1px solid var(--filet);transition:padding-left .55s var(--sortie)}
+.univers__entree:last-child{border-bottom:1px solid var(--filet)}
+.univers__entree:hover{padding-left:10px}
+.univers__logo{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:0 0 auto;
+  box-shadow:0 10px 24px -12px rgba(10,62,88,.4)}
+.univers__logo--dd{display:grid;place-items:center;background:#fff;box-shadow:none;
+  border:1px solid var(--filet)}
+.univers__logo--dd svg{width:32px;height:32px}
+.univers__nom{font-family:var(--voix);font-size:clamp(21px,2vw,27px);line-height:1.05}
+.univers__quoi{font-size:13.6px;color:var(--texte-doux);margin-top:4px}
+.univers__fleche{width:34px;height:34px;border-radius:50%;border:1px solid var(--filet);
+  display:grid;place-items:center;color:var(--azur-600);transition:background .4s,color .4s,transform .5s var(--sortie)}
+.univers__entree:hover .univers__fleche{background:var(--azur);color:#fff;border-color:var(--azur);transform:translateX(3px)}
+.univers__fleche svg{width:14px;height:14px}
+
+/* ─────────────────────────── 3. la porte de contact ─────────────────────────── */
+.porte{position:relative;overflow:hidden;background:var(--azur-900);color:#EAF6FD;
+  padding-block:clamp(64px,8vw,116px) clamp(52px,6vw,84px)}
+.porte::before{content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(80% 90% at 82% 8%,rgba(99,181,227,.5),transparent 58%),
+    radial-gradient(60% 70% at 8% 96%,rgba(63,160,216,.35),transparent 62%)}
+.porte > .section__page{position:relative}
+.porte__page{position:relative;max-width:var(--page);margin-inline:auto;padding-inline:var(--marge);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(26px,4vw,64px);
+  align-items:center}
+.porte__dit{font-family:var(--voix);font-size:var(--t-titre);line-height:1;letter-spacing:-.03em;
+  max-width:22ch;text-wrap:balance}
+.porte__dit i{font-style:italic;color:var(--azur-200)}
+.porte__texte{margin-top:20px;color:rgba(234,246,253,.76);max-width:46ch;font-size:16px}
+.porte__actions{display:flex;flex-wrap:wrap;gap:12px}
+.porte__coordonnees{margin-top:clamp(30px,4vw,52px);padding-top:22px;border-top:1px solid rgba(234,246,253,.2);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);position:relative}
+.porte__bloc dt{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(234,246,253,.55);
+  margin-bottom:8px}
+.porte__bloc dd{font-size:15.4px;color:#EAF6FD}
+.porte__bloc a:hover{color:var(--azur-200)}
+
+/* ─────────────────────────── 4. le pied ─────────────────────────── */
+.pied{background:var(--blanc);padding:26px var(--marge) 22px;border-top:1px solid var(--filet);
+  font-size:12px;color:var(--texte-pale)}
+.pied__inner{max-width:var(--page);margin-inline:auto;display:flex;flex-wrap:wrap;gap:12px 28px;
+  align-items:center;justify-content:space-between}
+.pied a{transition:color .3s}
+.pied a:hover{color:var(--azur-700)}
+.pied__liens{display:flex;flex-wrap:wrap;gap:18px}
+
+/* ─────────────────────────── 5. PAGES PRODUIT ─────────────────────────── */
+.produit-entree{position:relative;overflow:hidden;padding:calc(var(--barre) + clamp(28px,6vh,70px)) var(--marge)
+  clamp(44px,7vh,86px);background:var(--blanc)}
+.produit-entree__page{position:relative;max-width:var(--page);margin-inline:auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(28px,4.4vw,80px);
+  align-items:center}
+.produit-entree__fil{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;
+  color:var(--texte-pale);margin-bottom:clamp(20px,3vw,34px)}
+.produit-entree__fil a:hover{color:var(--azur-700)}
+.produit-entree__marque{display:flex;align-items:center;gap:16px}
+.produit-entree__logo{width:clamp(48px,5vw,68px);height:auto;border-radius:14px;
+  box-shadow:0 16px 34px -16px rgba(10,62,88,.45)}
+.produit-entree h1{font-family:var(--voix);font-size:var(--t-immense);line-height:.86;
+  letter-spacing:-.04em;margin-top:clamp(14px,2vw,22px)}
+.produit-entree h1 i{font-style:italic;color:var(--azur-600)}
+.produit-entree__sous{margin-top:clamp(16px,2.4vw,26px);font-size:var(--t-chapo);line-height:1.5;
+  color:var(--texte-doux);max-width:46ch}
+.produit-entree__specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:clamp(20px,2.6vw,30px);
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--texte-pale)}
+.produit-entree__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3vw,32px)}
+.produit-entree__vue{position:relative;border-radius:22px;overflow:hidden;
+  background:radial-gradient(120% 100% at 24% 0%,var(--azur-50) 0%,var(--azur-100) 52%,var(--azur-200) 100%);
+  box-shadow:var(--ombre);border:1px solid rgba(255,255,255,.7)}
+.produit-entree__vue img{width:100%;height:auto}
+.produit-entree__vue::after{content:'';position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);border-radius:22px}
+
+.bloc{padding-block:clamp(56px,8vw,116px)}
+.bloc__page{max-width:var(--page);margin-inline:auto;padding-inline:var(--marge)}
+.bloc--nuage{background:var(--nuage)}
+.bloc__titre{font-family:var(--voix);font-size:var(--t-titre);line-height:1.02;letter-spacing:-.028em;
+  max-width:24ch;text-wrap:balance}
+.bloc__titre i{font-style:italic;color:var(--azur-600)}
+
+/* les captures : deux par ligne, cadre net, légende en pied */
+.captures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);
+  margin-top:clamp(28px,4vw,46px)}
+.capture{position:relative;border-radius:16px;overflow:hidden;background:var(--blanc);
+  border:1px solid var(--filet);box-shadow:var(--ombre-douce);
+  transition:transform .8s var(--sortie),box-shadow .8s var(--sortie)}
+.capture:hover{transform:translateY(-5px);box-shadow:var(--ombre)}
+.capture img{width:100%;height:auto;display:block;transition:transform 1.2s var(--sortie)}
+.capture:hover img{transform:scale(1.02)}
+.capture__legende{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;
+  border-top:1px solid var(--filet);font-size:11.5px;color:var(--texte-doux)}
+.capture__legende span:last-child{color:var(--texte-pale)}
+
+/* les fonctions d'un logiciel : un registre de lignes, sans numéro */
+.fonctions{margin-top:clamp(26px,3.6vw,44px)}
+.fonction{display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);
+  padding:clamp(18px,2.2vw,28px) 0;border-top:1px solid var(--filet);align-items:baseline}
+.fonction:last-child{border-bottom:1px solid var(--filet)}
+.fonction h3{font-family:var(--voix);font-size:clamp(20px,2vw,26px);line-height:1.1;letter-spacing:-.02em}
+.fonction p{font-size:15.2px;line-height:1.66;color:var(--texte-doux);max-width:62ch}
+
+/* le téléchargement */
+.tele{margin-top:clamp(22px,3vw,34px);border-top:1px solid var(--filet-fort)}
+.tele__item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,44px);
+  align-items:center;padding:clamp(20px,2.6vw,30px) 0;border-bottom:1px solid var(--filet)}
+.tele__nom{font-family:var(--voix);font-size:clamp(20px,2.1vw,27px);line-height:1.1}
+.tele__dit{font-size:14.4px;color:var(--texte-doux);margin-top:8px;max-width:56ch;line-height:1.6}
+.tele__pied{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--texte-pale)}
+.tele__pied code{font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--texte-doux);
+  background:var(--azur-50);padding:2px 6px;border-radius:4px;word-break:break-all}
+.tele__action{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.jauge-etat{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--texte-pale)}
+.jauge-etat i{width:7px;height:7px;border-radius:50%;background:var(--azur-200)}
+.jauge-etat--pret{color:var(--azur-700)}
+.jauge-etat--pret i{background:var(--azur)}
+
+/* côté suivant / précédent */
+.suite{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  margin-top:clamp(34px,4.4vw,56px);padding-top:26px;border-top:1px solid var(--filet)}
+.suite__lien{display:flex;align-items:center;gap:14px;font-family:var(--voix);font-size:clamp(20px,2.2vw,28px)}
+.suite__lien small{display:block;font-family:var(--lecture);font-size:10.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--texte-pale);margin-bottom:4px}
+.suite__lien svg{width:20px;height:20px;transition:transform .5s var(--sortie)}
+.suite__lien:hover svg{transform:translateX(6px)}
+
+/* ─────────────────────────── 6. PAGES SIMPLES ─────────────────────────── */
+.simple{max-width:1180px;margin-inline:auto;padding:calc(var(--barre) + clamp(40px,8vw,96px)) var(--marge)
+  clamp(56px,8vw,110px);overflow:hidden;position:relative}
+.simple__titre{font-family:var(--voix);font-size:var(--t-grand);line-height:.96;letter-spacing:-.032em;
+  max-width:20ch;text-wrap:balance}
+.simple__titre i{font-style:italic;color:var(--azur-600)}
+.simple__chapo{margin-top:24px;font-size:var(--t-chapo);line-height:1.5;color:var(--texte-doux);max-width:50ch}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,72px);margin-top:clamp(34px,5vw,60px)}
+.coord{display:grid;gap:0;border-top:1px solid var(--filet-fort)}
+.coord__ligne{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1fr);gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--filet)}
+.coord__ligne dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--texte-pale);padding-top:4px}
+.coord__ligne dd{font-size:16px;color:var(--encre)}
+.coord__ligne dd small{display:block;font-size:13px;color:var(--texte-pale);margin-top:5px;line-height:1.5}
+
+.prose{max-width:74ch;margin-top:clamp(28px,4vw,48px);color:var(--texte-doux);font-size:15.8px;line-height:1.72}
+.prose h2{font-family:var(--voix);font-size:clamp(22px,2.4vw,30px);line-height:1.1;color:var(--encre);
+  margin-top:clamp(30px,4vw,48px);letter-spacing:-.02em}
+.prose h2:first-child{margin-top:0}
+.prose p,.prose li{margin-top:14px}
+.prose strong{color:var(--encre);font-weight:400}
+.prose ul{list-style:none}
+.prose li{position:relative;padding-left:20px}
+.prose li::before{content:'';position:absolute;left:2px;top:.72em;width:7px;height:1px;background:var(--azur)}
+/* le tableau des mentions doit pouvoir se replier sur téléphone (il débordait de 3 px) */
+.prose table{width:100%;max-width:100%;border-collapse:collapse;margin-top:18px;font-size:14.6px;
+  table-layout:fixed}
+.prose td{overflow-wrap:anywhere}
+.prose th,.prose td{text-align:left;padding:11px 0;border-bottom:1px solid var(--filet);vertical-align:top}
+.prose th{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--texte-pale);
+  font-weight:400;padding-right:16px;white-space:nowrap}
+.prose code{font-size:13px;background:var(--azur-50);padding:2px 6px;border-radius:4px}
+
+/* ─────────────────────────── 7. LE MOUVEMENT ─────────────────────────── */
+[data-monter]{opacity:0;transform:translateY(26px);
+  transition:opacity .95s var(--douce),transform 1.15s var(--sortie);transition-delay:var(--retard,0ms)}
+[data-monter].vu{opacity:1;transform:none}
+[data-ligne]{clip-path:inset(0 0 96% 0);transition:clip-path 1.25s var(--sortie);transition-delay:var(--retard,0ms)}
+[data-ligne].vu{clip-path:inset(0 0 -6% 0)}
+[data-trait]{transform:scaleX(.01);transform-origin:left;transition:transform 1.25s var(--sortie);
+  transition-delay:var(--retard,0ms)}
+[data-trait].vu{transform:scaleX(1)}
+
+/* le volet de page : un balayage d'azur */
+#volet{position:fixed;inset:0;z-index:120;pointer-events:none;
+  background:linear-gradient(160deg,var(--azur-100),var(--azur-200) 60%,var(--azur-300));
+  transform:scaleY(0);transform-origin:bottom;transition:transform .66s var(--sortie)}
+#volet.actif{transform:scaleY(1);transform-origin:top}
+#volet::after{content:'Montherik';position:absolute;inset:auto 0 34px;text-align:center;
+  font-family:var(--voix);font-size:15px;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(10,62,88,.5);opacity:0;transition:opacity .3s}
+#volet.actif::after{opacity:1}
+
+/* un fil de progression, deux pixels, en haut */
+#fil{position:fixed;top:0;left:0;height:2px;width:0;z-index:70;
+  background:linear-gradient(to right,var(--azur-400),var(--azur-600));transition:width .1s linear}
+
+
+/* ── le récit d'une vente / d'une journée : des lignes datées, pas des cartes ── */
+.scene-jour__liste{margin-top:clamp(26px,4vw,44px);border-top:1px solid var(--filet)}
+.scene-jour{display:grid;grid-template-columns:74px minmax(0,1fr);gap:clamp(16px,3vw,44px);
+  padding:clamp(20px,2.6vw,32px) 0;border-bottom:1px solid var(--filet)}
+.scene-jour__heure{font-family:var(--voix);font-size:clamp(26px,2.6vw,38px);line-height:1;
+  color:var(--azur-200);letter-spacing:-.02em;padding-top:2px}
+.scene-jour h3{font-family:var(--voix);font-size:clamp(20px,2.1vw,28px);line-height:1.12;
+  letter-spacing:-.02em}
+.scene-jour p{margin-top:10px;font-size:15.4px;line-height:1.68;color:var(--texte-doux);max-width:64ch}
+.scene-jour p em{font-style:normal;color:var(--azur-700)}
+.scene-jour__note{margin-top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--azur-600)}
+@media (max-width:560px){ .scene-jour{grid-template-columns:44px minmax(0,1fr)} }
+.produit-entree__sous strong{font-weight:400;color:var(--encre)}
+
+/* ─────────────────────────── 8. L'ADAPTATION ─────────────────────────── */
+@media (max-width:1180px){
+  .entree__page{grid-template-columns:minmax(0,1fr)}
+  .entree__dire{max-width:none}
+  /* sur une colonne, le cadre du film doit garder sa largeur : sans cela il se
+     réduisait à la taille de sa fiche flottante (24 px). » */
+  .cadre-film{max-width:520px;width:100%;margin-inline:auto}
+  .identite{grid-template-columns:minmax(0,1fr)}
+  .identite__marge{position:static}
+  .identite__texte{columns:1}
+  .vision__texte{grid-template-columns:minmax(0,1fr);gap:26px}
+  .approche{grid-template-columns:minmax(0,1fr)}
+  .univers{grid-template-columns:minmax(0,1fr)}
+  .produit-entree__page{grid-template-columns:minmax(0,1fr)}
+  .porte__page{grid-template-columns:minmax(0,1fr);align-items:start}
+  .deux{grid-template-columns:minmax(0,1fr)}
+  .captures{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:920px){
+  :root{--barre:64px}
+  .barre__nav{display:none}
+  .barre__appel{display:none}
+  .burger{display:block;margin-left:auto}
+  .entree{min-height:auto;padding-bottom:clamp(40px,7vh,70px)}
+  .entree__titre{font-size:clamp(42px,12vw,74px)}
+  .emplacement__sphere{width:56%}
+  /* sur téléphone, la fiche quitte le cadre et se pose dessous, à droite : elle ne
+     recouvre plus le titre de l'emplacement. » */
+  .fiche-flottante{position:relative;left:auto;right:auto;top:auto;transform:none;
+    margin:10px 0 0 auto;width:max-content}
+  .cadre-film:hover .fiche-flottante{transform:none}
+  .porte__coordonnees{grid-template-columns:minmax(0,1fr)}
+  .tele__item{grid-template-columns:minmax(0,1fr)}
+  .tele__action{justify-content:flex-start}
+  .fonction{grid-template-columns:minmax(0,1fr);gap:10px}
+  .coord__ligne{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media (max-width:560px){
+  .entree__titre{font-size:clamp(38px,13.5vw,62px)}
+  .bouton{width:100%;justify-content:center}
+  .entree__actions .bouton{width:100%}
+  .cadre-film__plaque{transform:none}
+}
+
+/* les appareils sans survol */
+@media (hover:none){
+  .cadre-film:hover .cadre-film__plaque{transform:rotate(-1.4deg)}
+  .capture:hover{transform:none}
+  .univers__entree:hover{padding-left:0}
+}
+
+/* la préférence système : tout arrive, sans mouvement */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  [data-monter],[data-ligne],[data-trait]{opacity:1 !important;transform:none !important;clip-path:none !important}
+  .emplacement__sphere,.defiler i{animation:none}
+  #volet{display:none}
+}
+
+/* l'impression : une page propre, en noir sur blanc */
+@media print{
+  .barre,.panneau,#volet,#fil,.defiler,.cadre-film,#curseur,#curseur-anneau{display:none !important}
+  body{background:#fff;color:#000}
+  body::after{display:none}
+  .entree{min-height:auto;padding-top:24px}
+  a[href^="http"]::after{content:' (' attr(href) ')';font-size:10px;color:#555}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   LES BANDES D'AZUR  (demande du client, séance du 12/11)
+   ──────────────────────────────────────────────────────────────────────────────
+   « Je recommande de mettre la totalité du texte du site sur des arrière-plans
+     similaires, avec de petits décors derrière. »
+
+   Toutes les sections de texte sont donc posées sur une même famille de fonds :
+   un dégradé d'azur très clair qui glisse, et des décors discrets — deux arcs,
+   un halo, une trame de points — dessinés en CSS, jamais en image.
+   Quatre intensités, du plus clair au plus profond, pour donner du rythme à la
+   lecture sans jamais sortir de l'identité. Le texte reste noir sur clair :
+   le contraste ne descend jamais sous 7:1.
+   ══════════════════════════════════════════════════════════════════════════════ */
+.bande { position:relative; overflow:hidden; isolation:isolate; }
+.bande > * { position:relative; z-index:2; }
+/* les décors : des cercles d'azur qui débordent, et une trame de points très fine */
+.bande__decor { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.bande__arc { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,.8); }
+.bande__arc--1 { width:min(78vw,860px); aspect-ratio:1; right:-20vw; top:-30%; }
+.bande__arc--2 { width:min(52vw,560px); aspect-ratio:1; right:-8vw; top:-6%; border-color:rgba(255,255,255,.55); }
+.bande__arc--3 { width:min(34vw,360px); aspect-ratio:1; left:-10vw; bottom:-24%; border-color:rgba(255,255,255,.45); }
+.bande__halo { position:absolute; width:min(64vw,700px); aspect-ratio:1; border-radius:50%;
+  filter:blur(14px); opacity:.55; }
+.bande__halo--a { right:-14vw; top:-26%; background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 68%); }
+.bande__halo--b { left:-16vw; bottom:-30%; background:radial-gradient(circle,rgba(150,206,236,.5),rgba(150,206,236,0) 70%); }
+/* la trame de points : quatre pixels espacés de 22, opacité 4 % */
+.bande__points { position:absolute; inset:0; opacity:.5;
+  background-image:radial-gradient(rgba(31,127,180,.16) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 70% at 30% 40%, #000, transparent 78%);
+  mask-image:radial-gradient(70% 70% at 30% 40%, #000, transparent 78%); }
+
+/* ── les quatre intensités ── */
+.bande--1 {
+  background:
+    radial-gradient(90% 120% at 86% 0%, rgba(191,225,243,.55) 0%, rgba(191,225,243,0) 56%),
+    linear-gradient(174deg, #FFFFFF 0%, var(--azur-50) 54%, var(--azur-100) 100%);
+  color: var(--texte);
+}
+.bande--2 {
+  background:
+    radial-gradient(80% 110% at 12% 4%, rgba(214,238,250,.9) 0%, rgba(214,238,250,0) 60%),
+    linear-gradient(168deg, var(--azur-50) 0%, var(--azur-100) 52%, #CFE7F6 100%);
+  color: var(--texte);
+}
+.bande--3 {
+  background:
+    radial-gradient(88% 116% at 88% 0%, var(--azur-200) 0%, rgba(191,225,243,0) 58%),
+    linear-gradient(166deg, var(--azur-50) 0%, var(--azur-100) 44%, var(--azur-200) 100%);
+  color: var(--azur-900);
+}
+.bande--4 {
+  background:
+    radial-gradient(80% 90% at 82% 8%, rgba(99,181,227,.5) 0%, rgba(99,181,227,0) 58%),
+    radial-gradient(60% 70% at 6% 96%, rgba(63,160,216,.34) 0%, rgba(63,160,216,0) 62%),
+    linear-gradient(168deg, #0C4E6E 0%, var(--azur-900) 62%, #07344A 100%);
+  color: #EAF6FD;
+}
+.bande--4 .chapo, .bande--4 p { color: rgba(234,246,253,.8); }
+.bande--4 .etiquette { color: var(--azur-200); }
+.bande--4 .voix i { color: var(--azur-200); }
+.bande--3 .chapo, .bande--3 .corps p { color: rgba(10,62,88,.8); }
+.bande--3 .etiquette { color: var(--azur-700); }
+
+/* le filet de séparation entre deux bandes : une ligne d'azur pâle, jamais un blanc */
+.bande + .bande { border-top:1px solid rgba(63,160,216,.14); }
+
+/* ── le titre-phare : la phrase qui ouvre chaque section ──
+   Une seule phrase, en serif, italique sur la seconde moitié, avec un filet d'azur
+   au-dessus. C'est le rythme du site.
+   Attention : `ch` se mesure à la taille de police de l'élément — poser 26ch sur le
+   conteneur (17 px) donnait une colonne de 240 px, d'où des titres hauts comme des
+   tours. La mesure va donc sur la PHRASE, à sa taille. » */
+.phare { max-width:none; }
+.phare__dit { font-family:var(--voix); font-size:clamp(30px,5.2vw,74px); line-height:.98;
+  letter-spacing:-.032em; text-wrap:balance; max-width:18ch; }
+.phare .etiquette { display:flex; }
+.phare__dit i { font-style:italic; color:var(--azur-600); }
+.bande--4 .phare__dit i { color:var(--azur-200); }
+.phare__filet { width:58px; height:2px; background:var(--azur); opacity:.7; margin-bottom:clamp(18px,2.6vw,28px); }
+.bande--4 .phare__filet { background:var(--azur-200); }
+
+/* ── les quatre principes, SANS numérotation (le client y tient) ──
+   Un filet, un mot, une phrase. L'ordre est donné par la lecture, pas par un chiffre. » */
+.principes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(28px,5vw,80px);
+  margin-top:clamp(26px,4vw,46px); }
+.principe { position:relative; padding:clamp(20px,2.4vw,30px) 0; border-top:1px solid rgba(63,160,216,.28); }
+.principe__trait { position:absolute; left:0; right:0; top:-1px; height:1px; background:var(--azur);
+  transform:scaleX(.01); transform-origin:left; transition:transform 1.3s var(--sortie); }
+.principe.vu .principe__trait { transform:scaleX(1); }
+.principe h3 { font-family:var(--voix); font-size:clamp(22px,2.2vw,30px); line-height:1.08; letter-spacing:-.02em; }
+.principe p { margin-top:10px; font-size:15.4px; line-height:1.66; max-width:44ch; }
+
+/* ── les créations : deux entrées discrètes, jamais un catalogue ── */
+.creations { margin-top:clamp(26px,4vw,44px); }
+.creation { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:clamp(14px,2.4vw,26px);
+  align-items:center; padding:clamp(18px,2.4vw,28px) 0; border-top:1px solid rgba(63,160,216,.26);
+  transition:padding-left .55s var(--sortie); }
+.creation:last-child { border-bottom:1px solid rgba(63,160,216,.26); }
+.creation:hover { padding-left:10px; }
+.creation__logo { width:48px; height:48px; border-radius:12px; object-fit:cover; flex:0 0 auto;
+  box-shadow:0 12px 26px -14px rgba(10,62,88,.45); }
+.creation__logo--dd { display:grid; place-items:center; background:#fff; box-shadow:none; border:1px solid rgba(63,160,216,.3); }
+.creation__logo--dd svg { width:32px; height:32px; }
+.creation__nom { display:block; font-family:var(--voix); font-size:clamp(22px,2.1vw,29px);
+  line-height:1.05; margin-top:2px }
+.creation__quoi { font-size:13.8px; margin-top:4px; color:rgba(10,62,88,.72); }
+.creation__fleche { width:36px; height:36px; border-radius:50%; border:1px solid rgba(63,160,216,.34);
+  display:grid; place-items:center; color:var(--azur-700); transition:background .4s,color .4s,transform .5s var(--sortie); }
+.creation:hover .creation__fleche { background:var(--azur); color:#fff; border-color:var(--azur); transform:translateX(3px); }
+.creation__fleche svg { width:14px; height:14px; }
+
+/* ── la porte de contact, en azur profond ── */
+.porte__coordonnees a { color:#fff; border-bottom:1px solid rgba(255,255,255,.4); }
+.porte__coordonnees a:hover { border-color:#fff; }
+.porte__bloc .wa { display:inline-flex; align-items:center; gap:8px; }
+.porte__bloc .wa svg { width:15px; height:15px; opacity:.85; }
+
+@media (max-width:900px) {
+  .principes { grid-template-columns:minmax(0,1fr); }
+  .phare__dit { font-size:clamp(28px,8.6vw,48px); }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   LES PAGES PRODUIT v3  — la maquette d'abord
+   ──────────────────────────────────────────────────────────────────────────────
+   Décisions (séance du 12/11) :
+     · la MAQUETTE passe avant le texte : un iMac vu de trois quarts avec la
+       douchette sur son support (PharmaCaisse POS), une fenêtre macOS (D.D- Spirity) ;
+     · le texte dit d'abord QUEL PROBLÈME c'est, et pour qui — le terminal de
+       vente des pharmacies, pas « un logiciel de gestion commerciale » ;
+     · les captures ne sont plus une liste d'images nues : chacune est posée
+       dans une fenêtre de bureau, avec sa barre de titre et ses trois feux.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.produit-tete { display:grid; grid-template-columns:minmax(0,1fr); gap:0; max-width:min(100%,900px) }
+.produit-fil { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:12px;
+  color:var(--texte-pale); margin-bottom:clamp(18px,2.6vw,28px) }
+.produit-fil a:hover { color:var(--azur-700) }
+/* l'étiquette « terminal de vente · pharmacie » se cassait sur trois lignes à côté du
+   logo : on lui laisse la largeur, elle reste sur une ligne. » */
+.produit-marque { display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap }
+.produit-marque .etiquette { white-space:nowrap }
+.produit-marque img { width:56px; height:56px; border-radius:14px; object-fit:cover;
+  box-shadow:0 14px 30px -14px rgba(10,62,88,.5) }
+.produit-marque > span[style] { width:56px; display:grid; place-items:center }
+.produit-marque svg { width:44px; height:44px }
+.produit-marque__embleme { width:56px; height:56px; display:grid; place-items:center; flex:0 0 auto;
+  background:#fff; border-radius:14px; border:1px solid rgba(63,160,216,.3);
+  box-shadow:0 14px 30px -14px rgba(10,62,88,.4) }
+.produit-nom { font-family:var(--voix); font-size:clamp(46px,7.6vw,110px); line-height:.84;
+  letter-spacing:-.042em; color:var(--encre) }
+.produit-nom i { font-style:italic; color:var(--azur-600) }
+.produit-accroche { margin-top:clamp(18px,2.6vw,28px); font-size:clamp(17px,1.6vw,22px);
+  line-height:1.5; color:var(--texte-doux); max-width:60ch }
+.produit-accroche strong { color:var(--encre); font-weight:600 }
+.produit-accroche b { color:var(--encre); font-weight:400 }
+.produit-puces { display:flex; flex-wrap:wrap; gap:8px; margin-top:clamp(16px,2.2vw,24px) }
+.produit-puces span { font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--azur-700); background:rgba(255,255,255,.7); border:1px solid rgba(63,160,216,.3);
+  padding:7px 12px; border-radius:999px }
+.produit-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(20px,2.8vw,30px) }
+
+/* la maquette : elle déborde de la page, comme une photo de produit posée sur le papier */
+.maquette { position:relative; max-width:var(--page); margin:clamp(20px,3vw,40px) auto 0;
+  padding-inline:var(--marge) }
+/* la plaque : la scène a son propre fond clair ; sans bord elle se fond dans la page.
+   Un liseré d'azur très pâle et une ombre douce la posent, comme une planche imprimée. » */
+.maquette picture { display:block; border-radius:clamp(10px,1.4vw,18px); overflow:hidden;
+  box-shadow:0 0 0 1px rgba(63,160,216,.22), 0 46px 90px -56px rgba(10,62,88,.5), 0 10px 26px -18px rgba(10,62,88,.28) }
+/* la scène est déjà composée avec son propre fond : on ne met ni ombre lourde ni rayon,
+   on la laisse affleurer le bord de la page. » */
+.maquette img { width:100%; height:auto; display:block; border-radius:clamp(10px,1.4vw,18px);
+  box-shadow:0 40px 90px -60px rgba(10,62,88,.35) }
+@media (min-width:1100px) {
+  /* la maquette déborde légèrement des marges : c'est ce qui la fait sortir de l'écran */
+  .maquette { max-width:calc(var(--page) + 60px); padding-inline:clamp(8px,1.6vw,26px) }
+}
+.maquette__legende { margin-top:14px; font-size:12.5px; color:var(--texte-pale); text-align:center }
+
+/* le problème / la réponse, face à face */
+.probleme { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,64px);
+  margin-top:clamp(28px,4vw,48px) }
+.probleme__col h2 { font-family:var(--voix); font-size:clamp(21px,2.1vw,28px); line-height:1.1;
+  letter-spacing:-.02em; margin-bottom:16px }
+.liste-cout, .liste-reponse { display:grid; gap:0 }
+.liste-cout li, .liste-reponse li { position:relative; padding:13px 0 13px 30px;
+  border-top:1px solid rgba(63,160,216,.24); font-size:15.4px; line-height:1.55;
+  color:var(--texte-doux) }
+.liste-cout li::before { content:'—'; position:absolute; left:0; top:13px; color:#B4443A; font-weight:700 }
+.liste-reponse li::before { content:'✓'; position:absolute; left:0; top:12px; color:var(--azur-600); font-weight:800 }
+.liste-cout li b, .liste-reponse li b { color:var(--encre); font-weight:600 }
+
+/* les quatre gestes : des colonnes de texte, sans numéro */
+.gestes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(18px,2.6vw,34px);
+  margin-top:clamp(28px,4vw,46px) }
+.geste { position:relative; padding-top:22px; border-top:1px solid rgba(63,160,216,.34) }
+.geste__n { position:absolute; left:0; top:-5px; width:9px; height:9px; border-radius:50%;
+  background:var(--azur); box-shadow:0 0 0 4px rgba(63,160,216,.18) }
+.geste h3 { font-family:var(--voix); font-size:clamp(18px,1.9vw,24px); line-height:1.12;
+  letter-spacing:-.015em }
+.geste p { margin-top:9px; font-size:14.6px; line-height:1.62; color:var(--texte-doux) }
+.geste__note { margin-top:10px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--azur-700) }
+
+/* les captures dans des fenêtres de bureau */
+.fenetres { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,40px);
+  margin-top:clamp(28px,4vw,46px) }
+.fenetre-mac { position:relative; border-radius:12px; overflow:hidden; background:#0B1E28;
+  box-shadow:0 40px 80px -46px rgba(10,62,88,.5), 0 0 0 1px rgba(63,160,216,.16);
+  transition:transform .7s var(--sortie),box-shadow .7s var(--sortie) }
+.fenetre-mac:hover { transform:translateY(-5px); box-shadow:0 54px 100px -46px rgba(10,62,88,.6), 0 0 0 1px rgba(63,160,216,.3) }
+.fenetre-mac__barre { display:flex; align-items:center; gap:7px; height:30px; padding:0 12px;
+  background:linear-gradient(180deg,#F6F9FB,#E7EEF3); border-bottom:1px solid rgba(10,62,88,.12) }
+.fenetre-mac__barre i { width:9px; height:9px; border-radius:50%; background:#D6DEE5 }
+.fenetre-mac__barre i:nth-child(1) { background:#FF5F57 }
+.fenetre-mac__barre i:nth-child(2) { background:#FEBC2E }
+.fenetre-mac__barre i:nth-child(3) { background:#28C840 }
+.fenetre-mac__barre span { flex:1; text-align:center; font-size:11px; color:#4E6273; letter-spacing:.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.fenetre-mac img { width:100%; height:auto; display:block }
+.fenetre-mac figcaption { padding:10px 14px 12px; font-size:12.5px; color:var(--texte-doux);
+  background:#fff; border-top:1px solid rgba(10,62,88,.08) }
+
+@media (max-width:1180px) {
+  .gestes { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:900px) {
+  .probleme { grid-template-columns:minmax(0,1fr) }
+  .gestes { grid-template-columns:minmax(0,1fr) }
+  .fenetres { grid-template-columns:minmax(0,1fr) }
+  .maquette { padding-inline:14px }
+}
+
+/* ── les créations de l'accueil : une VRAIE vignette de la maquette, pas un logo seul ── */
+.creation { grid-template-columns:minmax(0,190px) minmax(0,1fr) auto; gap:clamp(16px,2.4vw,30px);
+  padding:clamp(16px,2.2vw,26px) 0; align-items:center }
+.creation__vignette { display:block; border-radius:12px; overflow:hidden; background:var(--azur-50);
+  box-shadow:0 20px 40px -24px rgba(10,62,88,.5), 0 0 0 1px rgba(63,160,216,.18);
+  transition:transform .6s var(--sortie) }
+.creation:hover .creation__vignette { transform:translateY(-3px) }
+.creation__vignette img { width:100%; height:auto; display:block }
+.creation__corps { display:block; min-width:0 }
+.creation__genre { display:block; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--azur-700); margin-bottom:7px }
+.creation__quoi { font-size:13.6px; margin-top:6px; color:rgba(10,62,88,.74); max-width:52ch;
+  line-height:1.55 }
+@media (max-width:760px) {
+  .creation { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"v f" "c c"; row-gap:12px }
+  .creation__vignette { grid-area:v; max-width:220px }
+  .creation__fleche { grid-area:f }
+  .creation__corps { grid-area:c }
+}
+
+/* ── la maquette produit : l'image + la liste de ce qu'elle montre ── */
+.maquette picture { display:block }
+.maquette__pied { display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:10px 22px; margin-top:16px; text-align:center }
+.maquette__legende { font-size:13px; color:var(--texte-doux); margin:0 }
+.maquette__legende b { color:var(--encre); font-weight:600 }
+.maquette__liste { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 8px; list-style:none }
+.maquette__liste li { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--azur-700);
+  background:rgba(255,255,255,.72); border:1px solid rgba(63,160,216,.28); padding:6px 11px; border-radius:999px }
+@media (max-width:760px) {
+  .maquette__pied { gap:8px }
+  .maquette__liste li { font-size:10px; padding:5px 9px }
+}
+
+/* ── l'apparition des maquettes : une seule fois, discrète ──
+   Le client demande « des animations discrètes à l'apparition, sans effets excessifs ».
+   On monte de 24 px avec une mise au point progressive, et c'est tout. » */
+.maquette {
+  opacity:0; transform:translateY(24px) scale(.994);
+  filter:blur(6px) saturate(.94);
+  transition:opacity 1.15s var(--sortie), transform 1.25s var(--sortie),
+             filter 1.35s var(--sortie);
+  transition-delay:120ms;
+}
+.maquette.vu { opacity:1; transform:none; filter:none }
+@media (prefers-reduced-motion:reduce) {
+  .maquette { opacity:1 !important; transform:none !important; filter:none !important }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LA VERSION DE TERRAIN — le téléphone (page dd-spirity-terrain.html)
+   ──────────────────────────────────────────────────────────────────────────
+   Le client : « La personne qui lit doit comprendre que le poste est livré
+   avec une application Android qui permet une large mobilité. » D'où :
+     · le téléphone CADRÉ dans son châssis (`.appareil`), avec son reflet — la
+       capture est une capture, pas une illustration ;
+     · la rangée de captures défilante (`.telephones`), qui se lit comme une
+       planche : chaque écran porte son nom et ce qu'il fait ;
+     · les périphériques POS (`.peripheriques`) : dessinés au trait, légendés,
+       avec ce qu'ils changent au comptoir — pas des icônes décoratives.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* le téléphone : châssis sombre, dalle, reflet */
+.appareil {
+  position:relative; display:block; width:min(300px,100%); margin-inline:auto;
+  padding:11px; border-radius:34px;
+  background:linear-gradient(150deg,#2C3439,#151C21 54%,#0A1014);
+  box-shadow:0 40px 70px -40px rgba(6,20,31,.75), 0 0 0 1px rgba(0,0,0,.35),
+             inset 0 1px 0 rgba(255,255,255,.18);
+}
+.appareil::before {           /* l'encoche */
+  content:""; position:absolute; left:50%; transform:translateX(-50%); top:17px;
+  width:74px; height:7px; border-radius:5px; background:#05090C;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.08); z-index:2;
+}
+.appareil__ecran { position:relative; border-radius:24px; overflow:hidden; background:#06141F;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06); }
+.appareil__ecran img { display:block; width:100%; height:auto }
+.appareil__reflet { position:absolute; inset:0; pointer-events:none; border-radius:24px;
+  background:linear-gradient(118deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 18%,rgba(255,255,255,0) 42%) }
+
+/* la planche des écrans du téléphone */
+.telephones { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.4vw,30px); margin-top:clamp(26px,3.6vw,44px); align-items:start }
+.telephone-figure { margin:0 }
+.telephone-figure .appareil { width:100%; }
+.telephone-figure figcaption { margin-top:14px; font-size:12.5px; color:var(--texte-doux); line-height:1.5 }
+.telephone-figure figcaption b { display:block; color:var(--encre); font-weight:600; font-size:13.5px;
+  margin-bottom:3px }
+@media (max-width:900px) { .telephones { grid-template-columns:minmax(0,1fr) minmax(0,1fr) } }
+@media (max-width:620px) { .telephones { grid-template-columns:minmax(0,1fr) } }
+
+/* les périphériques du comptoir : dessin au trait + légende */
+.peripheriques { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(20px,3vw,42px); margin-top:clamp(26px,3.6vw,44px) }
+.peripherique { display:grid; grid-template-columns:minmax(0,150px) minmax(0,1fr);
+  gap:clamp(16px,2.2vw,26px); align-items:start; padding-top:20px;
+  border-top:1px solid rgba(63,160,216,.28) }
+.peripherique__dessin { width:100%; height:auto; display:block }
+.peripherique h3 { font-family:var(--voix); font-size:clamp(18px,1.9vw,23px); line-height:1.14;
+  letter-spacing:-.015em }
+.peripherique p { margin-top:8px; font-size:14.4px; line-height:1.6; color:var(--texte-doux) }
+.peripherique p b { color:var(--encre); font-weight:600 }
+.peripherique__note { margin-top:9px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--azur-700) }
+.compatibilite { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px }
+.compatibilite span { font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--azur-700);
+  background:rgba(255,255,255,.72); border:1px solid rgba(63,160,216,.28); padding:6px 11px; border-radius:999px }
+@media (max-width:900px) { .peripheriques { grid-template-columns:minmax(0,1fr) } }
+
+/* le bloc « deux plateformes, un seul prix » */
+.plateformes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(20px,3vw,40px); margin-top:clamp(26px,3.6vw,44px) }
+.plateforme { position:relative; background:rgba(255,255,255,.78); border:1px solid rgba(63,160,216,.22);
+  border-radius:16px; padding:clamp(18px,2.4vw,26px); box-shadow:0 24px 60px -44px rgba(10,62,88,.5) }
+.plateforme__fil { position:absolute; left:clamp(18px,2.4vw,26px); top:0; width:44px; height:2px;
+  background:var(--azur); transform:translateY(-1px) }
+.plateforme h3 { font-family:var(--voix); font-size:clamp(19px,2vw,25px); line-height:1.12; letter-spacing:-.015em }
+.plateforme p { margin-top:9px; font-size:14.4px; line-height:1.6; color:var(--texte-doux) }
+.plateforme ul { margin-top:12px; display:grid; gap:7px; list-style:none }
+.plateforme li { position:relative; padding-left:20px; font-size:13.6px; line-height:1.5; color:var(--texte-doux) }
+.plateforme li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--azur-600); font-weight:800 }
+@media (max-width:900px) { .plateformes { grid-template-columns:minmax(0,1fr) } }
+/* la légende d'un écran de téléphone : un titre de niveau 3, discret */
+.telephone-figure figcaption h3 { display:block; color:var(--encre); font-weight:600; font-size:13.5px;
+  margin-bottom:3px; font-family:var(--voix); letter-spacing:-.01em }
+.telephones__titre { font-family:var(--voix); font-size:clamp(20px,2.2vw,27px); line-height:1.14;
+  letter-spacing:-.02em; margin-top:clamp(26px,3.6vw,44px); color:var(--encre) }
+/* la phrase-phare est un titre de section : même dessin, sémantique juste */
+h2.phare__dit { margin:0 }
+/* la troisième création (le téléphone) : vignette verticale, comme un appareil */
+.creation--terrain .creation__vignette { max-width:132px; margin-inline:auto;
+  border-radius:18px; padding:7px; background:linear-gradient(150deg,#2C3439,#151C21 54%,#0A1014);
+  box-shadow:0 26px 50px -30px rgba(6,20,31,.7), 0 0 0 1px rgba(0,0,0,.3) }
+.creation--terrain .creation__vignette img { border-radius:12px }
+@media (max-width:760px) { .creation--terrain .creation__vignette { max-width:110px } }
+/* la tête de Spirity Terrain : le texte à gauche, le téléphone à droite —
+   c'est une page d'application, le produit doit se voir dès la première seconde */
+.produit-tete--terrain { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  max-width:min(100%,1180px); gap:clamp(24px,4vw,64px); align-items:center }
+.produit-tete--terrain .produit-nom { font-size:clamp(46px,7vw,96px) }
+.produit-tete--terrain .appareil { width:min(280px,100%) }
+@media (max-width:900px) {
+  .produit-tete--terrain { grid-template-columns:minmax(0,1fr) }
+  .produit-tete--terrain .appareil { width:min(240px,80vw) ; margin-inline:auto }
+}
+/* la planche des téléphones : chaque écran est coupé à une hauteur plausible d'écran de
+   téléphone, avec un fondu en bas — on montre le haut de l'écran, pas une bande blanche */
+.telephones .appareil__ecran img { aspect-ratio:393/720; object-fit:cover; object-position:top center }
+.telephones .appareil__ecran::after { content:""; position:absolute; left:0; right:0; bottom:0; height:52px;
+  background:linear-gradient(180deg,rgba(6,20,31,0),rgba(6,20,31,.55)); pointer-events:none; z-index:3 }
+/* sur petit écran, l'étiquette de la marque produit passe à la ligne au lieu de déborder */
+@media (max-width:560px) {
+  .produit-marque { gap:10px }
+  .produit-marque .etiquette { white-space:normal; font-size:9.5px; letter-spacing:.16em; line-height:1.4 }
+  .produit-fil { font-size:11px }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SUR LA BOÎTE : 2D ET 1D (page PharmaCaisse POS)
+   Deux colonnes : le texte explique, la figure montre un VRAI code 2D que le
+   visiteur peut scanner avec son téléphone — c'est la meilleure définition d'un
+   code 2D qu'on puisse donner à un pharmacien.
+   ══════════════════════════════════════════════════════════════════════════ */
+.codes { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);
+  gap:clamp(24px,4vw,56px); align-items:start; margin-top:clamp(28px,4vw,46px);
+  padding-top:clamp(24px,3.4vw,40px); border-top:1px solid rgba(63,160,216,.28) }
+.codes__texte h3 { font-family:var(--voix); font-size:clamp(20px,2.1vw,27px); line-height:1.14;
+  letter-spacing:-.02em; margin-top:12px }
+.codes__texte p { margin-top:11px; font-size:14.4px; line-height:1.6; color:var(--texte-doux) }
+.codes__texte p b { color:var(--encre); font-weight:600 }
+.codes__liste { margin-top:12px; display:grid; gap:10px; list-style:none }
+.codes__liste li { position:relative; padding-left:20px; font-size:14px; line-height:1.58;
+  color:var(--texte-doux) }
+.codes__liste li::before { content:'·'; position:absolute; left:4px; top:0; color:var(--azur);
+  font-weight:800; font-size:18px; line-height:1 }
+.codes__liste li b { color:var(--encre); font-weight:600 }
+.codes__figure { background:rgba(255,255,255,.82); border:1px solid rgba(63,160,216,.22);
+  border-radius:16px; padding:clamp(16px,2.2vw,24px); text-align:center;
+  box-shadow:0 24px 60px -44px rgba(10,62,88,.5) }
+.codes__figure img { width:100%; max-width:220px; height:auto; display:block; margin:0 auto;
+  border-radius:6px }
+.codes__legende { margin-top:12px; font-size:12.5px; line-height:1.5; color:var(--texte-doux) }
+.codes__brut { display:block; margin-top:10px; font-size:11px; line-height:1.6; color:var(--azur-700);
+  background:rgba(63,160,216,.08); border-radius:8px; padding:8px 9px; font-family:ui-monospace,monospace;
+  word-break:break-word; text-align:left }
+.codes__note { margin-top:9px; font-size:10.5px; line-height:1.5; color:var(--texte-pale);
+  text-align:left }
+@media (max-width:900px) { .codes { grid-template-columns:minmax(0,1fr) } }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LES PRIX ET L'ABONNEMENT (pages produit PharmaCaisse POS et D.D- Spirity)
+   ──────────────────────────────────────────────────────────────────────────
+   Trois choses, dans cet ordre, et c'est l'ordre qui compte :
+     1. l'essai — ce qu'on peut faire sans payer un franc ;
+     2. les formules — les montants exacts, sans astérisque caché ;
+     3. comment on paie — DANS LE LOGICIEL, après l'essai. Le site ne prend
+        ni carte, ni Mobile Money : il ne fait que dire la vérité des tarifs.
+   ══════════════════════════════════════════════════════════════════════════ */
+.tarifs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.4vw,28px);
+  margin-top:clamp(26px,3.6vw,42px); align-items:stretch }
+.tarif { position:relative; display:flex; flex-direction:column; background:rgba(255,255,255,.86);
+  border:1px solid rgba(63,160,216,.22); border-radius:16px; padding:clamp(18px,2.2vw,24px);
+  box-shadow:0 24px 60px -46px rgba(10,62,88,.5) }
+.tarif--phare { border-color:rgba(63,160,216,.5); box-shadow:0 30px 70px -44px rgba(10,62,88,.62) }
+.tarif__fil { position:absolute; left:clamp(18px,2.2vw,24px); top:0; width:44px; height:2px;
+  background:var(--azur); transform:translateY(-1px) }
+.tarif__nom { font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--azur-700) }
+.tarif__prix { font-family:var(--voix); font-size:clamp(30px,3.4vw,42px); line-height:1; margin-top:10px;
+  color:var(--encre); letter-spacing:-.02em }
+.tarif__prix small { font-family:var(--sans,inherit); font-size:12.5px; letter-spacing:0; color:var(--texte-poux,#5B6B77) }
+.tarif__dit { margin-top:10px; font-size:13.6px; line-height:1.55; color:var(--texte-doux) }
+.tarif__dit b { color:var(--encre); font-weight:600 }
+.tarif__liste { margin-top:12px; padding-top:12px; border-top:1px solid rgba(63,160,216,.18);
+  display:grid; gap:7px; list-style:none; font-size:13px; line-height:1.45; color:var(--texte-doux) }
+.tarif__liste li { position:relative; padding-left:18px }
+.tarif__liste li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--azur-600); font-weight:800 }
+.tarifs__note { margin-top:clamp(18px,2.6vw,26px); background:rgba(255,255,255,.82);
+  border-left:3px solid var(--azur); border-radius:12px; padding:clamp(14px,2vw,20px) }
+.tarifs__note p { font-size:14.2px; line-height:1.62; color:var(--texte-doux) }
+.tarifs__note p + p { margin-top:10px }
+.tarifs__note b { color:var(--encre); font-weight:600 }
+.tarifs__etapes { margin-top:12px; display:grid; gap:8px; list-style:none; counter-reset:etape }
+.tarifs__etapes li { position:relative; padding-left:26px; font-size:13.6px; line-height:1.5; color:var(--texte-doux) }
+.tarifs__etapes li::before { counter-increment:etape; content:counter(etape); position:absolute; left:0; top:1px;
+  width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:10.5px;
+  font-weight:800; color:#FFF; background:var(--azur) }
+@media (max-width:900px) { .tarifs { grid-template-columns:minmax(0,1fr) } }
+/* la vignette de D.D- Spirity : la maquette du poste Windows est en 3840 × 2200, donc très
+   large ; dans une vignette de 190 px elle devient une bande de 109 px. On la recadre sur la
+   partie utile (l'écran et le comptoir), sans déformer. */
+.creation:not(.creation--terrain) .creation__vignette { aspect-ratio:16/10; display:grid; place-items:center;
+  background:var(--azur-50) }
+.creation:not(.creation--terrain) .creation__vignette img { width:100%; height:100%; object-fit:cover;
+  object-position:center 42% }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LA BIBLIOTHÈQUE ET LE SUIVI DE LOT (page PharmaCaisse POS)
+   ──────────────────────────────────────────────────────────────────────────
+   Le client : « les pharmacies ne peuvent pas comprendre directement ce que
+   peut bien être une bibliothèque dans ce contexte ». D'où une mise en page
+   qui commence par UN GRAND CHIFFRE (8 167) et une phrase au comptoir, puis
+   trois sources numérotées par leur volume, puis les quatre gestes du lot.
+   ══════════════════════════════════════════════════════════════════════════ */
+.biblio { display:grid; grid-template-columns:minmax(0,.42fr) minmax(0,1fr);
+  gap:clamp(22px,3.4vw,46px); align-items:center; margin-top:clamp(26px,3.6vw,42px);
+  background:rgba(255,255,255,.84); border:1px solid rgba(63,160,216,.22); border-radius:18px;
+  padding:clamp(20px,3vw,34px); box-shadow:0 30px 70px -50px rgba(10,62,88,.5) }
+.biblio__chiffre { text-align:center; border-right:1px solid rgba(63,160,216,.20); padding-right:clamp(10px,2vw,24px) }
+.biblio__chiffre b { display:block; font-family:var(--voix); font-weight:400; font-size:clamp(52px,7vw,84px);
+  line-height:.92; letter-spacing:-.03em; color:var(--encre) }
+.biblio__chiffre span { display:block; margin-top:12px; font-size:12px; line-height:1.5; color:var(--texte-doux) }
+.biblio__corps h3 { font-family:var(--voix); font-size:clamp(21px,2.3vw,29px); line-height:1.12;
+  letter-spacing:-.02em; color:var(--encre) }
+.biblio__corps p { margin-top:11px; font-size:14.6px; line-height:1.62; color:var(--texte-doux) }
+.biblio__corps p b { color:var(--encre); font-weight:600 }
+@media (max-width:820px) {
+  .biblio { grid-template-columns:minmax(0,1fr) }
+  .biblio__chiffre { border-right:0; border-bottom:1px solid rgba(63,160,216,.20); padding:0 0 18px }
+}
+
+.sources { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,2.2vw,26px);
+  margin-top:clamp(18px,2.6vw,26px) }
+.source { position:relative; padding-top:18px; border-top:1px solid rgba(63,160,216,.28) }
+.source__n { display:block; font-family:var(--voix); font-size:clamp(26px,3vw,36px); line-height:1;
+  color:var(--azur-700); letter-spacing:-.02em }
+.source h3 { margin-top:8px; font-size:14.4px; font-weight:600; color:var(--encre); line-height:1.3 }
+.source p { margin-top:7px; font-size:13.2px; line-height:1.55; color:var(--texte-doux) }
+.source p b { color:var(--encre); font-weight:600 }
+@media (max-width:900px) { .sources { grid-template-columns:minmax(0,1fr) } }
+
+.lots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.8vw,34px);
+  margin-top:clamp(24px,3.4vw,40px) }
+.lot { position:relative; padding-top:20px; border-top:1px solid rgba(63,160,216,.28) }
+.lot__trait { position:absolute; left:0; top:-1px; width:38px; height:2px; background:var(--azur) }
+.lot h3 { font-family:var(--voix); font-size:clamp(17px,1.8vw,22px); line-height:1.16;
+  letter-spacing:-.015em; color:var(--encre) }
+.lot p { margin-top:8px; font-size:14px; line-height:1.6; color:var(--texte-doux) }
+.lot p b { color:var(--encre); font-weight:600 }
+.lot p i { color:var(--azur-700) }
+@media (max-width:900px) { .lots { grid-template-columns:minmax(0,1fr) } }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   LA VERSION ANDROID — pharmacaisse-android.html
+   Les écrans sont montrés dans un cadre de téléphone. Le cadre est un simple
+   support : la capture est celle du logiciel, à sa taille réelle (390 × 844).
+   ════════════════════════════════════════════════════════════════════════════ */
+.androids { display:flex; gap:clamp(16px,2.4vw,30px); margin-top:clamp(26px,3.6vw,44px);
+  align-items:flex-start; overflow-x:auto; padding-bottom:14px;
+  scroll-snap-type:x mandatory }
+.android { position:relative; flex:0 0 auto; width:270px; scroll-snap-align:center }
+.android__cadre {
+  position:relative; border-radius:34px; padding:9px; background:#0A1628;
+  box-shadow:0 40px 80px -44px rgba(10,22,40,.62), 0 0 0 1px rgba(10,62,88,.16);
+  transition:transform .9s var(--sortie), box-shadow .9s var(--sortie)
+}
+.android:hover .android__cadre { transform:translateY(-6px);
+  box-shadow:0 54px 96px -40px rgba(10,22,40,.7), 0 0 0 1px rgba(63,160,216,.34) }
+.android__ecran { position:relative; border-radius:26px; overflow:hidden; background:#F5F7FB;
+  aspect-ratio:390/844 }
+.android__ecran img { width:100%; height:100%; object-fit:cover; display:block }
+.android__trou { position:absolute; top:9px; left:50%; transform:translateX(-50%);
+  width:74px; height:16px; border-radius:0 0 12px 12px; background:#0A1628; z-index:2 }
+.android__legende { margin-top:14px; padding:0 4px }
+.android__nom { font-family:var(--voix); font-size:17px; line-height:1.2; color:var(--encre) }
+.android__dit { margin-top:6px; font-size:13px; line-height:1.55; color:var(--texte-doux) }
+.android__dit b { color:var(--encre); font-weight:600 }
+
+/* les trois faits vérifiables, en bas de la section */
+.verifies { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2.2vw,26px); margin-top:clamp(24px,3.4vw,38px) }
+.verifie { padding-top:18px; border-top:1px solid rgba(63,160,216,.28) }
+.verifie__n { display:block; font-family:var(--voix); font-size:clamp(22px,2.6vw,30px);
+  line-height:1; color:var(--azur-700); letter-spacing:-.02em }
+.verifie h3 { margin-top:8px; font-size:14.4px; font-weight:600; color:var(--encre); line-height:1.3 }
+.verifie p { margin-top:7px; font-size:13.2px; line-height:1.55; color:var(--texte-doux) }
+.verifie p b { color:var(--encre); font-weight:600 }
+.verifie code { font-size:12px; color:var(--azur-900); background:rgba(63,160,216,.1);
+  padding:1px 5px; border-radius:5px; word-break:break-all }
+
+@media (max-width:900px) {
+  .verifies { grid-template-columns:minmax(0,1fr) }
+  .androids { gap:14px; margin-inline:-16px; padding-inline:16px }
+  .android { width:min(78vw,290px) }
+}
