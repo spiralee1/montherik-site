@@ -1,0 +1,5 @@
+# Montherik Software — tout le site est public et indexable.
+User-Agent: *
+Allow: /
+
+Sitemap: https://montherik.com/sitemap.xml
