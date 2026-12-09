@@ -41,7 +41,7 @@ function etatNeuf() {
          publier une adresse de téléchargement inventée. L'admin la renseigne
          quand elle est réellement en ligne. */
       lienTelechargement: '',
-      siteMontherik: 'https://spiralee1.github.io/moderic-site/',
+      siteMontherik: 'https://montherik.com/',
       essaiJours: 30,
       commissionPartenaire: 40,
       commissionEditeur: 60,
