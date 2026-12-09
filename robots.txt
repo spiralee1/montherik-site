@@ -2,4 +2,13 @@
 User-Agent: *
 Allow: /
 
+# Espace d'administration : jamais dans les moteurs. Il faut de toute façon un
+# accès pour s'en servir, mais autant le dire aux robots plutôt que de compter
+# sur un mot de passe.
+Disallow: /partenaires/admin.html
+Disallow: /partenaires/modifier.html
+
+# Les vitrines partenaires sont propres à chaque partenaire (leur contenu dépend
+# du code) : noindex posé sur la page, et pas dans le sitemap.
+
 Sitemap: https://montherik.com/sitemap.xml
