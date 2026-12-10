@@ -26,6 +26,8 @@ PRIORITE = {
     'pharmacaisse/gerer-les-peremptions.html': '0.7',
     'pharmacaisse/francs-et-dollars.html': '0.7',
     'pharmacaisse/sans-internet.html': '0.7',
+    'dd-spirity/cahier-appel-numerique.html': '0.7',
+    'dd-spirity/registre-de-discipline.html': '0.7',
     'tiktok.html': '0.7',
     'liens.html': '0.8',
     'contact.html': '0.6',
