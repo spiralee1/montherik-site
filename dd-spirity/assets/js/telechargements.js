@@ -1,71 +1,58 @@
 /* ══════════════════════════════════════════════════════════════════════════════
    MONTHERIK SOFTWARE — les fichiers à télécharger, en un seul endroit
    ──────────────────────────────────────────────────────────────────────────────
-   C'EST LE SEUL FICHIER À MODIFIER quand une version paraît. Les pages lisent ce
-   tableau et s'affichent en conséquence :
+   CE FICHIER NE SE MODIFIE PLUS À LA MAIN.
 
-     · url vide    → le bouton affiche « Bientôt disponible » (grisé, sans lien) ;
-     · url remplie → le bouton « Télécharger · 82,1 Mo » apparaît, le ticket passe
-                      au vert avec la version, et l'empreinte SHA-256 s'affiche.
+   Il se nourrit de `assets/js/versions.js`, le tableau que lit aussi la page
+   dédiée /telecharger.html. Il y avait deux listes de versions — celle-ci et
+   versions.js — et elles avaient divergé : le site proposait la 4.0.1 quand la
+   page dédiée annonçait la 4.0.12. Une seule liste désormais, donc un seul
+   endroit à toucher quand une version paraît : versions.js.
 
-   Trois règles de tenue, à respecter à chaque publication :
-     1. déposez le fichier sur votre serveur (ex. /telechargements/…) ou dans une
-        Release GitHub, puis écrivez l'adresse complète ici ;
-     2. écrivez la taille ET le sha256 : c'est ce qui permet à un visiteur de
-        vérifier que le fichier reçu est bien le vôtre — Windows :
-        certutil -hashfile <fichier> SHA256 ;
-     3. pour retirer une version, videz son url : le bouton repasse en « Bientôt
-        disponible ». On n'efface pas la ligne, on la vide.
+   CE QUI RESTE ICI : la correspondance entre les blocs d'écran
+   (`data-tele="stockia:android"`) et la plateforme de versions.js, et la partie
+   D.D- SPIRITY, qui n'a pas encore de fichiers publiés.
+
+   RÈGLE : une version publiée dans versions.js apparaît ici automatiquement,
+   avec son adresse, sa taille et son empreinte. Une version sans adresse
+   affiche « Bientôt disponible » — jamais un lien mort.
    ══════════════════════════════════════════════════════════════════════════════ */
-window.MONTHERIK_TELECHARGEMENTS = {
+(function () {
+  /* la liste publiée, lue à la source */
+  var V = (typeof window !== 'undefined' && window.PHARMACAISSE_VERSIONS) || {};
 
-  /* ───────────────────────────── STOCKIA ───────────────────────────── */
-  stockia: {
-    windows: {
-      url: '',              // ex. 'https://montherik.com/telechargements/PharmaCaisse-POS-Setup-3.4.2.exe'
-      version: '',          // ex. '3.4.2'
-      taille: '',           // ex. '82,1 Mo'
-      sha256: '',           // 64 caractères hexadécimaux
-      secondaire: { url: '', libelle: 'Version sans installation' }
-    },
-    android: {
-      /* Dépôt PUBLIC créé pour les fichiers d'installation : le dépôt du code
-         (kisalu-service/stockia-caisse-windows-pc) est privé, ses Releases
-         répondent 404 à un visiteur. Ici, le fichier se télécharge sans compte.
-         Vérifié : HTTP 200, 117 491 507 octets, empreinte identique. */
-      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.1/PharmaCaisse-POS-Android-4.0.1.apk',
-      version: '4.0.1',
-      taille: '112 Mo',
-      sha256: 'd1d87d5206e624f15aa2dc68d3c99858c3af0832811009aa0c8823be528e6e52'
-    }
-  },
-
-  /* ──────────────────────────── D.D- SPIRITY ──────────────────────────── */
-  /* ddSpirity:android = « Spirity Terrain », l'application Android du D.D.
-     Elle se télécharge sur la page dd-spirity-terrain.html (même bloc, même fichier). */
-  ddSpirity: {
-    windows: {
-      url: '',
-      version: '',
-      taille: '',
-      sha256: '',
-      secondaire: { url: '', libelle: 'Version sans installation' }
-    },
-    html: {
-      url: '',
-      version: '',
-      taille: '',
-      sha256: ''
-    },
-    android: {
-      url: '',
-      version: '',
-      taille: '',
-      sha256: ''
-    }
+  /* la version courante d'une plateforme : la première de la liste, et
+     seulement si elle porte une adresse ET n'est pas retirée. */
+  function courante(plateforme) {
+    var liste = (V[plateforme] || []).filter(function (v) { return v && !v.retiree; });
+    var v = liste[0];
+    if (!v || !v.url) return null;
+    return {
+      url: v.url,
+      version: v.version || '',
+      taille: v.taille || '',
+      sha256: v.sha256 || '',
+      /* la version « sans installation » n'existe que si elle est nommée */
+      secondaire: v.secondaire && v.secondaire.url
+        ? { url: v.secondaire.url, libelle: v.secondaire.libelle || 'Autre format' }
+        : { url: '', libelle: 'Version sans installation' }
+    };
   }
 
-  /* AJOUTER UN LOGICIEL : ajoutez une clé ici (ex. `kiosque: { windows: {…} }`), puis une
-     page sur le modèle de pharmacaisse.html et une entrée dans la navigation. Rien d'autre :
-     les boutons se nourrissent de ce fichier. */
-};
+  function vide() {
+    return { url: '', version: '', taille: '', sha256: '',
+             secondaire: { url: '', libelle: 'Version sans installation' } };
+  }
+
+  window.MONTHERIK_TELECHARGEMENTS = {
+    /* ── PHARMACAISSE — la même source que /telecharger.html ── */
+    stockia: {
+      windows: courante('windows') || vide(),
+      android: courante('android') || vide()
+    },
+
+    /* ── D.D- SPIRITY — aucun fichier publié pour l'instant.
+       Le jour où l'un existera, il s'ajoute à `versions.js` et apparaît ici. ── */
+    ddSpirity: { windows: vide(), html: vide(), android: vide() }
+  };
+})();
