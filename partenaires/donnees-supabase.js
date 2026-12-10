@@ -26,7 +26,7 @@
  * secret, et n'est jamais renvoyée par la lecture publique.
  * ═══════════════════════════════════════════════════════════════════════════
  */
-import { encoderCodePartenaire, chiffresE164 } from '../lib/mtp2.js';
+import { encoderCodePartenaire, chiffresE164 } from './lib/mtp2.js';
 import { fabriquerSlug, jeton } from './noms.js';
 
 /* ── l'adresse du projet Supabase ─────────────────────────────────────────── */

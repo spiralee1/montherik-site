@@ -146,7 +146,7 @@ export async function catalogue() {
  * un code, et il ne peut pas y avoir deux calculs différents.
  */
 export async function genererCode(whatsapp, pays) {
-  const { encoderCodePartenaire } = await import('../lib/mtp2.js');
+  const { encoderCodePartenaire } = await import('./lib/mtp2.js');
   const r = encoderCodePartenaire(String(whatsapp ?? ''), pays);
   if (!r.ok) throw new ErreurApi(400, { erreurs: { whatsapp: r.message }, message: r.message });
   return { ok: true, code: r.code, numero: r.numero, protocole: 'MTP2' };
