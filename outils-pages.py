@@ -319,85 +319,108 @@ P1 = [
 # ═══════════════════════════════════════════════════════════════════════════
 P2 = [
     hero("Devises · PharmaCaisse POS",
-         'Encaisser en francs et en dollars,<br><i>sans se tromper de monnaie.</i>',
-         "À Kinshasa, une même journée de caisse mélange deux monnaies, plusieurs taux et un "
-         "stock de billets qui ne permet pas toujours de rendre la monnaie qu'on doit. Ce n'est "
-         "pas un détail de comptabilité : c'est la source d'erreur la plus fréquente au comptoir."),
+         'Le comptoir paie en deux monnaies.<br><i>Le logiciel en tient dix-sept.</i>',
+         "À Kinshasa, une journée de caisse se règle en francs congolais et en dollars. Mais une "
+         "officine reçoit aussi d'autres devises, et c'est là que les cahiers et les tableurs "
+         "lâchent. PharmaCaisse POS gère <strong>dix-sept devises</strong>, avec les taux saisis "
+         "par la pharmacie elle-même."),
 
-    prose("Deux monnaies, ce n'est pas un taux",
-          ["Un logiciel écrit pour l'Europe connaît une seule monnaie. Il affiche le prix, calcule la "
-           "monnaie, et s'arrête là. Un tel logiciel ne peut pas tenir une caisse à Kinshasa, où "
-           "certaines ventes sont exprimées en francs, d'autres en dollars, et où le client paie "
-           "souvent dans une monnaie différente de celle du prix.",
-           "Le vrai problème n'est donc pas la conversion — cela, toute calculatrice le fait. Le "
-           "vrai problème est <strong>le rendu de monnaie mixte</strong> : un article à 12,50 $, "
-           "payé avec un billet de 20 $ et des francs, avec un taux qui a bougé ce matin, et un "
-           "tiroir-caisse qui ne contient pas assez de petites coupures pour rendre le reste.",
-           "Dans cette situation, l'erreur ne se voit pas immédiatement. Elle se découvre le soir, "
-           "au comptage, et elle ne se corrige jamais : on ne sait pas quelle vente l'a produite.",
-           "Il y a aussi la question du prix affiché. Une pharmacie kinoise affiche souvent ses prix "
-           "en dollars et encaisse en francs. Si le taux n'est pas appliqué au même endroit par tout "
-           "le monde, deux clients paient deux prix différents pour le même médicament — et c'est le "
-           "client qui s'en aperçoit en premier."]),
+    prose("Deux monnaies au comptoir, dix-sept dans le logiciel",
+          ["Il faut distinguer deux choses, parce que les confondre est la source de la plupart des "
+           "erreurs de caisse.",
+           "<strong>Ce que le client utilise</strong> se résume souvent à deux monnaies : le franc "
+           "congolais et le dollar américain. C'est ce qui circule dans la rue, ce que les prix "
+           "affichent, ce que le tiroir contient.",
+           "<strong>Ce qu'une pharmacie finit par encaisser</strong> est plus large. Un client qui "
+           "rentre de voyage, un fonctionnaire payé en devises, un expatrié, un transporteur "
+           "transfrontalier : chacun arrive avec ses billets. Refuser la vente parce que la monnaie "
+           "n'est pas prévue au logiciel n'est pas une option commerciale raisonnable — et la "
+           "vendeuse n'a alors qu'un cahier pour noter ce qu'elle a accepté.",
+           "C'est précisément là que le compte se perd. Une devise acceptée mais non enregistrée "
+           "existe physiquement dans le tiroir et nulle part dans les chiffres. Le soir, l'écart ne "
+           "s'explique pas : il n'est pas faux, il est incomplet.",
+           "PharmaCaisse POS gère <strong>dix-sept devises</strong> simultanément. Chacune a son taux, "
+           "saisi par l'officine. Le franc congolais et le dollar restent les plus utilisés — ce sont "
+           "les autres qui faisaient défaut."]),
 
     gestes("Les quatre moments où une caisse se trompe",
            "Chacun de ces moments a une cause précise. Une caisse juste est une caisse qui a réponse "
            "à ces quatre-là, dans l'ordre où ils arrivent.",
            [("Le prix",
-             "Le prix est-il libellé en francs ou en dollars ? Et si la vendeuse doit convertir de "
-             "tête, qui garantit qu'elle applique le taux du jour ?",
-             "un seul taux, appliqué une fois"),
+             "Le prix est libellé dans une devise. Si la vendeuse doit convertir de tête pour un "
+             "client qui paie autrement, qui garantit qu'elle applique le bon taux ?",
+             "un taux par devise, appliqué une fois"),
             ("Le paiement",
-             "Le client peut payer en francs, en dollars, ou en deux fois dans deux monnaies. Le "
-             "logiciel doit l'accepter sans que la vendeuse fasse l'arithmétique.",
-             "composer le paiement, pas le convertir"),
+             "Le client peut payer en francs, en dollars, ou en plusieurs devises à la fois. Le "
+             "logiciel doit composer le paiement sans que la vendeuse fasse l'arithmétique.",
+             "composer, pas convertir de tête"),
             ("La monnaie",
-             "Rendre 7,30 $ peut se faire en dollars, en francs, ou autrement. Il faut savoir ce "
-             "qu'il y a réellement dans le tiroir, sinon on promet une monnaie qu'on n'a pas.",
-             "ce que le tiroir contient vraiment"),
+             "Rendre la monnaie peut se faire en billets, en pièces, ou dans une autre devise. Il "
+             "faut savoir ce qu'il y a réellement dans le tiroir.",
+             "billets et pièces, dans chaque devise"),
             ("Le soir",
-             "Le comptage doit séparer les deux caisses de monnaie, et donner un écart par devise. "
-             "Un total global ne dit pas d'où vient l'erreur.",
-             "deux devises, deux comptages",)]),
+             "Le comptage doit séparer les devises et donner un écart par devise. Un total global ne "
+             "dit pas d'où vient l'erreur.",
+             "un comptage par devise",)]),
 
     table("Ce que PharmaCaisse POS fait, précisément", [
-        ("Le taux du jour",
-         "Le taux est saisi une fois, puis appliqué à toutes les opérations de la journée. "
-         "<small>Il n'est pas deviné par le logiciel : il est décidé par la pharmacie.</small>"),
+        ("Dix-sept devises",
+         "Le logiciel gère dix-sept devises en parallèle, dont le franc congolais et le dollar "
+         "américain.<small>Une devise acceptée au comptoir est une devise enregistrée dans la "
+         "caisse.</small>"),
+        ("Les taux, saisis par l'officine",
+         "Chaque devise a son taux, décidé et saisi par la pharmacie — pas téléchargé d'une source "
+         "extérieure.<small>Le taux du jour s'applique à toutes les opérations de la journée.</small>"),
         ("Le paiement mixte",
-         "Une vente peut être réglée en francs, en dollars, ou les deux à la fois. La monnaie à "
-         "rendre s'affiche dans les deux.<small>La vendeuse n'a pas à convertir à la main.</small>"),
-        ("Le libellé du prix",
-         "Le prix peut être exprimé dans une devise et encaissé dans l'autre, avec le taux du jour "
-         "rappelé sur le ticket.<small>Le client voit ce qu'il paie et pourquoi.</small>"),
+         "Une vente peut être réglée en plusieurs devises à la fois. La monnaie à rendre s'affiche "
+         "dans la devise choisie.<small>La vendeuse n'a pas à convertir à la main.</small>"),
+        ("Billets et pièces",
+         "Le rendu de monnaie tient compte des billets et des pièces, pas seulement du montant "
+         "théorique.<small>On ne promet pas une coupure qui n'existe pas dans le tiroir.</small>"),
         ("Le comptage du soir",
-         "Le tiroir se compte par devise. L'écart de caisse se lit en francs et en dollars, "
-         "séparément.<small>Un écart de 5 $ n'est pas un écart de 14 000 FC.</small>"),
+         "Le tiroir se compte devise par devise. L'écart se lit par devise, séparément."
+         "<small>Un écart de 5 $ n'est pas un écart de 14 000 FC, et ce n'est pas non plus un écart "
+         "en euros.</small>"),
         ("Le ticket",
-         "Le reçu sort sur imprimante thermique 58 ou 80 mm, avec le détail du paiement mixte."
-         "<small>Le client repart avec une trace lisible.</small>"),
+         "Le reçu sort sur imprimante thermique 58 ou 80 mm, avec le détail du paiement et de la "
+         "devise.<small>Le client repart avec une trace lisible.</small>"),
         ("Hors ligne",
-         "Le taux saisi reste en vigueur même sans connexion. Aucun taux n'est téléchargé d'un "
-         "serveur.<small>Une coupure d'internet ne change pas les prix.</small>"),
+         "Les taux saisis restent en vigueur même sans connexion. Aucun taux n'est demandé à un "
+         "serveur.<small>Une coupure d'internet ne change ni les prix ni les devises acceptées.</small>"),
     ]),
 
-    prose("Une précision qui évite une déception",
-          ["PharmaCaisse POS ne fixe pas le taux à votre place et ne le télécharge pas d'une source "
-           "extérieure. C'est un choix, et il mérite d'être dit clairement.",
+    prose("Pourquoi les taux sont saisis, et jamais téléchargés",
+          ["PharmaCaisse POS ne fixe pas les taux à votre place et ne les télécharge pas d'une "
+           "source extérieure. C'est un choix, et il mérite d'être expliqué — surtout avec dix-sept "
+           "devises.",
            "D'abord parce qu'il n'existe pas de taux officiel unique pour l'encaissement de détail : "
            "le taux accepté au comptoir est une décision commerciale de la pharmacie, pas une donnée "
-           "publique.",
+           "publique. Deux officines de la même avenue ne pratiquent pas le même taux, et c'est "
+           "leur droit.",
            "Ensuite parce qu'un taux téléchargé automatiquement deviendrait faux dès la coupure de "
            "connexion — et la caisse doit pouvoir fonctionner sans internet toute la journée.",
-           "Enfin parce qu'une erreur de taux se propage à toutes les ventes d'une journée. Il vaut "
-           "mieux une saisie unique, consciente et visible, qu'une mise à jour silencieuse que "
+           "Enfin parce qu'une erreur de taux se propage à toutes les ventes d'une journée. Une "
+           "saisie unique, consciente et visible vaut mieux qu'une mise à jour silencieuse que "
            "personne ne contrôle.",
-           "Concrètement : la pharmacie décide du taux, le saisit, et toute l'équipe travaille avec "
-           "le même."]),
+           "Concrètement : la pharmacie décide de ses taux, les saisit une fois, et toute l'équipe "
+           "travaille avec les mêmes. Avec dix-sept devises, cette saisie centralisée n'est pas un "
+           "confort : c'est ce qui empêche deux vendeuses d'appliquer deux taux différents le même "
+           "jour."]),
 
-    fin("Le tiroir se compte<br><i>par devise.</i>",
-        "Essayez l'encaissement mixte sur une vraie vente. Le logiciel tourne sous Windows et sur "
-        "téléphone Android, sans connexion.",
+    prose("Deux précautions, avec dix-sept devises",
+          ["Plus il y a de devises, plus la question n'est pas « combien » mais « lesquelles ». "
+           "Deux précautions évitent de transformer une qualité en complication.",
+           "<strong>Premièrement, n'activer que ce que le tiroir peut réellement rendre.</strong> "
+           "Accepter une devise qu'on ne pourra pas rendre oblige à un calcul croisé au comptoir — "
+           "exactement ce que le logiciel devait supprimer. Une devise s'active quand la pharmacie "
+           "peut l'encaisser et rendre la monnaie.",
+           "<strong>Deuxièmement, écrire le taux quelque part de visible.</strong> Un taux saisi "
+           "dans le logiciel et affiché au comptoir évite la discussion du client qui a un autre "
+           "chiffre en tête. La transparence coûte moins cher que le débat."]),
+
+    fin("Le tiroir se compte<br><i>devise par devise.</i>",
+        "Dix-sept devises, des taux que vous décidez, et la monnaie rendue en billets et en pièces. "
+        "Le logiciel tourne sous Windows et sur téléphone Android, sans connexion.",
         [("index.html", "Le produit", "PharmaCaisse POS, écran par écran"),
          ("gerer-les-peremptions.html", "Autre sujet", "Gérer les péremptions"),
          ("sans-internet.html", "Autre sujet", "Travailler sans internet")]),
@@ -504,19 +527,128 @@ P3 = [
          ("francs-et-dollars.html", "Autre sujet", "Encaisser en francs et en dollars")]),
 ]
 
+P4 = [
+    hero("Migration · PharmaCaisse POS",
+         'Quitter Excel<br><i>sans perdre son stock.</i>',
+         "Un tableur n'est pas un mauvais outil : c'est un bon outil au mauvais endroit. La "
+         "question n'est donc pas de savoir s'il faut le quitter, mais comment le faire sans "
+         "perdre ce qu'il contient — et sans arrêter la pharmacie."),
+
+    prose("Ce qu'Excel fait très bien, et ce qu'il ne peut pas faire",
+          ["Commençons par ce qui est vrai : un tableur bien tenu calcule juste, il est gratuit, tout "
+           "le monde sait l'ouvrir, et il n'a besoin d'aucun serveur. Beaucoup de pharmacies "
+           "tiennent leur stock sur un fichier, et certaines le tiennent remarquablement bien.",
+           "Ce qu'un tableur ne peut pas faire, ce n'est pas le calcul : c'est <strong>le lien entre "
+           "le calcul et la vente</strong>. Il ne sait pas qu'une boîte vient de sortir du rayon. Il "
+           "faut donc qu'une personne retourne le lui dire, après coup, et c'est là que le fichier "
+           "commence à s'éloigner de la réalité.",
+           "Un fichier ne s'écarte pas d'un coup. Il s'écarte d'une boîte. Puis de dix. Puis il "
+           "devient un document historique — la trace de ce que le stock était censé être, pas de ce "
+           "qu'il est.",
+           "Ce phénomène porte un nom dans toutes les officines : <strong>l'inventaire du "
+           "samedi</strong>. On recompte tout, on corrige tout, on repart à zéro. Et trois semaines "
+           "plus tard, l'écart est revenu."]),
+
+    gestes("Les cinq signes qui disent qu'il est temps",
+           "Il n'y a pas d'âge où un fichier devient mauvais. Il y a des symptômes — et quand trois "
+           "d'entre eux sont présents, le tableur coûte plus qu'il ne rapporte.",
+           [("Le stock ne tombe plus juste",
+             "Même après recomptage, l'écart revient en quelques semaines. C'est le signe que la "
+             "saisie manuelle ne suit plus le rythme des ventes.",
+             "le symptôme le plus net"),
+            ("Une seule personne sait",
+             "Si la personne qui tient le fichier est absente — congé, maladie, départ — plus "
+             "personne ne sait où en est le stock.",
+             "un fichier, une personne"),
+            ("Le prix d'achat est perdu",
+             "Le stock est compté en boîtes, sans le prix réel de chaque lot. Impossible alors de "
+             "savoir ce que vaut ce qui va expirer.",
+             "compter ne suffit pas"),
+            ("Le fichier a des copies",
+             "stock-final.xlsx, stock-final-2.xlsx, stock-corrigé-juin.xlsx. Le vrai fichier n'est "
+             "plus identifiable.",
+             "le signe le plus avancé"),
+            ("Le soir, on ressaisit",
+             "Les ventes du jour sont recopiées du cahier vers le tableur. Une heure par jour, "
+             "six jours par semaine.",
+             "du temps qui ne produit rien",)]),
+
+    prose("La migration, en quatre étapes, sans arrêter la pharmacie",
+          ["Ce qui fait échouer les migrations, ce n'est pas la technique : c'est de vouloir tout "
+           "faire le même jour. Une pharmacie ne ferme pas pour changer d'outil.",
+           "<strong>Étape 1 — le catalogue, pas le stock.</strong> La première chose à entrer, ce "
+           "sont les produits : nom, dosage, forme, code-barres, prix de vente. Pas les quantités. "
+           "C'est le travail le plus long et le moins risqué, et il se fait sur plusieurs jours.",
+           "<strong>Étape 2 — l'inventaire de départ, un rayon à la fois.</strong> On compte le "
+           "rayon, on saisit, on recompte le rayon. Un rayon par jour, en dehors des heures "
+           "d'affluence. Le stock n'est juste pour un rayon qu'à partir du moment où il a été compté "
+           "dans le logiciel.",
+           "<strong>Étape 3 — la caisse en parallèle, une semaine.</strong> Le logiciel encaisse, et "
+           "le cahier continue en silence. Ce n'est pas pour vérifier le logiciel : c'est pour "
+           "rassurer l'équipe. Une vendeuse qui doute de l'outil fait des erreurs qu'elle n'aurait "
+           "pas faites.",
+           "<strong>Étape 4 — le cahier s'arrête, et personne ne le reprend.</strong> C'est l'étape "
+           "la plus importante, et la plus souvent ratée. Un cahier gardé « au cas où » devient en "
+           "quelques jours un deuxième registre, et deux registres ne valent pas mieux qu'un."]),
+
+    table("Ce que la migration coûte, et ce qu'elle rapporte", [
+        ("Le temps de saisie du catalogue",
+         "C'est le seul vrai coût. Il se fait en dehors des heures de vente, et il n'est pas "
+         "compressible.<small>Compter plusieurs jours pour une officine de taille moyenne — c'est un "
+         "investissement, pas une corvée.</small>"),
+        ("Les codes-barres",
+         "Un produit sans code-barres se retrouve par son nom ou par deux lettres."
+         "<small>Rien n'empêche de démarrer : le catalogue des AMM est déjà là.</small>"),
+        ("Ce que l'on cesse de faire",
+         "La ressaisie du soir, le recomptage complet du samedi, la reconstitution de la paie et "
+         "des heures de mémoire.<small>C'est là que le temps revient.</small>"),
+        ("Ce que l'on gagne à la vente",
+         "Le stock se déduit tout seul, la monnaie se calcule, le ticket sort."
+         "<small>La file avance plus vite, et les erreurs de caisse diminuent.</small>"),
+        ("Ce que l'on gagne à l'achat",
+         "La liste de ce qui expire dans trois mois, chiffrée en valeur."
+         "<small>C'est le seul tableau qui évite une perte avant qu'elle arrive.</small>"),
+        ("Ce que l'on ne récupère pas",
+         "L'historique complet du tableur, s'il n'est pas exporté proprement avant."
+         "<small>À faire avant l'étape 4 : garder une copie du fichier, datée, dans un coin.</small>"),
+    ]),
+
+    prose("Ce qu'il faut accepter avant de commencer",
+          ["Une migration n'est pas une amélioration immédiate. Les premières semaines demandent plus "
+           "d'attention qu'avant, pas moins — et c'est exactement le moment où l'on abandonne.",
+           "Il faut aussi accepter que <strong>le logiciel n'ait pas raison tout seul</strong>. Si "
+           "l'inventaire de départ a été fait à la va-vite, le logiciel sera faux avec une belle "
+           "interface : il ne fera qu'afficher, proprement, une erreur de comptage. Un outil juste "
+           "sur des données fausses reste faux.",
+           "Enfin, une sauvegarde vérifiée doit exister dès le premier jour. Un tableur qui plante "
+           "laisse un fichier abîmé ; un logiciel qui plante sans sauvegarde laisse une pharmacie "
+           "sans stock connu du tout."]),
+
+    fin("Le fichier garde le passé.<br><i>La caisse tient le présent.</i>",
+        "Le catalogue se saisit à votre rythme, la caisse démarre quand vous décidez, et le cahier "
+        "s'arrête quand l'équipe est prête.",
+        [("index.html", "Le produit", "PharmaCaisse POS, écran par écran"),
+         ("gerer-les-peremptions.html", "Autre sujet", "Gérer les péremptions"),
+         ("sans-internet.html", "Autre sujet", "Travailler sans internet")]),
+]
+
 for slug, titre, desc, sections in [
     ("gerer-les-peremptions",
      "Gérer les péremptions d'une pharmacie, sans Excel · PharmaCaisse POS",
      "Comment une pharmacie arrête de perdre sur les dates : la règle FEFO, les trois moments du contrôle, et ce que PharmaCaisse POS fait automatiquement — lot choisi à la vente, boîte périmée bloquée, liste chiffrée des trois mois. Hors ligne.",
      P1),
     ("francs-et-dollars",
-     "Encaisser en francs et en dollars à Kinshasa · PharmaCaisse POS",
-     "Une caisse qui accepte francs congolais et dollars, avec le taux du jour saisi une fois, le paiement mixte, la monnaie rendue dans les deux devises et le tiroir compté par devise. Sans internet.",
+     "Encaisser dans 17 devises, dont francs et dollars, à Kinshasa · PharmaCaisse POS",
+     "Une caisse de pharmacie qui gère 17 devises, dont le franc congolais et le dollar américain : taux saisis par l'officine, paiement mixte en plusieurs devises, monnaie rendue en billets et pièces, tiroir compté devise par devise. Sans internet.",
      P2),
     ("sans-internet",
      "Une caisse de pharmacie qui fonctionne sans internet · PharmaCaisse POS",
      "Pourquoi une caisse de pharmacie ne doit pas dépendre du réseau : ce qui reste sur la machine, ce qui se passe quand la connexion tombe, et les trois précautions qui complètent le hors-ligne. Windows et Android.",
      P3),
+    ("remplacer-excel",
+     "Quitter Excel pour un logiciel de caisse, sans perdre son stock · PharmaCaisse POS",
+     "Les cinq signes qui disent qu'un tableur ne suit plus une pharmacie, et la migration en quatre étapes sans fermer l'officine : le catalogue, l'inventaire rayon par rayon, la caisse en parallèle une semaine, puis l'arrêt du cahier.",
+     P4),
 ]:
     p, taille = ecrire(slug, titre, desc, sections)
     print(f"écrite : {p}  ·  {taille//1024} Ko")
