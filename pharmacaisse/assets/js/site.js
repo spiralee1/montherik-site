@@ -167,8 +167,7 @@
          choix a été fait en connaissance de cause. */
       var a = document.createElement('a');
       a.className = 'bouton bouton--plein';
-      a.href = '/telecharger.html?plateforme='
-        + encodeURIComponent(p[1] === 'html' ? 'windows' : p[1]);
+      a.href = '/telecharger.html';
       a.innerHTML = '<span>Choisir ma version</span>' + ICONE;
       zone.appendChild(a);
       if (pf.secondaire && pf.secondaire.url) {
