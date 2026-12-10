@@ -424,12 +424,12 @@ P_DISCIPLINE = [
 
 for slug, titre, desc, sections in [
     ("cahier-appel-numerique",
-     "Le cahier d'appel numérique d'une école · D.D- Spirity",
-     "Ce qu'un cahier d'appel ne fait pas — calculer, cumuler, prévenir — et comment une école garde la même information sans la recopier deux fois : appel à trois statuts, portillon par carte, séances validées qui alimentent la paie, et le registre hors ligne.",
+     "Le cahier d'appel numérique · D.D- Spirity",
+     "Ce qu'un cahier d'appel ne sait pas faire, et comment la même information sert au portillon, à l'appel et à la paie, sans jamais être recopiée deux fois.",
      P_APPEL),
     ("registre-de-discipline",
-     "Tenir un registre de discipline qui tient devant un parent · D.D- Spirity",
-     "Une décision disciplinaire contestée trois semaines plus tard ne se défend qu'avec une date, une heure et un motif écrit. Comment D.D- Spirity relie présence, retard, sanction et convocation du tuteur dans un seul dossier, hors ligne.",
+     "Registre de discipline tenu et daté · D.D- Spirity",
+     "Une décision contestée trois semaines plus tard ne tient qu'avec une date, une heure et un motif écrit. Comment D.D- Spirity relie présence, sanction et tuteur.",
      P_DISCIPLINE),
 ]:
     chemin = f'dd-spirity/{slug}.html'

@@ -18,7 +18,7 @@ TETE = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://montherik.com/pharmacaisse/{slug}.html">>
+<link rel="canonical" href="https://montherik.com/pharmacaisse/{slug}.html">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Montherik Software">
@@ -761,24 +761,24 @@ P5 = [
 
 for slug, titre, desc, sections in [
     ("gerer-les-peremptions",
-     "Gérer les péremptions d'une pharmacie, sans Excel · PharmaCaisse POS",
-     "Comment une pharmacie arrête de perdre sur les dates : la règle FEFO, les trois moments du contrôle, et ce que PharmaCaisse POS fait automatiquement — lot choisi à la vente, boîte périmée bloquée, liste chiffrée des trois mois. Hors ligne.",
+     "Péremptions en pharmacie, sans Excel · PharmaCaisse",
+     "Comment une pharmacie arrête de perdre sur les dates : la règle FEFO, les trois moments du contrôle, et ce que le logiciel bloque tout seul à la caisse.",
      P1),
     ("francs-et-dollars",
-     "Encaisser dans 17 devises, dont francs et dollars, à Kinshasa · PharmaCaisse POS",
-     "Une caisse de pharmacie qui gère 17 devises, dont le franc congolais et le dollar américain : taux saisis par l'officine, paiement mixte en plusieurs devises, monnaie rendue en billets et pièces, tiroir compté devise par devise. Sans internet.",
+     "Caisse en 17 devises : francs et dollars · PharmaCaisse",
+     "Encaisser en francs, en dollars et dans 17 devises : taux saisis par l'officine, paiement mixte, monnaie rendue en billets, tiroir compté devise par devise.",
      P2),
     ("sans-internet",
-     "Une caisse de pharmacie qui fonctionne sans internet · PharmaCaisse POS",
-     "Pourquoi une caisse de pharmacie ne doit pas dépendre du réseau : ce qui reste sur la machine, ce qui se passe quand la connexion tombe, et les trois précautions qui complètent le hors-ligne. Windows et Android.",
+     "Une caisse de pharmacie sans internet · PharmaCaisse",
+     "Une caisse qui continue quand la connexion tombe : ce qui reste sur la machine, ce qui s'affiche quand le réseau lâche, et les trois précautions à prendre.",
      P3),
     ("remplacer-excel",
-     "Quitter Excel pour un logiciel de caisse, sans perdre son stock · PharmaCaisse POS",
-     "Les cinq signes qui disent qu'un tableur ne suit plus une pharmacie, et la migration en quatre étapes sans fermer l'officine : le catalogue, l'inventaire rayon par rayon, la caisse en parallèle une semaine, puis l'arrêt du cahier.",
+     "Quitter Excel sans perdre son stock · PharmaCaisse",
+     "Les cinq signes qui disent qu'un tableur ne suit plus une pharmacie, et la migration vers un logiciel de caisse en quatre étapes, sans fermer l'officine.",
      P4),
     ("logiciel-ou-cahier",
-     "Cahier ou logiciel de caisse : comment choisir · PharmaCaisse POS",
-     "Une comparaison honnête entre le cahier de caisse et un logiciel : ce que le cahier gagne (panne, formation, coût, transmission), ce que le logiciel gagne (stock juste, péremptions, comptage par devise), et les trois cas où il ne faut pas acheter de logiciel.",
+     "Cahier ou logiciel de caisse · PharmaCaisse POS",
+     "Ce que le cahier de caisse gagne vraiment, ce que le logiciel gagne, les quatre questions qui tranchent — et les trois cas où il ne faut pas acheter.",
      P5),
 ]:
     p, taille = ecrire(slug, titre, desc, sections)
