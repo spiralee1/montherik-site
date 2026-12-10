@@ -157,11 +157,19 @@
     var etat = $('[data-tele-etat]', bloc);
     if (!zone) return;
     if (pf.url) {
+      /* ── LE BOUTON MÈNE À LA PAGE DE TÉLÉCHARGEMENT, IL NE PREND PAS LE FICHIER
+         Ici, sur la page produit, le visiteur n'a pas encore choisi sa
+         plateforme. Un clic qui déclencherait le téléchargement lui ferait
+         sauter la page qui montre la version, la taille et l'empreinte — et
+         c'est cette page qui le rassure sur ce qu'il installe.
+         On l'y envoie donc, choix déjà fait : il tombe sur les fichiers.
+         Le téléchargement direct n'a lieu que sur telecharger.html, là où le
+         choix a été fait en connaissance de cause. */
       var a = document.createElement('a');
       a.className = 'bouton bouton--plein';
-      a.href = pf.url;
-      a.rel = 'noopener';
-      a.innerHTML = '<span>Télécharger' + (pf.taille ? ' · ' + pf.taille : '') + '</span>' + ICONE;
+      a.href = '/telecharger.html?plateforme='
+        + encodeURIComponent(p[1] === 'html' ? 'windows' : p[1]);
+      a.innerHTML = '<span>Choisir ma version</span>' + ICONE;
       zone.appendChild(a);
       if (pf.secondaire && pf.secondaire.url) {
         var b = document.createElement('a');
