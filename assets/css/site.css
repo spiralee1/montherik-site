@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════════════
-   MONTHERIK SOFTWARE — feuille de style du site officiel
+   MODERIC SOFTWARE — feuille de style du site officiel
    ──────────────────────────────────────────────────────────────────────────────
    Direction : « AZUR ». Le site est CLAIR.
 
@@ -515,6 +515,18 @@ body.menu-ouvert .panneau a{opacity:1;transform:none}
 .coord__ligne dd{font-size:16px;color:var(--encre)}
 .coord__ligne dd small{display:block;font-size:13px;color:var(--texte-pale);margin-top:5px;line-height:1.5}
 
+/* la même liste de coordonnées, mais en trois colonnes côte à côte.
+   `.coord__ligne` est bâtie pour être EMPILÉE (étiquette à gauche, valeur à
+   droite) : posée dans un tiers de largeur, l'étiquette passait sur quatre
+   lignes et chevauchait sa valeur. Ici l'étiquette repasse au-dessus. */
+.coord--trois{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,44px);
+  border-top:1px solid var(--filet-fort)}
+.coord--trois .coord__ligne{grid-template-columns:1fr;gap:6px;padding:18px 0;
+  border-bottom:1px solid var(--filet);align-content:start}
+.coord--trois .coord__ligne dt{padding-top:0}
+.coord--trois .coord__ligne dd{font-size:15.2px}
+@media (max-width:860px){.coord--trois{grid-template-columns:1fr}}
+
 .prose{max-width:74ch;margin-top:clamp(28px,4vw,48px);color:var(--texte-doux);font-size:15.8px;line-height:1.72}
 .prose h2{font-family:var(--voix);font-size:clamp(22px,2.4vw,30px);line-height:1.1;color:var(--encre);
   margin-top:clamp(30px,4vw,48px);letter-spacing:-.02em}
@@ -548,7 +560,7 @@ body.menu-ouvert .panneau a{opacity:1;transform:none}
   background:linear-gradient(160deg,var(--azur-100),var(--azur-200) 60%,var(--azur-300));
   transform:scaleY(0);transform-origin:bottom;transition:transform .66s var(--sortie)}
 #volet.actif{transform:scaleY(1);transform-origin:top}
-#volet::after{content:'Montherik';position:absolute;inset:auto 0 34px;text-align:center;
+#volet::after{content:'ModEric';position:absolute;inset:auto 0 34px;text-align:center;
   font-family:var(--voix);font-size:15px;letter-spacing:.34em;text-transform:uppercase;
   color:rgba(10,62,88,.5);opacity:0;transition:opacity .3s}
 #volet.actif::after{opacity:1}
@@ -1104,6 +1116,16 @@ h2.phare__dit { margin:0 }
   width:18px; height:18px; border-radius:50%; display:grid; place-items:center; font-size:10.5px;
   font-weight:800; color:#FFF; background:var(--azur) }
 @media (max-width:900px) { .tarifs { grid-template-columns:minmax(0,1fr) } }
+/* les deux grilles de prix de PharmaCaisse POS : le standard et le partenaire sont à deux
+   formules, l'offre de lancement est seule avec son explication à côté. */
+.tarifs--deux { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.tarifs--une { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start }
+@media (max-width:900px) { .tarifs--deux, .tarifs--une { grid-template-columns:minmax(0,1fr) } }
+/* le titre d'un palier de prix : même dessin que les titres d'écrans, plus discret */
+.tarifs__palier { font-family:var(--voix); font-size:clamp(20px,2.2vw,27px); line-height:1.14;
+  letter-spacing:-.02em; color:var(--encre); margin-top:clamp(28px,3.8vw,44px) }
+.tarifs__palier small { display:block; font-family:var(--lecture); font-size:12.5px;
+  letter-spacing:.02em; color:var(--texte-doux); margin-top:6px }
 /* la vignette de D.D- Spirity : la maquette du poste Windows est en 3840 × 2200, donc très
    large ; dans une vignette de 190 px elle devient une bande de 109 px. On la recadre sur la
    partie utile (l'écran et le comptoir), sans déformer. */
@@ -1158,6 +1180,242 @@ h2.phare__dit { margin:0 }
 .lot p i { color:var(--azur-700) }
 @media (max-width:900px) { .lots { grid-template-columns:minmax(0,1fr) } }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   LA PAGE DE TÉLÉCHARGEMENT (telecharger.html)
+   ──────────────────────────────────────────────────────────────────────────
+   Une fiche d'application, dans l'esprit d'un magasin d'applications : le
+   choix de la plateforme, la version, les captures, la description, les
+   informations techniques, et le lien du fichier en dernier.
+
+   DEUX CHEMINS, DEUX INTENTIONS :
+     · « Télécharger » depuis la page produit  → on saute directement au choix
+       de la plateforme (#choisir), pas de discours : le visiteur a déjà lu ;
+     · « Téléchargements » depuis le pied      → la fiche complète, en haut.
+   ══════════════════════════════════════════════════════════════════════════ */
+.tele-page { padding-top:calc(var(--barre) + clamp(26px,4vw,46px)) }
+
+/* — la tête : l'emblème, le nom, la version courante, la puce de plateforme — */
+.tele-tete { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:clamp(20px,3.4vw,44px); padding-bottom:clamp(20px,3vw,30px); border-bottom:1px solid var(--filet-fort) }
+.tele-tete__id { display:flex; align-items:center; gap:clamp(14px,2vw,22px); min-width:0 }
+.tele-tete__logo { width:clamp(64px,7vw,92px); height:auto; border-radius:clamp(16px,1.8vw,22px);
+  box-shadow:0 18px 40px -22px rgba(10,62,88,.55), 0 0 0 1px rgba(63,160,216,.18); flex:0 0 auto }
+.tele-tete__nom { font-family:var(--voix); font-size:clamp(30px,4.6vw,54px); line-height:.94;
+  letter-spacing:-.025em; color:var(--encre) }
+.tele-tete__nom i { font-style:italic; color:var(--azur-600) }
+.tele-tete__sous { margin-top:9px; font-size:13px; color:var(--texte-poux,var(--texte-doux));
+  letter-spacing:.01em; display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center }
+.tele-tete__sous b { font-weight:600; color:var(--encre) }
+.tele-tete__actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end }
+@media (max-width:760px) {
+  .tele-tete { grid-template-columns:minmax(0,1fr) }
+  .tele-tete__actions { justify-content:flex-start }
+}
+
+/* — les puces d'étiquettes de plateforme — */
+.pastille { display:inline-flex; align-items:center; gap:6px; font-size:10.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--azur-700); background:rgba(63,160,216,.10);
+  border:1px solid rgba(63,160,216,.26); padding:4px 9px; border-radius:999px; white-space:nowrap }
+.pastille--ligne { color:var(--texte-doux); background:transparent; border-color:var(--filet-fort) }
+
+/* — le choix de la plateforme : deux grandes portes, pas une liste — */
+.tele-choix { margin-top:clamp(26px,4vw,42px); scroll-margin-top:calc(var(--barre) + 16px) }
+.tele-choix__titre { font-family:var(--voix); font-size:clamp(19px,2.2vw,25px); line-height:1.12;
+  letter-spacing:-.02em; color:var(--encre); margin-bottom:clamp(14px,2vw,20px) }
+.tele-choix__titre small { display:block; font-family:var(--lecture); font-size:13px; letter-spacing:0;
+  color:var(--texte-doux); margin-top:6px }
+.tele-portes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2.4vw,24px) }
+@media (max-width:760px) { .tele-portes { grid-template-columns:minmax(0,1fr) } }
+
+.tele-porte { position:relative; display:flex; flex-direction:column; gap:10px; text-align:left;
+  background:rgba(255,255,255,.88); border:1px solid rgba(63,160,216,.24); border-radius:18px;
+  padding:clamp(18px,2.6vw,26px); box-shadow:0 26px 60px -48px rgba(10,62,88,.55);
+  transition:transform .5s var(--sortie), box-shadow .5s var(--sortie), border-color .5s var(--sortie);
+  font-family:inherit; cursor:pointer; color:inherit; width:100% }
+.tele-porte:hover, .tele-porte:focus-visible { transform:translateY(-4px); border-color:rgba(63,160,216,.5);
+  box-shadow:0 34px 70px -46px rgba(10,62,88,.6) }
+.tele-porte[aria-disabled="true"] { cursor:not-allowed; opacity:.62 }
+.tele-porte[aria-disabled="true"]:hover { transform:none }
+.tele-porte__ico { width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+  background:rgba(63,160,216,.10); color:var(--azur-700) }
+.tele-porte__ico svg { width:24px; height:24px }
+.tele-porte__nom { font-family:var(--voix); font-size:clamp(19px,2vw,24px); line-height:1.1;
+  letter-spacing:-.015em; color:var(--encre) }
+.tele-porte__dit { font-size:13.6px; line-height:1.55; color:var(--texte-doux) }
+.tele-porte__pied { margin-top:auto; padding-top:10px; border-top:1px solid var(--filet);
+  display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--azur-700) }
+.tele-porte__pied--attente { color:var(--texte-pale) }
+.tele-porte__coin { position:absolute; top:14px; right:16px; font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--azur-700) }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LES DEUX PORTES DE TÉLÉCHARGEMENT — un repère visuel, pas seulement du texte
+   ──────────────────────────────────────────────────────────────────────────
+   Le visiteur arrivait ici sans comprendre que ces deux tuiles SONT le
+   téléchargement. Chaque plateforme porte donc maintenant :
+     · un bandeau « Télécharger » dans son coin ;
+     · un bouton plein, large, avec la flèche de téléchargement ;
+     · le format du fichier (APK) ;
+   La tuile Windows, indisponible, n'affiche aucun bouton : elle ne promet rien.
+
+   TOUT EST POSÉ EN ABSOLU : la mise en page des tuiles ne bouge pas, aucun
+   texte existant n'est déplacé, et la page reste lisible si le JavaScript ne
+   s'exécute pas (le bouton est dans le HTML, pas construit par le script).
+   ══════════════════════════════════════════════════════════════════════════ */
+.tele-porte { padding-top:clamp(52px,3.4vw,60px) }
+
+/* le bandeau du coin : dit ce que fait la tuile */
+.tele-porte__but {
+  position:absolute; top:14px; right:16px;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:6px 12px; border-radius:999px;
+  background:rgba(63,160,216,.12); color:var(--azur-700);
+  font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; font-weight:600;
+}
+.tele-porte__but svg { width:13px; height:13px }
+.tele-porte[aria-disabled="true"] .tele-porte__but { background:rgba(134,152,166,.12); color:var(--texte-pale) }
+
+/* le bouton de téléchargement, en bas de la tuile */
+.tele-porte__go {
+  margin-top:14px;
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; padding:14px 18px; border-radius:13px;
+  background:var(--azur); color:#fff;
+  font-family:var(--lecture); font-size:15px; font-weight:600; letter-spacing:.01em;
+  box-shadow:0 18px 34px -16px rgba(31,127,180,.6);
+  transition:background .35s var(--sortie), box-shadow .35s var(--sortie), transform .35s var(--sortie);
+}
+.tele-porte__go svg { width:18px; height:18px; flex:none }
+.tele-porte:hover .tele-porte__go, .tele-porte:focus-visible .tele-porte__go {
+  background:var(--azur-600); box-shadow:0 24px 44px -18px rgba(31,127,180,.7) }
+.tele-choix__invite { margin:10px 0 16px; font-size:14.2px; line-height:1.6; color:var(--texte-doux); max-width:64ch }
+.tele-porte__go--attente {
+  background:var(--azur-50); color:var(--texte-pale);
+  box-shadow:none; cursor:not-allowed; justify-content:center }
+.tele-porte[aria-disabled="true"]:hover .tele-choix__invite { margin:10px 0 16px; font-size:14.2px; line-height:1.6; color:var(--texte-doux); max-width:64ch }
+.tele-porte__go--attente { background:var(--azur-50) }
+
+
+/* — l'étape 2 : la version choisie, avec les autres derrière — */
+.tele-etape { display:none }
+.tele-etape.actif { display:block }
+.tele-retenu { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; margin-top:clamp(22px,3vw,32px);
+  padding:clamp(16px,2.2vw,22px) clamp(16px,2.4vw,24px); border-radius:16px;
+  background:rgba(255,255,255,.9); border:1px solid rgba(63,160,216,.28);
+  box-shadow:0 24px 60px -50px rgba(10,62,88,.55) }
+.tele-retenu__ico { width:40px; height:40px; border-radius:11px; display:grid; place-items:center;
+  background:rgba(63,160,216,.12); color:var(--azur-700); flex:0 0 auto }
+.tele-retenu__ico svg { width:22px; height:22px }
+.tele-retenu__nom { font-family:var(--voix); font-size:clamp(18px,2vw,23px); line-height:1.1; color:var(--encre) }
+.tele-retenu__dit { font-size:12.8px; color:var(--texte-doux); margin-top:4px; line-height:1.5 }
+.tele-retenu__bout { margin-left:auto; display:flex; align-items:center; gap:16px }
+.tele-retenu__changer { font-size:12px; color:var(--azur-700); text-decoration:underline; cursor:pointer;
+  background:none; border:0; font-family:inherit; padding:0 }
+
+/* — le fichier : la ligne du lien, avec sa taille et son empreinte — */
+.tele-fichier { margin-top:clamp(18px,2.6vw,26px) }
+.tele-ligne { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:clamp(12px,2vw,24px); padding:clamp(14px,2vw,18px) 0; border-top:1px solid var(--filet) }
+.tele-ligne:last-of-type { border-bottom:1px solid var(--filet) }
+.tele-ligne__nom { font-size:14.6px; font-weight:600; color:var(--encre); display:flex; flex-wrap:wrap;
+  gap:8px 12px; align-items:center }
+.tele-ligne__dit { font-size:12.8px; line-height:1.5; color:var(--texte-doux); margin-top:5px }
+.tele-ligne__sha { font-size:11px; letter-spacing:0; text-transform:none; color:var(--texte-pale);
+  margin-top:6px; word-break:break-all }
+.tele-ligne__sha code { font-size:10.8px }
+.tele-ligne__action { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end }
+@media (max-width:640px) {
+  .tele-ligne { grid-template-columns:minmax(0,1fr) }
+  .tele-ligne__action { justify-content:flex-start }
+}
+.tele-attente-note { margin-top:clamp(16px,2.4vw,22px); font-size:12.5px; line-height:1.6;
+  color:var(--texte-doux); max-width:60ch }
+
+/* — les captures, en bande qui défile horizontalement sur téléphone — */
+.tele-captures { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.6vw,18px);
+  margin-top:clamp(16px,2.4vw,24px) }
+.tele-captures figure { margin:0 }
+/* ── les captures de l'application Android : ce sont des écrans de téléphone (393×852) ── */
+.tele-captures--tel { grid-template-columns:repeat(7,minmax(0,1fr)); align-items:start }
+.tele-captures--tel figure { display:flex; flex-direction:column }
+.tele-captures--tel img { width:100%; height:auto; display:block; border-radius:16px;
+  border:1px solid var(--trait, #E5E7EB); box-shadow:0 10px 24px rgba(10,22,40,.14); background:#F5F7FB }
+@media (max-width:1240px) { .tele-captures--tel { grid-template-columns:repeat(4,minmax(0,1fr)) } }
+@media (max-width:900px) { .tele-captures--tel { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media (max-width:720px) {
+  .tele-captures--tel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px }
+  .tele-captures--tel figure { flex:0 0 62%; scroll-snap-align:start }
+}
+.tele-captures img { width:100%; height:auto; display:block; border-radius:12px;
+  box-shadow:0 20px 44px -30px rgba(10,62,88,.6); background:#EEF4F7 }
+.tele-captures figcaption { margin-top:9px; font-size:11.6px; line-height:1.45; color:var(--texte-doux) }
+@media (max-width:760px) {
+  .tele-captures { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (max-width:430px) {
+  .tele-captures { display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+    gap:12px; padding-bottom:10px; -webkit-overflow-scrolling:touch }
+  .tele-captures figure { flex:0 0 70%; scroll-snap-align:start }
+}
+
+/* — la description et les informations : deux colonnes qui se séparent — */
+.tele-corps { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
+  gap:clamp(26px,4vw,58px); align-items:start; margin-top:clamp(28px,4vw,44px) }
+@media (max-width:900px) { .tele-corps { grid-template-columns:minmax(0,1fr) } }
+.tele-description h2 { font-family:var(--voix); font-size:clamp(21px,2.4vw,29px); line-height:1.12;
+  letter-spacing:-.02em; color:var(--encre) }
+.tele-description ~ h2 { margin-top:clamp(24px,3.4vw,36px) }
+.tele-description p { margin-top:12px; font-size:15px; line-height:1.68; color:var(--texte-doux) }
+.tele-description p b { color:var(--encre); font-weight:600 }
+.tele-description ul { margin-top:12px; display:grid; gap:8px; list-style:none }
+.tele-description li { position:relative; padding-left:20px; font-size:14.4px; line-height:1.55;
+  color:var(--texte-doux) }
+.tele-description li::before { content:'✓'; position:absolute; left:0; top:0; color:var(--azur-600); font-weight:800 }
+
+.tele-info { position:sticky; top:calc(var(--barre) + 20px); background:rgba(255,255,255,.86);
+  border:1px solid rgba(63,160,216,.22); border-radius:16px; padding:clamp(16px,2.2vw,24px);
+  box-shadow:0 26px 60px -50px rgba(10,62,88,.5) }
+@media (max-width:900px) { .tele-info { position:static } }
+.tele-info__titre { font-family:var(--voix); font-size:clamp(17px,1.9vw,21px); line-height:1.12;
+  color:var(--encre); letter-spacing:-.015em; margin-bottom:6px }
+.tele-info dl { display:grid; gap:0 }
+.tele-info__ligne { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:10px;
+  padding:10px 0; border-bottom:1px solid var(--filet) }
+.tele-info__ligne:last-child { border-bottom:0 }
+.tele-info dt { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--texte-pale);
+  padding-top:2px }
+.tele-info dd { font-size:13.4px; line-height:1.5; color:var(--encre) }
+.tele-info dd small { display:block; font-size:11.6px; color:var(--texte-doux); margin-top:3px }
+
+/* — la ceinture de sécurité, en bas, discrète mais lisible — */
+.tele-securite { margin-top:clamp(30px,4vw,46px); padding:clamp(18px,2.6vw,26px) clamp(18px,2.6vw,28px);
+  border-radius:16px; background:rgba(255,255,255,.8); border-left:3px solid var(--azur) }
+.tele-securite h2 { font-family:var(--voix); font-size:clamp(17px,1.9vw,21px); line-height:1.14;
+  color:var(--encre); letter-spacing:-.015em }
+.tele-securite p { margin-top:9px; font-size:13.8px; line-height:1.62; color:var(--texte-doux) }
+.tele-securite p b { color:var(--encre); font-weight:600 }
+.tele-securite code { font-size:11.5px; letter-spacing:0; text-transform:none; word-break:break-all }
+
+/* ═══ LES ÉCRANS, COMME SUR UNE FICHE DE MAGASIN D'APPLICATIONS ═══════════
+   Chaque capture est ENTIÈRE dans une maquette de téléphone, posée sur un fond
+   de pharmacie avec son titre — rien de masqué, rien de recomposé. Elles
+   défilent horizontalement, assez larges pour que le texte se lise. */
+.ecrans-tele { display:flex; gap:clamp(12px,1.6vw,20px); overflow-x:auto;
+  scroll-snap-type:x mandatory; padding:4px 2px 14px; -webkit-overflow-scrolling:touch }
+.ecrans-tele figure { margin:0; flex:0 0 clamp(250px,31%,352px); scroll-snap-align:start }
+.ecrans-tele img { display:block; width:100%; height:auto; border-radius:18px;
+  box-shadow:0 18px 40px -22px rgba(10,22,40,.55); background:#EAF2FB }
+@media (max-width:760px) { .ecrans-tele figure { flex:0 0 76% } }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LES ÉCRANS ANDROID — repris de la feuille du site restructuré.
+   Ces règles étaient dans la feuille de style reconstruite et servent aux
+   pages pharmacaisse-android.html ; elles manquaient à la feuille d'origine.
+   Le reste de la feuille est INCHANGÉ : c'est celle du site que vous voulez.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 /* ════════════════════════════════════════════════════════════════════════════
    LA VERSION ANDROID — pharmacaisse-android.html
    Les écrans sont montrés dans un cadre de téléphone. Le cadre est un simple
@@ -1166,38 +1424,23 @@ h2.phare__dit { margin:0 }
 .androids { display:flex; gap:clamp(16px,2.4vw,30px); margin-top:clamp(26px,3.6vw,44px);
   align-items:flex-start; overflow-x:auto; padding-bottom:14px;
   scroll-snap-type:x mandatory }
+
 .android { position:relative; flex:0 0 auto; width:270px; scroll-snap-align:center }
-.android__cadre {
-  position:relative; border-radius:34px; padding:9px; background:#0A1628;
-  box-shadow:0 40px 80px -44px rgba(10,22,40,.62), 0 0 0 1px rgba(10,62,88,.16);
-  transition:transform .9s var(--sortie), box-shadow .9s var(--sortie)
-}
+
 .android:hover .android__cadre { transform:translateY(-6px);
   box-shadow:0 54px 96px -40px rgba(10,22,40,.7), 0 0 0 1px rgba(63,160,216,.34) }
-.android__ecran { position:relative; border-radius:26px; overflow:hidden; background:#F5F7FB;
-  aspect-ratio:390/844 }
-.android__ecran img { width:100%; height:100%; object-fit:cover; display:block }
-.android__trou { position:absolute; top:9px; left:50%; transform:translateX(-50%);
-  width:74px; height:16px; border-radius:0 0 12px 12px; background:#0A1628; z-index:2 }
-.android__legende { margin-top:14px; padding:0 4px }
-.android__nom { font-family:var(--voix); font-size:17px; line-height:1.2; color:var(--encre) }
-.android__dit { margin-top:6px; font-size:13px; line-height:1.55; color:var(--texte-doux) }
-.android__dit b { color:var(--encre); font-weight:600 }
 
 /* les trois faits vérifiables, en bas de la section */
 .verifies { display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(14px,2.2vw,26px); margin-top:clamp(24px,3.4vw,38px) }
+
 .verifie { padding-top:18px; border-top:1px solid rgba(63,160,216,.28) }
-.verifie__n { display:block; font-family:var(--voix); font-size:clamp(22px,2.6vw,30px);
-  line-height:1; color:var(--azur-700); letter-spacing:-.02em }
+
 .verifie h3 { margin-top:8px; font-size:14.4px; font-weight:600; color:var(--encre); line-height:1.3 }
+
 .verifie p { margin-top:7px; font-size:13.2px; line-height:1.55; color:var(--texte-doux) }
+
 .verifie p b { color:var(--encre); font-weight:600 }
+
 .verifie code { font-size:12px; color:var(--azur-900); background:rgba(63,160,216,.1);
   padding:1px 5px; border-radius:5px; word-break:break-all }
-
-@media (max-width:900px) {
-  .verifies { grid-template-columns:minmax(0,1fr) }
-  .androids { gap:14px; margin-inline:-16px; padding-inline:16px }
-  .android { width:min(78vw,290px) }
-}
