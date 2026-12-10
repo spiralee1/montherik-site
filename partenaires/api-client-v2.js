@@ -40,7 +40,12 @@ export const EN_APERCU = !/^https?:/.test(ORIGINE) || ORIGINE === 'file:';
 const PUBLIE = false;   /* ← remplacé par true à la génération */
 
 export const AVEC_SERVEUR = !PUBLIE && ORIGINE !== 'file:'
-  && /^(localhost|127\.0\.0\.1)$/.test(typeof location !== 'undefined' ? location.hostname : '');
+  && /^(localhost|127\.0\.0\.1)$/.test(typeof location !== 'undefined' ? location.hostname : '')
+  /* ET SEULEMENT SI UN SERVEUR EXISTE VRAIMENT. Sur montherik.com, les pages
+     sont des fichiers déposés : rien ne s'exécute côté serveur, /api/... ne
+     répond pas. Ce drapeau est posé par la page qui sait où elle est servie ;
+     à défaut, aucune tentative vers /api/ n'est faite. */
+  && (typeof window !== 'undefined' && window.MP_SERVEUR === true);
 
 let modeApercu = false;
 export function apercuActif() {

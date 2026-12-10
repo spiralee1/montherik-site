@@ -166,7 +166,11 @@ export async function creerVitrine({ marque, nomAffiche, representant, pays, wha
     slug: r.slug,
     code: r.code,
     /* l'adresse réelle de la page publiée pour cette vitrine */
-    lien: `${adressePublique()}p/${r.slug}/`,
+    /* L'ADRESSE DE LA VITRINE, dans la forme que l'hébergeur sait servir.
+       Un hôte de fichiers fixes ne crée pas de dossier à la demande : il n'y a
+       pas de /p/<slug>/ par partenaire, ce chemin répondait 404. La page est
+       servie une seule fois, et c'est le slug qui la désigne. */
+    lien: `${adressePublique()}p/?v=${encodeURIComponent(r.slug)}`,
     jeton: r.jeton,
     lienModification: `${adressePublique()}modifier.html?lien=${r.jeton}`,
     avertissement:
