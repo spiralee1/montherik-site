@@ -25,7 +25,6 @@ PRIORITE = {
     'pharmacaisse/pharmacaisse-android.html': '0.7', 'dd-spirity/dd-spirity-terrain.html': '0.7',
     'tiktok.html': '0.7',
     'contact.html': '0.6',
-    'mentions-legales.html': '0.3',
 }
 FREQ = {'index.html': 'weekly'}
 
