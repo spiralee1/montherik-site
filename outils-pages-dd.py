@@ -41,7 +41,7 @@ def tete(titre, desc, chemin):
 <meta property="og:locale" content="fr_CD">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://montherik.com/assets/medias/maquette-terrain.jpg">
+<meta property="og:image" content="https://montherik.com/assets/medias/maquette-dd.jpg">
 <meta property="og:url" content="https://montherik.com/{chemin}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{PROF}assets/img/logo.svg" type="image/svg+xml">
@@ -89,6 +89,7 @@ PIED = f'''
       <a href="{PROF}telecharger.html">Télécharger PharmaCaisse POS</a>
       <a href="{PROF}telecharger.html">Télécharger D.D- Spirity</a>
       <a href="{PROF}partenaires/">Nos partenaires</a>
+      <a href="{PROF}faq.html">Questions fréquentes</a>
       <a href="{PROF}liens.html">Nos liens</a>
       <a href="{PROF}contact.html">Contact</a>
     </span>
