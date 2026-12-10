@@ -632,6 +632,133 @@ P4 = [
          ("sans-internet.html", "Autre sujet", "Travailler sans internet")]),
 ]
 
+P5 = [
+    hero("Choisir · PharmaCaisse POS",
+         "Un cahier ne tombe jamais en panne.<br><i>C'est son plus grand avantage.</i>",
+         "Et c'est aussi ce qui le rend difficile à remplacer. Cette page ne cherche pas à vous "
+         "vendre un logiciel : elle pose les questions qui permettent de savoir si vous en avez "
+         "besoin — y compris quand la réponse est non."),
+
+    prose("Ce que le cahier gagne, très honnêtement",
+          ["Il faut commencer par là, parce que c'est vrai et parce qu'un pharmacien le sait déjà.",
+           "<strong>Il ne tombe pas en panne.</strong> Pas de courant, pas de mise à jour, pas de "
+           "fichier corrompu, pas de sauvegarde oubliée. Une panne de courant n'efface pas un cahier.",
+           "<strong>Il ne demande aucune formation.</strong> N'importe quelle vendeuse sait écrire "
+           "une ligne. Un logiciel demande un apprentissage, et cet apprentissage a un coût réel les "
+           "premières semaines.",
+           "<strong>Il ne coûte rien à l'achat.</strong> C'est un argument qu'on sous-estime quand on "
+           "vend un logiciel : pour une petite officine, l'argent d'un logiciel est un argent qui ne "
+           "part pas en stock.",
+           "<strong>Il ne dépend de personne d'extérieur.</strong> Aucun fournisseur ne peut changer "
+           "les conditions, arrêter le produit, ou disparaître.",
+           "Une page qui passerait ces quatre lignes sous silence ne serait pas une comparaison : "
+           "ce serait une plaidoirie."]),
+
+    gestes("Les quatre questions qui tranchent",
+           "Il n'y a pas de bonne réponse universelle. Il y a votre situation, et quatre questions "
+           "suffisent presque toujours à savoir de quel côté elle penche.",
+           [("Combien de personnes au comptoir ?",
+             "Si une seule personne encaisse et connaît son stock par cœur, un cahier suffit "
+             "souvent — et un logiciel lui fera d'abord perdre du temps.",
+             "une main ou plusieurs"),
+            ("Combien de références ?",
+             "Quand le stock tient dans la tête, le cahier est un bon outil. Quand il faut chercher "
+             "un médicament pendant que la file attend, la question change.",
+             "mémoire ou recherche"),
+            ("Avez-vous besoin de savoir ce qui expire ?",
+             "Si personne ne se pose la question aujourd'hui, le cahier suffit. Si une boîte périmée "
+             "vous a déjà coûté de l'argent, c'est le signe.",
+             "le vrai déclencheur"),
+            ("Qui tiendra le fichier si vous partez ?",
+             "Un cahier se transmet à n'importe qui. Un tableur se transmet à celui qui l'a fait. "
+             "Cette question décide souvent à elle seule.",
+             "transmission ou dépendance",)]),
+
+    table("La comparaison, ligne par ligne", [
+        ("Coût de départ",
+         "<strong>Le cahier gagne.</strong> Quelques pages et un stylo contre l'achat d'un logiciel."
+         "<small>C'est un vrai avantage, pas un faux argument.</small>"),
+        ("Panne de courant",
+         "<strong>Le cahier gagne.</strong> Aucune panne n'efface une page écrite."
+         "<small>Le logiciel demande un onduleur, et le poste doit être sauvegardé.</small>"),
+        ("Formation de l'équipe",
+         "<strong>Le cahier gagne.</strong> Savoir écrire suffit."
+         "<small>Le logiciel demande quelques jours d'adaptation, à prévoir.</small>"),
+        ("Justesse du stock",
+         "<strong>Le logiciel gagne.</strong> Le stock se déduit à chaque vente, sans ressaisie."
+         "<small>Le cahier dépend de la recopie du soir, et la recopie se rate.</small>"),
+        ("Dates de péremption",
+         "<strong>Le logiciel gagne.</strong> FEFO automatique, boîte périmée bloquée à la caisse, "
+         "liste chiffrée des trois mois.<small>Aucun cahier ne calcule un cumul.</small>"),
+        ("Comptage du soir",
+         "<strong>Le logiciel gagne.</strong> Le tiroir se compte devise par devise, l'écart se lit."
+         "<small>Le cahier donne un total, sans dire d'où vient l'écart.</small>"),
+        ("Plusieurs vendeuses",
+         "<strong>Le logiciel gagne.</strong> Un seul chiffre pour tout le monde."
+         "<small>Trois cahiers, ce sont trois vérités à réconcilier le soir.</small>"),
+        ("Historique",
+         "<strong>Le logiciel gagne.</strong> Chaque vente, chaque fait, daté et consultable."
+         "<small>Un cahier archivé se consulte page par page, quand il est encore lisible.</small>"),
+        ("Recherche d'un produit",
+         "<strong>Le logiciel gagne.</strong> Code-barres, nom, deux lettres."
+         "<small>C'est ce qui fait avancer la file.</small>"),
+        ("Transmission à un successeur",
+         "<strong>Le cahier gagne.</strong> Il se donne tel quel, sans mode d'emploi."
+         "<small>Un tableur mal tenu ne se transmet pas ; un logiciel demande une passation.</small>"),
+    ]),
+
+    prose("Les trois cas où il ne faut pas acheter de logiciel",
+          ["Cette liste est courte, et elle est sérieuse. Si vous vous reconnaissez, ne l'achetez "
+           "pas : vous perdriez du temps et de l'argent, et vous finiriez par revenir au cahier en "
+           "disant que « l'informatique ne marche pas ici ».",
+           "<strong>Premier cas : une seule personne au comptoir, une centaine de références, et un "
+           "stock qu'elle connaît par cœur.</strong> Le gain de vitesse serait nul, et le coût "
+           "d'apprentissage réel. Attendez d'avoir une deuxième vendeuse.",
+           "<strong>Deuxième cas : pas d'électricité fiable et pas d'onduleur.</strong> Un logiciel "
+           "sans courant ne sert à rien, et une coupure au milieu d'une vente est pire qu'un cahier. "
+           "L'onduleur n'est pas un accessoire : c'est la condition.",
+           "<strong>Troisième cas : personne pour tenir la sauvegarde.</strong> Un registre unique "
+           "non sauvegardé est <em>plus</em> fragile qu'un cahier, pas moins. Si personne ne peut "
+           "être nommé pour vérifier une sauvegarde une fois par semaine, le cahier est le choix "
+           "raisonnable."]),
+
+    prose("Les trois cas où le cahier coûte déjà plus cher",
+          ["L'inverse existe aussi, et il se reconnaît à des signes très concrets — pas à une "
+           "impression.",
+           "<strong>Quand vous avez refait l'inventaire plus de deux fois sans que l'écart "
+           "disparaisse.</strong> C'est le signe que la saisie manuelle ne suit plus le rythme des "
+           "ventes. Recompter encore une fois ne changera rien.",
+           "<strong>Quand une boîte périmée vous a coûté de l'argent ce mois-ci.</strong> Une seule "
+           "fois suffit à payer plusieurs mois de logiciel. Et le cahier ne vous préviendra jamais "
+           "à l'avance.",
+           "<strong>Quand la recopie du soir prend une heure.</strong> Une heure par jour, six jours "
+           "par semaine, c'est du temps qui ne produit rien — ni vente, ni conseil, ni repos. "
+           "Multipliez par les mois et comparez au prix du logiciel.",
+           "Et un signe qui ne trompe pas : <strong>si vous gardez un cahier en parallèle « au cas "
+           "où »,</strong> c'est que le cahier ne suffit plus. Deux registres ne valent pas mieux "
+           "qu'un seul, quel qu'il soit."]),
+
+    prose("Et un tableur, alors ?",
+          ["Entre le cahier et le logiciel, il y a le tableur — et c'est souvent la première étape. "
+           "Il calcule juste, il est gratuit, et il n'a besoin d'aucun serveur.",
+           "Ce qu'il ne fait pas, c'est le lien entre le calcul et la vente : il ne sait pas qu'une "
+           "boîte vient de sortir du rayon. Il faut donc retourner le lui dire, et c'est là qu'il "
+           "s'écarte de la réalité — d'une boîte, puis de dix, puis il devient un document "
+           "historique.",
+           "Si vous êtes déjà sur un tableur et que l'écart revient, la marche à suivre est "
+           "détaillée ici : <a href=\"remplacer-excel.html\"><strong>Quitter Excel sans perdre son "
+           "stock</strong></a>."]),
+
+    fin("La bonne question n'est pas<br><i>« cahier ou logiciel ».</i>",
+        "C'est : combien de temps votre organisation actuelle vous coûte-t-elle, chaque semaine ? "
+        "Si la réponse est « rien », gardez votre cahier. Si elle est « trop », nous pouvons en "
+        "parler sans engagement.",
+        [("index.html", "Le produit", "PharmaCaisse POS, écran par écran"),
+         ("remplacer-excel.html", "Migration", "Quitter Excel sans perdre son stock"),
+         ("../faq.html", "Questions", "Ce qu'on nous demande avant de télécharger")]),
+]
+
+
 for slug, titre, desc, sections in [
     ("gerer-les-peremptions",
      "Gérer les péremptions d'une pharmacie, sans Excel · PharmaCaisse POS",
@@ -649,6 +776,10 @@ for slug, titre, desc, sections in [
      "Quitter Excel pour un logiciel de caisse, sans perdre son stock · PharmaCaisse POS",
      "Les cinq signes qui disent qu'un tableur ne suit plus une pharmacie, et la migration en quatre étapes sans fermer l'officine : le catalogue, l'inventaire rayon par rayon, la caisse en parallèle une semaine, puis l'arrêt du cahier.",
      P4),
+    ("logiciel-ou-cahier",
+     "Cahier ou logiciel de caisse : comment choisir · PharmaCaisse POS",
+     "Une comparaison honnête entre le cahier de caisse et un logiciel : ce que le cahier gagne (panne, formation, coût, transmission), ce que le logiciel gagne (stock juste, péremptions, comptage par devise), et les trois cas où il ne faut pas acheter de logiciel.",
+     P5),
 ]:
     p, taille = ecrire(slug, titre, desc, sections)
     print(f"écrite : {p}  ·  {taille//1024} Ko")

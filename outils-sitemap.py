@@ -27,6 +27,7 @@ PRIORITE = {
     'pharmacaisse/francs-et-dollars.html': '0.7',
     'pharmacaisse/sans-internet.html': '0.7',
     'pharmacaisse/remplacer-excel.html': '0.7',
+    'pharmacaisse/logiciel-ou-cahier.html': '0.8',
     'faq.html': '0.8',
     'dd-spirity/cahier-appel-numerique.html': '0.7',
     'dd-spirity/registre-de-discipline.html': '0.7',
