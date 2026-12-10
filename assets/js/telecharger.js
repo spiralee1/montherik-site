@@ -10,11 +10,14 @@
    La liste des versions n'est PAS écrite ici : elle vient de `versions.js`.
    Une version nouvelle n'oblige donc à toucher qu'un seul fichier.
 
-   Deux entrées possibles :
-     · telecharger.html           → la fiche complète, choix en bas de page ;
-     · telecharger.html#choisir   → on saute au choix (bouton de la page produit) ;
-     · telecharger.html?plateforme=android → le choix est déjà fait, on va droit
-       aux fichiers (bouton des vitrines partenaires).
+   Une entrée simple, et une seule :
+     · telecharger.html           → la fiche complète ; le choix de plateforme
+                                    est en bas de page, le visiteur le fait.
+
+   La forme ?plateforme=... a existé et n'existe plus : elle ouvrait la page dans
+   un état choisi d'avance, ce qui surprenait plus qu'aidait. Si une adresse
+   pareille est encore appelée (signet, lien partagé), on l'ignore et la page
+   s'ouvre normalement.
    ══════════════════════════════════════════════════════════════════════════ */
 'use strict';
 (function () {
@@ -192,14 +195,9 @@
     var c = $('#choisir'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  /* ═══ l'entrée : #choisir, ?plateforme=android, ou la fiche en haut ═══ */
-  var params = new URLSearchParams(location.search);
-  var demande = (params.get('plateforme') || '').toLowerCase();
-
+  /* ═══ l'entrée : #choisir, ou la fiche en haut de page ═══ */
   peindrePortes();
-  if (['android', 'windows'].indexOf(demande) >= 0) {
-    choisir(demande, true);
-  } else if (location.hash === '#choisir' || location.hash === '#telecharger') {
+  if (location.hash === '#choisir' || location.hash === '#telecharger') {
     var c = $('#choisir');
     if (c) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
   }

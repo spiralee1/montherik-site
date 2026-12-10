@@ -46,7 +46,7 @@ const dollars = (v) => {
 };
 
 /** La fiche de téléchargement officielle — la seule adresse à connaître. */
-export const FICHE_TELECHARGEMENT = 'https://montherik.com/telecharger.html?plateforme=android';
+export const FICHE_TELECHARGEMENT = 'https://montherik.com/telecharger.html';
 
 const PRIX_DEFAUT = {
   standard: { mensuel: 19.99, annuel: 199.99 },
