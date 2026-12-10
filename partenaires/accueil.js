@@ -1,7 +1,7 @@
 
 import {
   catalogue, genererCode, creerVitrine, copier, toast, logoHtml, echapper
-} from './api-client.js';
+} from './api-client-v2.js';
 import { BIO_PAR_DEFAUT } from './rendu-vitrine.js';
 
 const $ = (s) => document.querySelector(s);
