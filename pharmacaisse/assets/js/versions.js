@@ -50,11 +50,24 @@ window.PHARMACAISSE_VERSIONS = {
      s'affiche quand même, la ligne technique disparaît simplement. */
   android: [
     {
+      version: '4.0.16',
+      date: '2026-12-13',
+      taille: '112,3 Mo',
+      sha256: '3b70a733bc168f44fee47e6a477cee956a65b9caf949a2a65a0a1a94d8331d0f',
+      note: 'Le numéro d’assistance est à jour : +243 983 009 563.',
+      /* 4.0.16 : le +243 808 097 202, qui ne répondait plus, a été remplacé
+         PARTOUT — code de l'application, configuration de compilation, secrets
+         de la CI et poste Windows. Le numéro actif est +243 983 009 563.
+         Taille et empreinte mesurées sur CE fichier, téléchargé comme le fait
+         un visiteur (117 795 383 octets, somme 3b70a733…). */
+      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.16/PharmaCaisse-POS-Android-4.0.16.apk'
+    },
+    {
       version: '4.0.15',
       date: '2026-12-13',
       taille: '61,8 Mo',
       sha256: '94c1c6f1432892298a94b2916d09ca646189028129acede587eb264d90f57147',
-      note: 'La version courante : champ de vision réglable, boutons lisibles, caméra occultable.',
+      note: 'Pour réinstaller la version précédente (ancien numéro d’assistance).',
       /* ── L'ADRESSE QUI MARCHE POUR UN VISITEUR ──
          Le code source de PharmaCaisse est sur un dépôt PRIVÉ
          (kisalu-service/stockia-caisse-windows-pc) : une adresse de Release
