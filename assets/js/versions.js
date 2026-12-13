@@ -52,8 +52,8 @@ window.PHARMACAISSE_VERSIONS = {
     {
       version: '4.0.15',
       date: '2026-12-13',
-      taille: '112,3 Mo',
-      sha256: '5d5f3c7968a29e549f1aa99be120f0284e0be6eb4865160dd35c4ad967536ade',
+      taille: '61,8 Mo',
+      sha256: '94c1c6f1432892298a94b2916d09ca646189028129acede587eb264d90f57147',
       note: 'La version courante : champ de vision réglable, boutons lisibles, caméra occultable.',
       /* ── L'ADRESSE QUI MARCHE POUR UN VISITEUR ──
          Le code source de PharmaCaisse est sur un dépôt PRIVÉ
