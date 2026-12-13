@@ -24,6 +24,11 @@
    L'ADRESSE D'UN FICHIER est celle d'une Release GitHub :
      https://github.com/<compte>/<dépôt>/releases/download/<étiquette>/<fichier>
    ══════════════════════════════════════════════════════════════════════════ */
+/* Les blocs des pages écrivent data-tele="stockia:android" et
+   data-tele="stockia:windows" : « stockia » est le nom d'atelier du produit, il
+   est resté dans le HTML. On publie donc les deux clés, qui pointent sur les
+   MÊMES listes — sans quoi le bouton de la page produit ne trouvait rien et
+   restait sur « Bientôt disponible ». */
 window.PHARMACAISSE_VERSIONS = {
 
   /* ── ce qui ne change pas d'une version à l'autre ── */
@@ -45,15 +50,34 @@ window.PHARMACAISSE_VERSIONS = {
      s'affiche quand même, la ligne technique disparaît simplement. */
   android: [
     {
+      version: '4.0.15',
+      date: '2026-12-13',
+      taille: '112,3 Mo',
+      sha256: '5d5f3c7968a29e549f1aa99be120f0284e0be6eb4865160dd35c4ad967536ade',
+      note: 'La version courante : champ de vision réglable, boutons lisibles, caméra occultable.',
+      /* ── L'ADRESSE QUI MARCHE POUR UN VISITEUR ──
+         Le code source de PharmaCaisse est sur un dépôt PRIVÉ
+         (kisalu-service/stockia-caisse-windows-pc) : une adresse de Release
+         prise là renvoie 404 à quiconque n'a pas de compte — donc à tout le
+         monde. Le fichier est donc servi depuis le dépôt PUBLIC de
+         téléchargement (pharmacaisse-telechargements), qui ne contient que les
+         fichiers d'installation.
+
+         C'est le fichier .apk DIRECT : pas d'archive .zip, pas de page
+         intermédiaire, pas de compte. Vérifié sans jeton, en se faisant passer
+         pour un visiteur : HTTP 200, application/vnd.android.package-archive.
+
+         On nomme la version dans l'adresse plutôt que d'utiliser « latest » :
+         l'adresse reste valable même le jour où une version plus récente
+         paraît. */
+      url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.15/PharmaCaisse-POS-Android-4.0.15.apk'
+    },
+    {
       version: '4.0.12',
       date: '2026-12-04',
       taille: '61,8 Mo',
       sha256: 'dbc14006aeffce49552d9d7711b0ebfd43b31b76628f8dd75e660713f95c4ddb',
-      note: 'La version courante.',
-      /* 4.0.12 : on sert le fichier DE LA VERSION NOMMÉE, pas l'adresse
-         « latest » — elle a déjà désigné une autre version par le passé.
-         Le fichier fait 64 811 114 octets (61,8 Mo) et sa somme est celle
-         publiée dans le SHA256SUMS.txt de la Release android-4.0.12. */
+      note: 'Pour réinstaller la version précédente.',
       url: 'https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/android-4.0.12/PharmaCaisse-POS-Android-4.0.12.apk'
     },
     {
@@ -107,9 +131,10 @@ window.PHARMACAISSE_VERSIONS = {
   ],
 
   /* ── WINDOWS ──
-     Pour l'instant vide : la page affiche « Bientôt disponible » sur la porte
-     Windows, sans lien mort. Le jour où l'installeur est déposé, on ajoute un
-     objet ici — rien d'autre à toucher. */
+     L'installeur du poste existe (4.0.19, publié), mais sur le dépôt PRIVÉ du
+     code : son adresse renverrait 404 à un visiteur. Il sera déclaré ici le
+     jour où le fichier sera déposé sur le dépôt PUBLIC de téléchargement.
+     D'ici là, la page affiche « Bientôt disponible » — jamais un lien mort. */
   windows: []
 
   /* ── UNE VERSION PARAÎT ? ──
@@ -121,4 +146,13 @@ window.PHARMACAISSE_VERSIONS = {
 
      Tant que la Release n'existe pas, ce lien renverrait une erreur : on ne
      déclare donc une version QU'APRÈS l'avoir publiée sur GitHub. */
+};
+
+/* ── LES CLÉS ATTENDUES PAR LE HTML ──
+   Après la déclaration, pour ne pas dupliquer les listes : `stockia` EST le
+   produit PharmaCaisse. Les deux noms désignent le même tableau.
+   (`application.depot` plus bas indique le dépôt public qui sert les fichiers.) */
+window.PHARMACAISSE_VERSIONS.stockia = {
+  android: window.PHARMACAISSE_VERSIONS.android,
+  windows: window.PHARMACAISSE_VERSIONS.windows
 };
