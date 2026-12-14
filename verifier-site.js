@@ -153,6 +153,37 @@ ok('chaque bloc renvoie à une clé connue (' + blocs + ' blocs)', inconnus === 
 ok('aucun bouton de téléchargement en dur (href="#")', !pages.some(f => /href="#"[^>]*>\s*Télécharger/i.test(lire(f))));
 ok('aucun fichier .exe / .apk / .zip écrit à la main', !pages.some(f => /href="[^"]*\.(exe|apk|zip|msi)"/i.test(lire(f))));
 
+/* ── 8 bis. LE CACHE : le jeton doit suivre le fichier ── */
+// Un `versions.js` chargé sans jeton (ou avec un jeton périmé) reste dans le
+// navigateur du visiteur pendant quatre heures : il continue d'afficher
+// l'ancienne version et l'ancienne taille, alors que le site est corrigé. Ce
+// défaut a été vu pour de vrai : le bouton de téléchargement annonçait encore
+// « 112,3 Mo » après correction, parce que CETTE page-là — celle du bouton —
+// chargeait `versions.js` sans jeton, contrairement à toutes les autres.
+const crypto = require('crypto');
+const fichiersVersionnes = ['assets/js/versions.js', 'assets/js/site.js',
+                            'assets/js/telecharger.js', 'assets/js/telechargements.js',
+                            'assets/css/site.css'];
+const vus = {}, orphelins = [], absents = [];
+pages.forEach(f => {
+  [...lire(f).matchAll(/(?:src|href)="([^"]*?\/)?(assets\/(?:js|css)\/[\w.-]+)(?:\?v=([a-f0-9]+))?"/g)]
+    .forEach(m => {
+      const chemin = m[2], jeton = m[3];
+      if (!/^(js|css)\/(versions|site|telecharger|telechargements)\.(js|css)$/.test(chemin.split('assets/')[1])) return;
+      if (!jeton) { absents.push(chemin + ' sans jeton dans ' + f); return; }
+      vus[chemin] = jeton; vus['__fichier__' + chemin] = f;
+    });
+});
+Object.keys(vus).filter(k => !k.startsWith('__fichier__')).forEach(chemin => {
+  if (!existe(chemin)) return;
+  const reel = crypto.createHash('sha256').update(fs.readFileSync(chemin)).digest('hex').slice(0, 8);
+  if (vus[chemin] !== reel) orphelins.push(chemin + ' : jeton ' + vus[chemin] + ' alors que le fichier donne ' + reel);
+});
+ok('chaque fichier de script et de style est chargé avec un jeton de cache',
+  absents.length === 0, absents.slice(0, 3).join(' · '));
+ok('chaque jeton de cache correspond au fichier qu\'il désigne',
+  orphelins.length === 0, orphelins.join(' · '));
+
 /* ── 9. lisible sans JavaScript ── */
 pages.filter(f => f !== '404.html').forEach(f => {
   const texte = lire(f).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
