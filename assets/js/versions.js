@@ -52,8 +52,18 @@ window.PHARMACAISSE_VERSIONS = {
     {
       version: '4.0.16',
       date: '2026-12-13',
-      taille: '112,3 Mo',
-      sha256: '3b70a733bc168f44fee47e6a477cee956a65b9caf949a2a65a0a1a94d8331d0f',
+      /* 61,8 Mo = 64 815 210 octets ÷ 1 048 576. C'est la convention déjà
+         utilisée par toutes les autres lignes de ce fichier, et c'est celle que
+         Windows affiche dans les propriétés d'un fichier. Le même fichier fait
+         64,8 Mo en mégaoctets DÉCIMAUX (÷ 1 000 000) : annoncer « 64,8 Mo » ici
+         ferait croire à un fichier plus gros qu'il n'est.
+
+         La valeur de cette ligne avait été recopiée d'un AUTRE fichier — celui
+         produit par la chaîne de fabrication du dépôt privé (117 795 383
+         octets). Le fichier réellement servi aux visiteurs est celui du dépôt
+         public, et il fait 64 815 210 octets. C'est celui-là qu'on annonce. */
+      taille: '61,8 Mo',
+      sha256: '06129b608f12e23de1917b9dcb5f53299958ab4ea9dbc7a715370226fc9c5623',
       note: 'Le numéro d’assistance est à jour : +243 983 009 563.',
       /* 4.0.16 : le +243 808 097 202, qui ne répondait plus, a été remplacé
          PARTOUT — code de l'application, configuration de compilation, secrets
