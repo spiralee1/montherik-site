@@ -170,7 +170,7 @@
         '<button class="bouton bouton--clair bouton--petit" id="copier-lien">Copier le lien</button></div>' +
         '</div></div>';
       $('copier-lien').addEventListener('click', function () {
-        navigator.clipboard.writeText(lien);
+        P.copierTexte(lien);
       });
       $('message-creation').textContent = '';
       recharger();

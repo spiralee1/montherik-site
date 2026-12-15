@@ -216,7 +216,7 @@
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#liste-liens [data-copier]'), function (b) {
       b.addEventListener('click', function () {
-        navigator.clipboard.writeText(b.getAttribute('data-copier')).then(function () {
+        P.copierTexte(b.getAttribute('data-copier')).then(function () {
           b.textContent = 'Copié';
           setTimeout(function () { b.textContent = 'Copier'; }, 1800);
         });
@@ -280,7 +280,7 @@
 
   $('copier-cle').addEventListener('click', function () {
     if (!derniereCle) return;
-    navigator.clipboard.writeText(derniereCle.cle).then(function () {
+    P.copierTexte(derniereCle.cle).then(function () {
       $('copier-cle').textContent = 'Clé copiée';
       setTimeout(function () { $('copier-cle').textContent = 'Copier la clé'; }, 2000);
     });
@@ -321,7 +321,7 @@
   /* ── API : copier / régénérer ─────────────────────────────────────────── */
   $('copier-api').addEventListener('click', function () {
     const cle = (etat && etat.api && etat.api.cle) || '';
-    navigator.clipboard.writeText(cle).then(function () {
+    P.copierTexte(cle).then(function () {
       $('copier-api').textContent = 'Clé copiée';
       setTimeout(function () { $('copier-api').textContent = 'Copier la clé'; }, 2000);
     });

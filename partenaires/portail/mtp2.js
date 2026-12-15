@@ -38,7 +38,7 @@ const LONGUEUR_MIN = 10;
 const LONGUEUR_MAX = 15;
 const CLE = [7, 19, 3, 13, 21, 1, 11, 17, 5];
 
-export const MTP2 = {
+const MTP2 = {
   VERSION: 2,
   LETTRES,
   CLE,
@@ -49,7 +49,7 @@ export const MTP2 = {
 };
 
 /** Les positions qui portent une lettre, réparties sur la longueur du code. */
-export function positionsLettrees(longueur) {
+function positionsLettrees(longueur) {
   const out = [];
   for (let k = 0; k < NB_LETTRES; k++) {
     const p = Math.floor((k * longueur) / NB_LETTRES);
@@ -59,7 +59,7 @@ export function positionsLettrees(longueur) {
 }
 
 /** L'ordre de lecture des chiffres portés par les lettres (pas de 5, mod 9). */
-export function rangsMelange() {
+function rangsMelange() {
   const out = [];
   let cur = 0;
   for (let k = 0; k < NB_LETTRES; k++) {
@@ -73,7 +73,7 @@ export function rangsMelange() {
  * Le chiffre 0-9 porté par une lettre.
  * Modulo 24 — et non 26 : voir l'avertissement en tête de fichier.
  */
-export function lettreVersChiffre(lettre, rang) {
+function lettreVersChiffre(lettre, rang) {
   const i = LETTRES.indexOf(lettre);
   if (i < 0) return -1;
   const d = (i - CLE[rang % CLE.length] + 240) % 24;
@@ -81,7 +81,7 @@ export function lettreVersChiffre(lettre, rang) {
 }
 
 /** La lettre qui porte un chiffre, à un rang donné. */
-export function chiffreVersLettre(chiffre, rang) {
+function chiffreVersLettre(chiffre, rang) {
   return LETTRES[(chiffre + CLE[rang % CLE.length]) % 24];
 }
 
@@ -102,7 +102,7 @@ export function chiffreVersLettre(chiffre, rang) {
  * `pays` est facultatif et n'ajoute aucun comportement quand il est absent :
  * les codes déjà distribués ne changent pas.
  */
-export function chiffresE164(brut, pays) {
+function chiffresE164(brut, pays) {
   if (typeof brut === 'string' || typeof brut === 'number') {
     let s = String(brut).trim().replace(/[^0-9+]/g, '');
     let international = s.startsWith('+');
@@ -134,7 +134,7 @@ export function chiffresE164(brut, pays) {
 
 /** Indicatifs des pays où le programme est ouvert. Table courte et explicite :
  *  on n'invente pas un indicatif pour un pays qu'on ne connaît pas. */
-export const INDICATIFS = {
+const INDICATIFS = {
   'rdc': '243', 'republique democratique du congo': '243', 'congo-kinshasa': '243', 'kinshasa': '243',
   'congo': '242', 'congo-brazzaville': '242',
   "cote d'ivoire": '225', 'cote divoire': '225',
@@ -147,7 +147,7 @@ export const INDICATIFS = {
 };
 
 /** « République Démocratique du Congo » → « republique democratique du congo » */
-export function normaliserPays(pays) {
+function normaliserPays(pays) {
   return String(pays ?? '')
     .toLowerCase()
     .normalize('NFD')
@@ -166,7 +166,7 @@ function retirerZeroApresIndicatif(s) {
 }
 
 /** Nettoie un code saisi : on enlève les ornements de lecture, rien d'autre. */
-export function nettoyerCode(saisie) {
+function nettoyerCode(saisie) {
   return String(saisie ?? '')
     .toUpperCase()
     .replace(/[\s.\-–—/|_]/g, '');
@@ -176,7 +176,7 @@ export function nettoyerCode(saisie) {
  * Fabrique le code partenaire à partir du numéro WhatsApp international.
  * C'est la fonction que la plateforme appelle à chaque création de vitrine.
  */
-export function encoderCodePartenaire(numero, pays) {
+function encoderCodePartenaire(numero, pays) {
   const chiffres = chiffresE164(numero, pays);
   if (!chiffres) {
     return {
@@ -210,7 +210,7 @@ export function encoderCodePartenaire(numero, pays) {
  * C'est exactement ce que fait PharmaCaisse POS quand le pharmacien saisit
  * le code dans l'application.
  */
-export function decoderCodePartenaire(saisie) {
+function decoderCodePartenaire(saisie) {
   if (typeof saisie !== 'string') {
     return { ok: false, raison: 'type', message: 'Ce code partenaire n’est pas lisible.' };
   }
@@ -287,13 +287,24 @@ export function decoderCodePartenaire(saisie) {
 }
 
 /** Forme lisible d'un code, par groupes de 4 — pour l'affichage seulement. */
-export function codeLisible(code) {
+function codeLisible(code) {
   return String(code ?? '').replace(/(.{4})(?=.)/g, '$1 ');
 }
 
 /** Un lien wa.me avec un message pré-rempli. */
-export function lienWhatsApp(numero, message) {
+function lienWhatsApp(numero, message) {
   const propre = String(numero ?? '').replace(/[^0-9]/g, '');
   const base = `https://wa.me/${propre}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/* Exposé globalement : ce fichier est chargé comme script classique,
+   y compris dans l’application Android (file:// ne supporte pas les modules). */
+if (typeof window !== 'undefined') {
+  window.MTP2 = MTP2;
+  window.encoderCodePartenaire = encoderCodePartenaire;
+  window.chiffresE164 = chiffresE164;
+  window.normaliserPays = normaliserPays;
+  window.nettoyerCode = nettoyerCode;
+  window.lienWhatsApp = lienWhatsApp;
 }

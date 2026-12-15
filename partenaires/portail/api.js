@@ -47,13 +47,42 @@
     return texte ? JSON.parse(texte) : true;
   }
 
+  /* stockage : le navigateur peut le refuser (mode privé, file://) —
+     on garde alors la valeur en mémoire pour la session, sans jamais planter */
+  const memoire = {};
+  function lire(cle) {
+    try { return localStorage.getItem(cle) || memoire[cle] || ''; }
+    catch (e) { return memoire[cle] || ''; }
+  }
+  function ecrire(cle, v) {
+    memoire[cle] = v;
+    try { localStorage.setItem(cle, v); } catch (e) { /* stockage refusé */ }
+    return v;
+  }
   function jetonPartenaire(v) {
-    if (v !== undefined) { localStorage.setItem(CLE_JETON_PARTENAIRE, v); return v; }
-    return localStorage.getItem(CLE_JETON_PARTENAIRE) || '';
+    if (v !== undefined) return ecrire(CLE_JETON_PARTENAIRE, v);
+    return lire(CLE_JETON_PARTENAIRE);
   }
   function jetonDirection(v) {
-    if (v !== undefined) { localStorage.setItem(CLE_JETON_DIRECTION, v); return v; }
-    return localStorage.getItem(CLE_JETON_DIRECTION) || '';
+    if (v !== undefined) return ecrire(CLE_JETON_DIRECTION, v);
+    return lire(CLE_JETON_DIRECTION);
+  }
+
+  /* copier : presse-papiers indisponible en file:// — repli automatique */
+  function copierTexte(texte) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texte);
+    }
+    return new Promise(function (resolve) {
+      const z = document.createElement('textarea');
+      z.value = texte;
+      z.style.position = 'fixed'; z.style.opacity = '0';
+      document.body.appendChild(z);
+      z.select();
+      try { document.execCommand('copy'); } catch (e) { /* rien de plus */ }
+      document.body.removeChild(z);
+      resolve();
+    });
   }
 
   /* ── WhatsApp : le portail prépare seulement le message du partenaire ──── */
@@ -96,7 +125,7 @@
   }
 
   window.Portail = {
-    SUPABASE, BASE: BASE_MONTHERIK, normaliserLien, rpc, jetonPartenaire, jetonDirection, lienWhatsApp,
+    SUPABASE, BASE: BASE_MONTHERIK, normaliserLien, copierTexte, rpc, jetonPartenaire, jetonDirection, lienWhatsApp,
     montant, dateCourte, echapper,
     estDemo: () => demo,
     estApk: () => location.protocol === 'file:',
