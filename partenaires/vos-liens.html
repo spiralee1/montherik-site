@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vos liens — Montherik Partenaire</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .sceau { width:56px; height:56px; border-radius:16px; background:#0f172a; color:#F2C94C;
+    display:flex; align-items:center; justify-content:center; margin:22px 0 14px; }
+  .badge-code { display:inline-flex; align-items:center; gap:8px; border:1.5px dashed rgba(15,23,42,.3);
+    border-radius:999px; padding:7px 14px; font-size:.86rem; margin-top:12px; }
+  .badge-code strong { font-size:1.02rem; letter-spacing:.06em; }
+  .lien-carte { border:1.5px solid rgba(15,23,42,.13); border-radius:18px; padding:18px; margin-top:14px;
+    display:flex; flex-direction:column; gap:10px; background:#fff; }
+  .lien-carte--fort { border-color:#0f172a; box-shadow:0 10px 30px rgba(15,23,42,.07); }
+  .lien-carte--prive { border-style:dashed; border-color:#B3261E44; }
+  .lien-carte__haut { display:flex; gap:12px; align-items:flex-start; }
+  .lien-carte__icone { width:40px; height:40px; min-width:40px; border-radius:12px; background:#EEF2F7;
+    display:flex; align-items:center; justify-content:center; color:#0f172a; }
+  .lien-carte__titre { font-weight:700; font-size:1.04rem; }
+  .lien-carte__role { font-size:.85rem; color:#B3261E; font-weight:600; }
+  .lien-carte__desc { font-size:.92rem; color:#4b5768; line-height:1.5; }
+  .lien-carte__adresse { font-size:.82rem; color:#5b6779; word-break:break-all; background:#F6F8FB;
+    border-radius:10px; padding:9px 11px; }
+  .lien-carte__actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .gestes { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:16px; }
+  .geste { border-radius:16px; background:#F6F8FB; padding:16px; }
+  .geste b { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .geste-num { width:24px; height:24px; border-radius:50%; background:#0f172a; color:#F2C94C;
+    font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; }
+  .geste p { margin:0; font-size:.88rem; color:#4b5768; line-height:1.5; }
+  .bloc-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+  .avert { margin-top:18px; }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partenaire</a>
+  </div>
+</header>
+
+<main class="enveloppe etroit" style="padding-bottom:36px">
+
+  <div id="contenu" hidden>
+    <div class="sceau" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <div class="section__sur">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="m9 12 2 2 4-4"/></svg>
+      Inscription terminée
+    </div>
+    <h1 class="section__titre" style="font-size:clamp(23px,5.4vw,32px)">Votre vitrine est prête.
+      <em>Voici vos 3 liens.</em></h1>
+    <p class="corps marge-haut">
+      Ils remplacent un mot de passe. Copiez-les maintenant et gardez-les en lieu sûr&nbsp;:
+      ce sont vos seuls accès.
+    </p>
+    <div class="badge-code" id="badge-code">
+      Votre code partenaire&nbsp;: <strong id="code-partenaire">—</strong>
+    </div>
+
+    <!-- 1. vitrine -->
+    <div class="lien-carte lien-carte--fort">
+      <div class="lien-carte__haut">
+        <div class="lien-carte__icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3c-2 2.4-3.1 5.5-3.1 9S10 18.6 12 21c2-2.4 3.1-5.5 3.1-9S14 5.4 12 3z"/></svg>
+        </div>
+        <div>
+          <div class="lien-carte__titre">1. Votre vitrine</div>
+          <div class="lien-carte__desc">La page publique de votre commerce. Partagez-la partout&nbsp;:
+            WhatsApp, statut, TikTok, cartes de visite. Vos clients y trouvent vos contacts
+            et savent que vous vendez PharmaCaisse POS.</div>
+        </div>
+      </div>
+      <div class="lien-carte__adresse" id="r-lien">—</div>
+      <div class="lien-carte__actions">
+        <button class="bouton bouton--plein" data-copier="r-lien">Copier le lien</button>
+        <a class="bouton" id="r-ouvrir" target="_blank" rel="noopener" href="#">Voir ma vitrine</a>
+      </div>
+    </div>
+
+    <!-- 2. espace partenaire -->
+    <div class="lien-carte">
+      <div class="lien-carte__haut">
+        <div class="lien-carte__icone">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        </div>
+        <div>
+          <div class="lien-carte__titre">2. Votre espace de travail</div>
+          <div class="lien-carte__desc">C’est ici que vous travaillez&nbsp;: donner une clé d’activation
+            à un client, voir vos ventes, votre part de gains et votre facture. Gardez ce lien
+            sur votre téléphone. Après installation de l’application, collez-le-y une fois.</div>
+        </div>
+      </div>
+      <div class="lien-carte__adresse" id="r-portail">—</div>
+      <div class="lien-carte__actions">
+        <button class="bouton bouton--plein" data-copier="r-portail">Copier le lien</button>
+        <a class="bouton" id="r-espace" href="#">Ouvrir mon espace</a>
+      </div>
+    </div>
+
+    <!-- 3. lien privé -->
+    <div class="lien-carte lien-carte--prive">
+      <div class="lien-carte__haut">
+        <div class="lien-carte__icone" style="background:#B3261E14;color:#B3261E">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <div>
+          <div class="lien-carte__role">PRIVÉ — ne le partagez jamais</div>
+          <div class="lien-carte__titre">3. Votre lien de modification</div>
+          <div class="lien-carte__desc">Lui seul permet de corriger votre vitrine (numéro WhatsApp,
+            description, réseaux). Quiconque le possède peut la modifier à votre place.
+            Enregistrez-le dans votre téléphone, puis effacez-le de vos conversations.</div>
+        </div>
+      </div>
+      <div class="lien-carte__adresse" id="r-prive">—</div>
+      <div class="lien-carte__actions">
+        <button class="bouton" data-copier="r-prive">Copier le lien privé</button>
+      </div>
+    </div>
+
+    <!-- en 3 gestes -->
+    <h2 class="section__titre marge-haut-2" style="font-size:clamp(19px,4.4vw,24px)">Ensuite, tout se passe en <em>3 gestes</em></h2>
+    <div class="gestes">
+      <div class="geste">
+        <b><span class="geste-num">1</span> Partagez votre vitrine</b>
+        <p>Envoyez le lien à vos pharmacies et à votre réseau. C’est votre devanture.</p>
+      </div>
+      <div class="geste">
+        <b><span class="geste-num">2</span> Donnez une clé à chaque client</b>
+        <p>Quand un client paie PharmaCaisse POS, ouvrez votre espace, saisissez son
+        code appareil, envoyez-lui sa clé sur WhatsApp. 30 secondes.</p>
+      </div>
+      <div class="geste">
+        <b><span class="geste-num">3</span> Encaissez votre part</b>
+        <p>Vous gagnez 6&nbsp;$ sur chaque mois vendu et 60&nbsp;$ sur chaque année vendue.
+        Vos gains s’affichent dans votre espace.</p>
+      </div>
+    </div>
+
+    <div class="bloc-actions">
+      <a class="bouton bouton--plein bouton--large" id="r-app" href="portail.html">
+        Télécharger l’application
+      </a>
+      <a class="bouton bouton--large" id="r-web" href="#">Ouvrir mon espace dans le navigateur</a>
+    </div>
+
+    <div class="encart encart--danger avert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="M12 8.6v4M12 15.4v.9"/></svg>
+      <p><strong>Nous ne demandons jamais de secret.</strong> Ni mot de passe, ni code PIN, ni code OTP.
+      Si quelqu’un vous les demande au nom de Montherik, c’est une fraude.</p>
+    </div>
+  </div>
+
+  <!-- pas de données : ouverture directe de la page -->
+  <div id="sans-donnees" hidden>
+    <div class="marge-haut-2">
+      <h1 class="section__titre" style="font-size:clamp(22px,5vw,28px)">Vos liens s’affichent
+        <em>juste après la création</em></h1>
+      <p class="corps marge-haut">
+        Cette page montre les liens d’une vitrine qui vient d’être créée, pendant cette visite.
+        Si vous avez déjà une vitrine, vos liens vous ont été envoyés lors de sa création&nbsp;;
+        en cas de perte, l’équipe Montherik vous les renvoie sur WhatsApp.
+      </p>
+      <div class="bloc-actions">
+        <a class="bouton bouton--plein bouton--large" href="creer-vitrine.html">Créer ma vitrine</a>
+        <a class="bouton bouton--large" href="index.html">Retour à l’accueil</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+(function () {
+  var brut = sessionStorage.getItem('montherik.liens');
+  var d = null;
+  try { d = brut ? JSON.parse(brut) : null; } catch (e) { d = null; }
+
+  if (!d || !d.lien) {
+    document.getElementById('sans-donnees').hidden = false;
+    return;
+  }
+
+  document.getElementById('contenu').hidden = false;
+  document.getElementById('code-partenaire').textContent = d.code || '—';
+  document.getElementById('r-lien').textContent = d.lien;
+  document.getElementById('r-portail').textContent = d.lienPortail || d.lienPortail;
+  document.getElementById('r-prive').textContent = d.lienModification;
+  document.getElementById('r-ouvrir').href = d.lien;
+  document.getElementById('r-espace').href = d.lienPortail;
+  document.getElementById('r-web').href = d.lienPortail;
+  if (d.lienApk) {
+    document.getElementById('r-app').href = 'portail.html?jeton=' + encodeURIComponent(d.jeton || '');
+  }
+
+  var libelles = { 'r-lien': 'Lien copié.', 'r-portail': 'Lien copié.', 'r-prive': 'Lien privé copié. Gardez-le pour vous.' };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copier]'), function (b) {
+    b.addEventListener('click', function () {
+      var txt = document.getElementById(b.getAttribute('data-copier')).textContent;
+      var fini = function () {
+        var anc = b.textContent;
+        b.textContent = libelles[b.getAttribute('data-copier')] || 'Copié.';
+        setTimeout(function () { b.textContent = anc; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(fini, fini);
+      } else {
+        var z = document.createElement('textarea');
+        z.value = txt; document.body.appendChild(z); z.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(z); fini();
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

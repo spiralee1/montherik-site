@@ -138,60 +138,6 @@
     </p>
   </form>
 
-  <!-- ═════ après création : TOUS SES LIENS, LÀ, SUR CETTE PAGE ═════ -->
-  <div class="carte carte-accent cache marge-haut-2" id="resultat" aria-live="polite">
-    <h2 class="voix" style="font-size:21px;margin:0 0 6px">Votre vitrine est en ligne.</h2>
-    <p class="corps" style="margin:0 0 4px">
-      Voici <strong>tous vos liens</strong>. Gardez-les : ils remplacent un compte et un mot de
-      passe. <strong>Sur un nouveau téléphone, rouvrez simplement votre lien portail.</strong>
-    </p>
-
-    <div class="lien-boite">
-      <div class="lien-titre">1 · Le lien de ma vitrine</div>
-      <p class="pale" style="margin:0">À partager dans la biographie de vos réseaux.</p>
-      <span class="lien-valeur" id="r-lien"></span>
-      <div class="rangee">
-        <button class="bouton bouton--petit bouton--ligne" id="r-copier-lien">Copier</button>
-        <a class="bouton bouton--petit" id="r-ouvrir" target="_blank" rel="noopener">Ouvrir ma vitrine</a>
-      </div>
-    </div>
-
-    <div class="lien-boite lien-boite--fort">
-      <div class="lien-titre">2 · Le lien vers mon portail</div>
-      <p class="pale" style="margin:0">Votre espace d’abonnements : générer les clés, vos ventes,
-        votre facture. Il propose l’application Android (avec sa taille) ou le navigateur.</p>
-      <span class="lien-valeur" id="r-portail"></span>
-      <div class="rangee">
-        <button class="bouton bouton--petit bouton--ligne" id="r-copier-portail">Copier</button>
-        <a class="bouton bouton--plein bouton--petit" id="r-espace">Ouvrir mon portail</a>
-      </div>
-    </div>
-
-    <div class="lien-boite">
-      <div class="lien-titre">3 · Mon lien privé de modification</div>
-      <p class="pale" style="margin:0">Pour corriger votre vitrine ou changer votre numéro
-        WhatsApp. <strong>Il s’affiche une seule fois</strong> : copiez-le maintenant.</p>
-      <span class="lien-valeur" id="r-prive"></span>
-      <div class="rangee">
-        <button class="bouton bouton--petit bouton--ligne" id="r-copier-prive">Copier</button>
-      </div>
-    </div>
-
-    <div class="rangee marge-haut">
-      <a class="bouton bouton--plein" id="r-whatsapp" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.3 1.3-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.5 0 1z"/></svg>
-        Envoyer mes liens sur WhatsApp
-      </a>
-      <span class="pale">Envoyez-les à vous-même : retrouvés même après un changement de téléphone.</span>
-    </div>
-
-    <div class="encart encart--danger marge-haut-2">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="M12 8.6v4M12 15.4v.9"/></svg>
-      <p><strong>Nous ne demandons jamais de secret.</strong> Ni mot de passe, ni code PIN,
-      ni code OTP. Si quelqu’un vous les demande au nom de Montherik, c’est une fraude.</p>
-    </div>
-  </div>
-
 </main>
 
 <script type="module">
@@ -222,27 +168,15 @@ try {
     if (champ) champ.setAttribute('aria-invalid', message ? 'true' : 'false');
   }
 
-  function afficherResultat(r) {
-    /* le panneau des liens est caché par défaut : c'est ici qu'il apparaît */
-    $('#resultat').classList.remove('cache');
-    $('#r-lien').textContent = r.lien;
-    $('#r-portail').textContent = r.lienPortail;
-    $('#r-prive').textContent = r.lienModification;
-    $('#r-ouvrir').href = r.lien;
-    $('#r-espace').href = r.lienPortail;
-    $('#r-copier-lien').onclick = () => copier(r.lien, 'Lien copié.');
-    $('#r-copier-portail').onclick = () => copier(r.lienPortail, 'Lien copié.');
-    $('#r-copier-prive').onclick = () => copier(r.lienModification, 'Lien privé copié.');
-
-    const texte = 'Bonjour, voici mes liens partenaire Montherik :'
-      + `\n— Ma vitrine : ${r.lien}`
-      + `\n— Mon portail : ${r.lienPortail}`
-      + `\n— Mon code partenaire : ${r.code}`
-      + '\nJe garde ces liens précieusement.';
-    $('#r-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(texte);
-
-    try { history.replaceState(null, '', location.pathname); } catch { /* rien */ }
-    $('#resultat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function ouvrirSesLiens(r) {
+    /* la page des liens est une page à part, soignée : on lui passe les données */
+    try { sessionStorage.setItem('montherik.liens', JSON.stringify(r)); } catch (e) { /* stockage refusé */ }
+    const z = $('#message-erreur');
+    z.className = 'encart encart--info marge-haut-2';
+    z.hidden = false;
+    z.innerHTML = '<p><strong>Votre vitrine est créée&nbsp;!</strong> Ouverture de vos liens…</p>';
+    setTimeout(() => { location.href = 'vos-liens.html'; }, 250);
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* rien */ }
   }
 
   /* le code partenaire, dès que le numéro est validé */
@@ -296,8 +230,7 @@ try {
     btn.textContent = 'Création…';
     try {
       const r = await creerVitrineComplete(donnees);
-      afficherResultat(r);
-      $('#form').classList.add('cache');
+      ouvrirSesLiens(r);
     } catch (e) {
       const msg = e.message || 'La création a échoué.';
       if (e.erreurs) {

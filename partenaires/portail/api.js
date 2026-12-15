@@ -1,10 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   PORTAIL — accès aux données.
-   Les pages ne lisent jamais les tables : elles appellent les fonctions
-   (RPC PostgREST) de supabase/schema.sql, chacune ouverte par un jeton.
-   Mode démonstration : si la base est injoignable (ou ?demo=1), un jeu de
-   données local prend le relais — l'écran reste utilisable, comme sur la
-   vitrine. Le bandeau « Mode démonstration » le signale.
+   MONTHERIK PARTENAIRE — accès aux données.
+   Les écrans appellent uniquement les fonctions (RPC) de la base Supabase,
+   chacune ouverte par le lien/jeton du partenaire. Aucune donnée inventée :
+   si la base ne répond pas, l’écran l’annonce et propose de réessayer.
+   La démonstration n’existe que sur demande explicite (?demo=1).
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -17,12 +16,16 @@
   const CLE_JETON_PARTENAIRE = 'portail.jeton.partenaire';
   const CLE_JETON_DIRECTION  = 'portail.jeton.direction';
 
-  let demo = /[?&]demo=1/.test(location.search);
+  const demo = /[?&]demo=1/.test(location.search);
 
   async function rpc(nom, args) {
-    if (demo) return Portail.Demo.rpc(nom, args);
+    if (demo) {
+      if (window.Portail && window.Portail.Demo) return window.Portail.Demo.rpc(nom, args);
+      throw new Error('Le mode démonstration n’est pas chargé.');
+    }
+    let r;
     try {
-      const r = await fetch(SUPABASE.url + '/rest/v1/rpc/' + nom, {
+      r = await fetch(SUPABASE.url + '/rest/v1/rpc/' + nom, {
         method: 'POST',
         headers: {
           'apikey': SUPABASE.cle,
@@ -31,27 +34,16 @@
         },
         body: JSON.stringify(args || {})
       });
-      const texte = await r.text();
-      if (!r.ok) {
-        let message = texte;
-        try { message = JSON.parse(texte).message || texte; } catch (e) { /* texte brut */ }
-        throw new Error(message);
-      }
-      return texte ? JSON.parse(texte) : true;
     } catch (e) {
-      // hors ligne ou base injoignable : le mode démonstration prend le relais
-      demo = true;
-      afficherBadgeDemo();
-      return Portail.Demo.rpc(nom, args);
+      throw new Error('Connexion impossible : vérifiez votre réseau, puis réessayez.');
     }
-  }
-
-  function afficherBadgeDemo() {
-    if (document.querySelector('.badge-demo')) return;
-    const b = document.createElement('div');
-    b.className = 'badge-demo';
-    b.textContent = 'Mode démonstration — hors ligne';
-    document.body.appendChild(b);
+    const texte = await r.text();
+    if (!r.ok) {
+      let message = texte;
+      try { message = JSON.parse(texte).message || texte; } catch (e) { /* texte brut */ }
+      throw new Error(message);
+    }
+    return texte ? JSON.parse(texte) : true;
   }
 
   function jetonPartenaire(v) {
@@ -63,7 +55,7 @@
     return localStorage.getItem(CLE_JETON_DIRECTION) || '';
   }
 
-  /* ── WhatsApp : le portail ne fait que préparer le message du partenaire ── */
+  /* ── WhatsApp : le portail prépare seulement le message du partenaire ──── */
   function lienWhatsApp(numero, message) {
     const n = String(numero || '').replace(/[^\d]/g, '');
     return 'https://wa.me/' + n + '?text=' + encodeURIComponent(message);
@@ -84,10 +76,20 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /* ── la démonstration : visible seulement quand elle est demandée ─────── */
+  function afficherBadgeDemo() {
+    if (!demo || document.querySelector('.badge-demo')) return;
+    const b = document.createElement('div');
+    b.className = 'badge-demo';
+    b.textContent = 'Démonstration — données d’exemple';
+    document.body.appendChild(b);
+  }
+
   window.Portail = {
     SUPABASE, rpc, jetonPartenaire, jetonDirection, lienWhatsApp,
     montant, dateCourte, echapper,
     estDemo: () => demo,
+    estApk: () => location.protocol === 'file:',
     signalerDemo: afficherBadgeDemo
   };
 })();

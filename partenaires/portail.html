@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Mon portail — Montherik Partner</title>
+<title>Mon espace partenaire — Montherik</title>
 <link rel="stylesheet" href="theme.css">
 <style>
   .choix { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:18px; }
@@ -21,7 +21,7 @@
 
 <header class="entete">
   <div class="enveloppe">
-    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partner</a>
+    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partenaire</a>
   </div>
 </header>
 
@@ -29,13 +29,13 @@
   <div class="marge-haut-2">
     <div class="section__sur">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
-      Votre portail d’abonnements
+      Votre espace de travail
     </div>
-    <h1 class="section__titre" style="font-size:clamp(22px,5vw,30px)">Comment voulez-vous
-      <em>ouvrir votre espace&nbsp;?</em></h1>
+    <h1 class="section__titre" style="font-size:clamp(22px,5vw,30px)">Comment souhaitez-vous
+      <em>travailler&nbsp;?</em></h1>
     <p class="corps marge-haut" id="intro">
-      Deux façons, un seul espace : générer les clés, suivre vos ventes, votre facture.
-      Ni compte ni mot de passe — ce lien est votre accès.
+      Ici, vous donnez des clés d’activation à vos clients, vous voyez vos ventes
+      et votre part de gains. Deux façons d’entrer, le même espace.
     </p>
   </div>
 
@@ -44,34 +44,34 @@
       <div class="choix__icone">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
       </div>
-      <h2 class="choix__titre">Sur téléphone Android</h2>
-      <p class="choix__desc">L’application du portail, à installer une fois comme n’importe quelle
-        app. Votre espace reste ouvert sur cet appareil.</p>
+      <h2 class="choix__titre">Application Android — recommandée</h2>
+      <p class="choix__desc">À installer une seule fois. Vous travaillez ensuite hors connexion
+        apparente, plus vite, sur votre téléphone.</p>
       <a class="bouton bouton--plein bouton--large" id="telecharger" style="width:100%"
-         href="https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/portail-v1/Portail-Partenaire.apk">
+         href="https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/portail-v1/Montherik-Partenaire.apk">
         Télécharger l’application
       </a>
-      <p class="taille" id="taille">Fichier APK Android.</p>
+      <p class="taille" id="taille">Fichier Android (APK).</p>
     </div>
 
     <div class="choix__carte">
       <div class="choix__icone">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
       </div>
-      <h2 class="choix__titre">Sur PC ou sans Android</h2>
-      <p class="choix__desc">La version web, dans n’importe quel navigateur. Aucune installation,
-        les mêmes fonctionnalités.</p>
+      <h2 class="choix__titre">Navigateur web — sans installation</h2>
+      <p class="choix__desc">Depuis un PC ou si vous ne voulez rien installer. S’ouvre tout
+        de suite, dans cet onglet.</p>
       <a class="bouton bouton--large" id="navigateur" style="width:100%" href="#">
         Continuer dans le navigateur
       </a>
-      <p class="taille">S’ouvre immédiatement dans cet onglet.</p>
+      <p class="taille">Même contenu que l’application.</p>
     </div>
   </div>
 
   <div class="encart encart--info marge-haut-2" id="sans-lien" style="display:none">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.9"/></svg>
     <p>Ce lien ne contient pas votre accès. <a href="creer-vitrine.html">Créez d’abord votre vitrine</a>&nbsp;:
-    vos liens, dont celui du portail, s’affichent dès la création.</p>
+    vos liens personnels s’affichent dès la création.</p>
   </div>
 
   <div class="encart encart--danger marge-haut-2">
@@ -95,23 +95,23 @@
   /* le même espace, dans le navigateur */
   document.getElementById('navigateur').href = 'portail/partenaire.html?jeton=' + encodeURIComponent(jeton);
 
-  /* la taille réelle du fichier APK, lue sur la publication GitHub —
+  /* la taille réelle de l’application, lue sur la publication GitHub —
      valeur de repli si la mesure est injoignable */
   var TAILLE_REPLI = '≈ 0,4 Mo';
   fetch('https://api.github.com/repos/kisalu-service/pharmacaisse-telechargements/releases/tags/portail-v1')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      var a = d && (d.assets || []).find(function (x) { return x.name === 'Portail-Partenaire.apk'; });
+      var a = d && (d.assets || []).find(function (x) { return x.name === 'Montherik-Partenaire.apk'; });
       if (a && a.size) {
         var ko = Math.round(a.size / 1024);
         document.getElementById('taille').textContent =
-          'Fichier APK Android · ' + (ko >= 1024 ? (a.size / 1048576).toFixed(1).replace('.', ',') + ' Mo' : ko + ' Ko');
+          'Fichier Android (APK) · ' + (ko >= 1024 ? (a.size / 1048576).toFixed(1).replace('.', ',') + ' Mo' : ko + ' Ko');
       } else {
-        document.getElementById('taille').textContent = 'Fichier APK Android · ' + TAILLE_REPLI;
+        document.getElementById('taille').textContent = 'Fichier Android (APK) · ' + TAILLE_REPLI;
       }
     })
     .catch(function () {
-      document.getElementById('taille').textContent = 'Fichier APK Android · ' + TAILLE_REPLI;
+      document.getElementById('taille').textContent = 'Fichier Android (APK) · ' + TAILLE_REPLI;
     });
 })();
 </script>

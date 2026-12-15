@@ -1,5 +1,5 @@
-/* PORTAIL — écran direction : voir les partenaires, le temps restant avant
-   chaque facture, confirmer les paiements, équiper un nouveau partenaire. */
+/* MONTHERIK DIRECTION — tableau de bord : partenaires, clés, factures,
+   confirmation des paiements, équipement d’un nouveau partenaire. */
 (function () {
   'use strict';
   const P = window.Portail;
@@ -16,18 +16,18 @@
   }
 
   function etiquetteFacture(statut) {
-    if (statut === 'payee') return '<span class="pastille verte">Payée</span>';
+    if (statut === 'payee') return '<span class="pastille verte">Réglée</span>';
     if (statut === 'impayee') return '<span class="pastille ambre">À encaisser</span>';
-    return '<span class="pastille neutre">Aucune</span>';
+    return '<span class="discret">—</span>';
   }
 
   function afficherChiffres() {
     const t = donnees.totaux;
     $('chiffres-direction').innerHTML = [
-      ['Partenaires actifs', t.partenaires_actifs, 'équipés pour émettre des clés'],
-      ['Clés émises', t.nb_cles, 'toutes formules confondues'],
-      ['Encaissé', P.montant(t.encaisse), 'factures confirmées payées'],
-      ['Attendu', P.montant(t.attendu), 'factures émises, à recevoir']
+      ['Partenaires actifs', t.partenaires_actifs, 'qui peuvent donner des clés'],
+      ['Clés données', t.nb_cles, 'toutes durées confondues'],
+      ['Encaissé', P.montant(t.encaisse), 'factures confirmées réglées'],
+      ['À recevoir', P.montant(t.attendu), 'factures émises, en attente']
     ].map(function (c, i) {
       return '<div class="mini-carte"><div class="etiquette">' + c[0] + '</div>' +
         '<div class="chiffre' + (i === 2 ? ' vert' : ' cyan') + '">' + c[1] + '</div>' +
@@ -38,12 +38,12 @@
   function afficherPartenaires() {
     $('tableau-partenaires').innerHTML = (donnees.partenaires || []).map(function (p) {
       return '<tr class="ligne-cliquable" data-id="' + p.id + '">' +
-        '<td><strong>' + P.echapper(p.nom) + '</strong>' + (p.actif ? '' : ' <span class="pastille rouge">Révoqué</span>') + '</td>' +
+        '<td><strong>' + P.echapper(p.nom) + '</strong>' + (p.actif ? '' : ' <span class="pastille ambre">Suspendu</span>') + '</td>' +
         '<td class="mono" style="font-size:.82rem">' + P.echapper(p.code_partenaire || '—') + '</td>' +
         '<td class="numerique">' + p.nb_m + '</td><td class="numerique">' + p.nb_y + '</td>' +
         '<td class="numerique">' + P.montant(p.part_montherik) + '</td>' +
         '<td>' + (p.jours_restants != null
-          ? '<span class="pastille neutre">dans ' + p.jours_restants + ' j</span>' : '—') + '</td>' +
+          ? '<span class="discret">dans ' + p.jours_restants + ' j</span>' : '—') + '</td>' +
         '<td>' + etiquetteFacture(p.derniere_facture) + '</td></tr>';
     }).join('') || '<tr><td colspan="7" class="discret">Aucun partenaire pour l’instant.</td></tr>';
 
@@ -53,8 +53,8 @@
   }
 
   function afficherFactures() {
-    // Règle : un bouton « Confirmer le paiement » n'apparaît que sur une facture
-    // en attente AVEC au moins une clé vendue — jamais pour rien.
+    // Règle : « Confirmer le paiement » n’apparaît que sur une facture en attente
+    // avec au moins une clé vendue — jamais pour rien.
     const liste = (donnees.factures || []).filter(function (f) {
       return filtre === 'toutes' || f.statut === filtre;
     });
@@ -66,7 +66,7 @@
         '<td class="numerique">' + P.montant(f.part_montherik) + '</td>' +
         '<td>' + etiquetteFacture(f.statut) + '</td>' +
         '<td class="numerique">' + (f.statut === 'impayee' && avecVentes
-          ? '<button class="bouton principal petit confirmer" data-id="' + f.id + '">Confirmer le paiement</button>'
+          ? '<button class="bouton bouton--vert bouton--petit confirmer" data-id="' + f.id + '">Confirmer le paiement</button>'
           : (f.statut === 'payee'
             ? '<span class="discret">reçu le ' + P.dateCourte(f.payee_le) + '</span>'
             : '')) + '</td></tr>';
@@ -76,7 +76,7 @@
       b.addEventListener('click', async function () {
         try {
           await P.rpc('confirmer_paiement', { p_jeton: P.jetonDirection(), p_facture: b.getAttribute('data-id') });
-          banniere('succes', 'Paiement confirmé', 'Le portail du partenaire continue de tourner — la facture passe dans les encaissés.');
+          banniere('succes', 'Paiement confirmé', 'Le partenaire continue de donner des clés — la facture passe dans les encaissés.');
           await recharger();
         } catch (e) {
           banniere('bloquee', 'Confirmation impossible', P.echapper(e.message));
@@ -91,32 +91,34 @@
     const zone = $('detail-partenaire');
     zone.hidden = false;
     zone.innerHTML =
-      '<div class="banniere info" style="margin-top:16px"><div style="width:100%">' +
-      '<div class="titre">' + P.echapper(p.nom) + ' — ' + d.cles.total + ' clé(s) · facture dans ' +
-        (p.jours_restants != null ? p.jours_restants + ' jour(s)' : '—') + '</div>' +
-      '<div class="discret">Code ' + P.echapper(p.code_partenaire || '—') +
+      '<div class="carte"><div>' +
+      '<h2>' + P.echapper(p.nom) + '</h2>' +
+      '<p class="sous-titre">' + d.cles.total + ' clé(s) · prochaine facture dans ' +
+        (p.jours_restants != null ? p.jours_restants + ' jour(s)' : '—') + '</p>' +
+      '<p class="discret">Code ' + P.echapper(p.code_partenaire || '—') +
       ' · WhatsApp ' + P.echapper(p.whatsapp || '—') +
-      ' · clé API <span class="mono">' + P.echapper((p.api_cle || '').slice(0, 12)) + '…</span></div>' +
+      ' · clé API <span class="mono">' + P.echapper((p.api_cle || '').slice(0, 12)) + '…</span></p>' +
       (p.vitrine || p.modification
-        ? '<div class="discret">Vitrine : ' + (p.vitrine ? '<a href="' + P.echapper(p.vitrine) + '" target="_blank" rel="noopener">' + P.echapper(p.vitrine) + '</a>' : '—') +
-          ' · Modification : ' + (p.modification ? '<a href="' + P.echapper(p.modification) + '" target="_blank" rel="noopener">lien privé</a>' : '—') + '</div>'
+        ? '<p class="discret">Vitrine : ' + (p.vitrine ? '<a href="' + P.echapper(p.vitrine) + '" target="_blank" rel="noopener">ouvrir</a>' : '—') +
+          ' · Lien privé : ' + (p.modification ? '<a href="' + P.echapper(p.modification) + '" target="_blank" rel="noopener">ouvrir</a>' : '—') + '</p>'
         : '') +
-      '<table style="margin-top:12px"><thead><tr><th>Factures du partenaire</th><th>Période</th><th class="numerique">Clés</th><th class="numerique">Part Montherik</th><th>Statut</th></tr></thead><tbody>' +
+      '<table style="margin-top:12px"><thead><tr><th>Ses factures</th><th>Période</th><th class="numerique">Clés</th><th class="numerique">Part Montherik</th><th>État</th></tr></thead><tbody>' +
       (d.factures || []).map(function (f) {
         return '<tr><td class="mono" style="font-size:.8rem">' + f.id.slice(0, 8) + '</td><td>' +
           P.dateCourte(f.periode_debut) + ' → ' + P.dateCourte(f.periode_fin) + '</td><td class="numerique">' +
           (f.nb_m + f.nb_y) + '</td><td class="numerique">' + P.montant(f.part_montherik) + '</td><td>' +
           etiquetteFacture(f.statut) + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<table style="margin-top:12px"><thead><tr><th>Dernières clés</th><th>Appareil</th><th>Offre</th><th>Émise le</th></tr></thead><tbody>' +
+      '<table style="margin-top:12px"><thead><tr><th>Ses dernières clés</th><th>Appareil</th><th>Durée</th><th>Date</th></tr></thead><tbody>' +
       (d.historique || []).slice(0, 12).map(function (k) {
         return '<tr><td class="mono" style="font-size:.8rem">' + P.echapper(k.cle) + '</td><td>' +
-          P.echapper(k.appareil) + '</td><td>' + k.offre + '</td><td>' + P.dateCourte(k.emise_le) + '</td></tr>';
+          P.echapper(k.appareil) + '</td><td>' + (k.offre === 'Y' ? '1 an' : '1 mois') + '</td><td>' +
+          P.dateCourte(k.emise_le) + '</td></tr>';
       }).join('') + '</tbody></table>' +
       '<div class="ligne-actions" style="margin-top:12px">' +
       (p.actif
-        ? '<button class="bouton fantome petit" id="revoquer" data-id="' + p.id + '">Révoquer ce partenaire</button>'
-        : '<button class="bouton fantome petit" id="reactiver" data-id="' + p.id + '">Réactiver ce partenaire</button>') +
+        ? '<button class="bouton bouton--fantome bouton--petit" id="revoquer" data-id="' + p.id + '">Suspendre ce partenaire</button>'
+        : '<button class="bouton bouton--fantome bouton--petit" id="reactiver" data-id="' + p.id + '">Réactiver ce partenaire</button>') +
       '</div></div></div>';
     zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -131,7 +133,7 @@
     });
   }
 
-  // code partenaire calculé par le protocole MTP2 (copie conforme de l’application)
+  // code partenaire calculé par le protocole MTP2 (même protocole que l’app)
   $('nouveau-whatsapp').addEventListener('input', function () {
     try {
       const r = window.encoderCodePartenaire(this.value, 'CD');
@@ -152,20 +154,20 @@
         p_vitrine: vitrine, p_modification: modification
       });
       const lien = location.origin + location.pathname.replace(/[^/]*$/, '') + '?jeton=' + r.jeton;
-      const message = 'Bonjour ' + r.nom + ', voici votre accès au portail d’abonnements PharmaCaisse POS. ' +
-        'Ce lien vous est propre, gardez-le : il ouvre votre espace pour émettre les clés de vos pharmacies. ' +
+      const message = 'Bonjour ' + r.nom + ', voici votre accès à Montherik Partenaire. ' +
+        'Ce lien vous est propre, gardez-le : il ouvre votre espace pour donner les clés de PharmaCaisse POS à vos clients. ' +
         lien;
       $('carte-nouveau').hidden = false;
       $('carte-nouveau').innerHTML =
         '<div class="banniere succes" style="margin-top:14px"><div style="width:100%">' +
         '<div class="titre">Partenaire créé — voici ses liens privés</div>' +
         '<div class="mono" style="word-break:break-all;margin:8px 0">' + P.echapper(lien) + '</div>' +
-        '<div class="discret">Jeton portail : <span class="mono">' + P.echapper(r.jeton) + '</span><br>' +
+        '<div class="discret">Jeton d’accès : <span class="mono">' + P.echapper(r.jeton) + '</span><br>' +
         'Clé API : <span class="mono">' + P.echapper(r.api_cle || '') + '</span> — conservez-les, ils ne s’affichent qu’une fois.</div>' +
         '<div class="ligne-actions" style="margin-top:10px">' +
-        '<a class="bouton whatsapp petit" target="_blank" rel="noopener" href="' +
+        '<a class="bouton bouton--whatsapp bouton--petit" target="_blank" rel="noopener" href="' +
           P.lienWhatsApp(r.whatsapp || whatsapp, message) + '">Envoyer sur WhatsApp</a>' +
-        '<button class="bouton secondaire petit" id="copier-lien">Copier le lien</button></div>' +
+        '<button class="bouton bouton--clair bouton--petit" id="copier-lien">Copier le lien</button></div>' +
         '</div></div>';
       $('copier-lien').addEventListener('click', function () {
         navigator.clipboard.writeText(lien);
@@ -178,17 +180,24 @@
   });
 
   $('emettre').addEventListener('click', async function () {
-    const n = await P.rpc('emettre_factures', { p_jeton: P.jetonDirection() });
-    $('message-action').textContent = n > 0
-      ? n + ' facture(s) émise(s) pour les périodes closes.'
-      : 'Aucune période close à facturer pour l’instant.';
-    recharger();
+    try {
+      const n = await P.rpc('emettre_factures', { p_jeton: P.jetonDirection() });
+      $('message-action').textContent = n > 0
+        ? n + ' facture(s) émise(s) pour les périodes closes.'
+        : 'Aucune période close à facturer pour l’instant.';
+      recharger();
+    } catch (e) {
+      $('message-action').textContent = e.message;
+    }
   });
   $('recharger').addEventListener('click', function () { recharger(); });
 
   Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function (b) {
     b.addEventListener('click', function () {
       filtre = b.getAttribute('data-filtre');
+      Array.prototype.forEach.call(document.querySelectorAll('.filtre'), function (x) {
+        x.classList.toggle('actif', x === b);
+      });
       afficherFactures();
     });
   });
@@ -197,13 +206,14 @@
     P.jetonDirection('');
     $('zone-direction').hidden = true;
     $('connexion').hidden = false;
-    location.href = 'index.html';
+    $('message-connexion').textContent = '';
   });
 
   /* ── accès : lien spécial ?admin=…, ou nom administrateur + code PIN ───── */
   async function ouvrirTableauDeBord() {
     $('connexion').hidden = true;
     $('zone-direction').hidden = false;
+    P.signalerDemo();
     await recharger();
   }
   function traiterConnexion() {
@@ -226,16 +236,23 @@
   const lienSpecial = params.get('admin');
   if (lienSpecial) {
     P.jetonDirection(lienSpecial);
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* rien */ }
     ouvrirTableauDeBord();
   } else if (P.jetonDirection()) {
     ouvrirTableauDeBord();
+  } else {
+    $('connexion').hidden = false;
+    $('zone-direction').hidden = true;
   }
 
   async function recharger() {
     try {
       donnees = await P.rpc('etat_direction', { p_jeton: P.jetonDirection() });
     } catch (e) {
-      banniere('bloquee', 'Jeton refusé', P.echapper(e.message) + ' — <a href="index.html">revenir à l’accueil</a>.');
+      P.jetonDirection('');
+      $('zone-direction').hidden = true;
+      $('connexion').hidden = false;
+      $('message-connexion').textContent = e.message || 'Accès refusé.';
       return;
     }
     banniere(null);
@@ -244,12 +261,4 @@
     afficherPartenaires();
     afficherFactures();
   }
-
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-  let differe = null;
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); differe = e;
-    const b = $('installer'); b.hidden = false;
-    b.addEventListener('click', function () { differe.prompt(); });
-  });
 })();
