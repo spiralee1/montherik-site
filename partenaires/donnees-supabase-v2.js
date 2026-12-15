@@ -111,6 +111,74 @@ export async function lireVitrine(slug) {
  * mêmes messages de refus, même forme de réponse. Le jour où l'on repasse sur
  * un serveur, l'écran n'aura pas à changer.
  */
+/**
+ * LE PARCOURS COMPLET, en un seul appel : la vitrine (règles de l'ancien
+ * système) ET sa place dans le portail, dans la même transaction —
+ * `creer_vitrine_complete` côté base (supabase/nouveau-systeme.sql).
+ * Les liens sont construits ici, depuis l'adresse courante : ils portent
+ * toujours le domaine sur lequel le partenaire s'inscrit.
+ */
+export async function creerVitrineComplete({ marque, nomAffiche, representant, pays, whatsapp, description, logo, reseaux }) {
+  const m = String(marque ?? '').trim();
+  const rep = String(representant ?? '').trim();
+  const p = String(pays ?? '').trim();
+
+  if (m.length < 2) throw new ErreurDonnees(400, { erreurs: { marque: 'Le nom de votre marque est nécessaire.' } });
+  if (rep.length < 2) throw new ErreurDonnees(400, { erreurs: { representant: 'Votre nom est nécessaire.' } });
+  if (!p) throw new ErreurDonnees(400, { erreurs: { pays: 'Indiquez votre pays.' } });
+
+  const enc = encoderCodePartenaire(String(whatsapp ?? ''), p);
+  if (!enc.ok) throw new ErreurDonnees(400, { erreurs: { whatsapp: enc.message } });
+
+  const empreinte = await numeroEmpreinte(enc.numero);
+  const slugSouhaite = fabriquerSlug(m);
+
+  const r = await rpc('creer_vitrine_complete', {
+    p_marque: m,
+    p_nom_affiche: String(nomAffiche ?? '').trim().slice(0, 60) || m,
+    p_representant: rep,
+    p_pays: p,
+    p_description: String(description ?? '').trim().slice(0, 600),
+    p_logo: String(logo ?? '').slice(0, 400_000),
+    p_reseaux: reseaux ?? {},
+    p_code: enc.code,
+    p_numero_empreinte: empreinte,
+    p_slug_souhaite: slugSouhaite,
+    p_whatsapp: enc.numero
+  });
+
+  if (!r || r.ok !== true) {
+    if (r?.champ === 'whatsapp') {
+      throw new ErreurDonnees(409, { message: r.message });
+    }
+    if (r?.champ === 'code') {
+      throw new ErreurDonnees(409, {
+        message: 'Ce numéro WhatsApp a déjà une vitrine. Si elle est à vous, '
+          + 'rouvrez votre lien privé de modification.'
+      });
+    }
+    if (r?.champ) {
+      throw new ErreurDonnees(400, { erreurs: { [r.champ]: r.message } });
+    }
+    throw new ErreurDonnees(500, { message: r?.message || 'La vitrine n’a pas pu être enregistrée.' });
+  }
+
+  return {
+    ok: true,
+    slug: r.slug,
+    code: r.code,
+    lien: `${adressePublique()}p/?v=${encodeURIComponent(r.slug)}`,
+    jeton: r.jeton_edition,
+    lienModification: `${adressePublique()}modifier.html?lien=${r.jeton_edition}`,
+    lienPortail: `${adressePublique()}portail.html?jeton=${r.jeton}`,
+    lienApk: (r.liens && r.liens.apk) || '',
+    jetonPortail: r.jeton,
+    apiCle: r.api_cle,
+    avertissement:
+      'Ces liens remplacent un compte et un mot de passe. Copiez-les maintenant, surtout le lien privé de modification : il ne s’affichera plus.'
+  };
+}
+
 export async function creerVitrine({ marque, nomAffiche, representant, pays, whatsapp, description, logo, reseaux }) {
   const m = String(marque ?? '').trim();
   const rep = String(representant ?? '').trim();

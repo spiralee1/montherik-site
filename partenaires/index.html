@@ -67,7 +67,7 @@
     <a class="sommaire__lien" href="#tarifs">Ce que vous gagnez</a>
     <a class="sommaire__lien" href="#parcours">Le parcours</a>
     <a class="sommaire__lien" href="#entreprise">Qui sommes-nous</a>
-    <a class="sommaire__lien sommaire__lien--fort" href="#devenir">Devenir partenaire</a>
+    <a class="sommaire__lien sommaire__lien--fort" href="creer-vitrine.html">Devenir partenaire</a>
   </nav>
 
   <button class="burger" aria-label="Ouvrir le sommaire" aria-expanded="false"><i></i><i></i></button>
@@ -79,7 +79,7 @@
   <a href="#tarifs">Ce que vous gagnez<small>Les deux formules</small></a>
   <a href="#parcours">Le parcours<small>De la vitrine à la clé</small></a>
   <a href="#entreprise">Qui sommes-nous<small>Montherik Software</small></a>
-  <a href="#devenir">Devenir partenaire<small>Créer ma vitrine</small></a>
+  <a href="creer-vitrine.html">Devenir partenaire<small>Créer ma vitrine</small></a>
   <div class="panneau__pied">
     Montherik Software · Kinshasa, République démocratique du Congo<br>
     WhatsApp +243 983 009 563<br>
@@ -784,96 +784,12 @@
             PharmaCaisse POS à votre réseau.</p>
           </div>
 
-          <a class="bouton bouton--plein bouton--large marge-haut-2" href="#form">
+          <a class="bouton bouton--plein bouton--large marge-haut-2" href="creer-vitrine.html">
             Devenir partenaire
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
           </a>
         </div>
 
-        <form class="carte form-carte" id="form" novalidate autocomplete="off">
-          <div class="progression" aria-hidden="true"><i class="fait"></i><i></i><i></i></div>
-          <h3 class="voix" style="font-size:20px;margin-bottom:4px;letter-spacing:-.02em">Créer ma vitrine</h3>
-          <p class="pale" style="font-size:12.6px;margin-bottom:14px">
-            Huit champs au total. Votre code partenaire se génère dès que votre numéro WhatsApp
-            est validé.
-          </p>
-
-          <div class="ligne">
-            <div class="champ">
-              <label for="marque">Nom de votre marque</label>
-              <input id="marque" name="marque" type="text" placeholder="Sarah Kabila Santé" required>
-              <div class="aide">Le nom sous lequel vous êtes connu, si le champ suivant reste vide.</div>
-              <div class="erreur cache" data-erreur="marque"></div>
-            </div>
-            <div class="champ">
-              <label for="nomAffiche">Nom affiché sur la vitrine <span class="pale">(facultatif)</span></label>
-              <input id="nomAffiche" name="nomAffiche" type="text" maxlength="60" placeholder="Sarah Kabila">
-              <div class="aide">Ce que verront vos abonnés en haut de la vitrine. Vide, c’est le nom de marque qui s’affiche.</div>
-            </div>
-            <div class="champ">
-              <label for="representant">Votre nom</label>
-              <input id="representant" name="representant" type="text" placeholder="Sarah Kabila" required>
-              <div class="erreur cache" data-erreur="representant"></div>
-            </div>
-          </div>
-
-          <div class="champ">
-            <label for="pays">Pays</label>
-            <input id="pays" name="pays" type="text" placeholder="République démocratique du Congo" required>
-            <div class="aide">Le pays complète un numéro écrit sans indicatif.</div>
-            <div class="erreur cache" data-erreur="pays"></div>
-          </div>
-
-          <div class="champ">
-            <label for="whatsapp">Numéro WhatsApp international</label>
-            <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="0983 009 563 ou +243 983 009 563" required>
-            <div class="aide">Avec ou sans l’indicatif : si vous écrivez seulement « 0983 009 563 », le pays indiqué juste au-dessus le complète. C’est ce numéro que l’application utilisera, et c’est lui qu’encode votre code.</div>
-            <div class="erreur cache" data-erreur="whatsapp"></div>
-          </div>
-
-          <div class="sens-fleche" aria-hidden="true">votre code apparaît ici</div>
-          <div class="code-bloc cache" id="bloc-code">
-            <div class="code-etiquette">Votre code partenaire</div>
-            <div class="code-valeur" id="valeur-code">—</div>
-            <div class="rangee" style="justify-content:center">
-              <button type="button" class="bouton bouton--petit bouton--ligne" id="btn-copier-code">Copier mon code</button>
-            </div>
-            <div class="pale" id="num-code" style="margin-top:7px;font-size:12.2px"></div>
-          </div>
-
-<h3 class="voix marge-haut-2" style="font-size:16px;margin-bottom:8px">Présentation</h3>
-          <div class="champ">
-            <label for="description">Votre biographie <span class="pale">(facultatif)</span></label>
-            <textarea id="description" name="description" maxlength="600" rows="4"></textarea>
-            <div class="aide">
-              Ce texte est déjà écrit pour vous : gardez-le, ou remplacez-le par le vôtre.
-              C’est le premier paragraphe que liront vos visiteurs.
-            </div>
-          </div>
-
-          <h3 class="voix marge-haut-2" style="font-size:16px;margin-bottom:4px">Réseaux sociaux <span class="pale" style="font-size:13px;font-weight:400">(facultatifs)</span></h3>
-          <div class="champ"><label for="rs-tiktok">TikTok</label><input id="rs-tiktok" type="text" data-reseau="tiktok" placeholder="https://tiktok.com/@…"></div>
-          <div class="champ"><label for="rs-facebook">Facebook</label><input id="rs-facebook" type="text" data-reseau="facebook" placeholder="https://facebook.com/…"></div>
-          <div class="champ"><label for="rs-instagram">Instagram</label><input id="rs-instagram" type="text" data-reseau="instagram" placeholder="https://instagram.com/…"></div>
-          <div class="champ"><label for="rs-youtube">YouTube</label><input id="rs-youtube" type="text" data-reseau="youtube" placeholder="https://youtube.com/@…"></div>
-          <div class="champ"><label for="rs-site">Site</label><input id="rs-site" type="text" data-reseau="site" placeholder="https://…"></div>
-
-          <div class="encart encart--danger marge-haut-2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="M12 8.6v4M12 15.4v.9"/></svg>
-            <p><strong>Nous ne demandons jamais de secret.</strong> Ni mot de passe, ni code PIN,
-            ni code OTP, ni identifiant de connexion. Si quelqu’un vous les demande au nom de
-            Montherik, c’est une tentative de fraude.</p>
-          </div>
-
-          <button type="submit" class="bouton bouton--plein bouton--large marge-haut-2" id="btn-creer" style="width:100%">
-            Créer ma vitrine
-          </button>
-          <p class="pale centre" style="margin:.65rem 0 0;font-size:12.2px">
-            Rien n’est prélevé, rien n’est activé automatiquement.
-          </p>
-        </form>
-
-        <div class="carte carte-accent cache marge-haut" id="resultat"></div>
       </div>
     </div>
   </section>
@@ -920,20 +836,6 @@
 
 </main>
 
-<!-- ═══════════════════════════════════════════════════════════════════════
-     APRÈS LA CRÉATION — L'ÉCRAN DE SORTIE
-
-     Une fois la vitrine créée, la plateforme disparaît : le partenaire ne doit
-     pas pouvoir revenir en arrière avec la touche du téléphone et retomber sur
-     le formulaire, comme s'il n'avait rien fait. Voir accueil.js : l'historique
-     est réécrit, et une barrière retient la navigation arrière.
-
-     Ce que cet écran doit réussir : que le partenaire reparte avec SON LIEN
-     dans la main — pas avec un code qu'il devra recopier.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="sortie cache" id="sortie" aria-live="polite">
-  <div class="sortie__page" id="sortie-contenu"></div>
-</section>
 
 <footer class="pied" data-plateforme>
   <div class="pied__page">
@@ -962,7 +864,7 @@
         <p><a href="#comparaison">Pourquoi votre code</a></p>
         <p><a href="#produit">PharmaCaisse POS</a></p>
         <p><a href="#tarifs">Les formules</a></p>
-        <p><a href="#devenir">Créer ma vitrine</a></p>
+        <p><a href="creer-vitrine.html">Créer ma vitrine</a></p>
         <p><a href="https://montherik.com/pharmacaisse/" rel="noopener">Télécharger PharmaCaisse POS</a></p>
         <p><a href="#entreprise">Qui sommes-nous</a></p>
       </div>
@@ -986,7 +888,7 @@
       <nav>
         <a href="https://montherik.com/" rel="noopener">Site de l’éditeur</a>
         <a href="https://wa.me/243983009563" rel="noopener">Nous écrire</a>
-        <a href="#devenir">Devenir partenaire</a>
+        <a href="creer-vitrine.html">Devenir partenaire</a>
       </nav>
     </div>
   </div>

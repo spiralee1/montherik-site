@@ -41,7 +41,7 @@ function afficherErreur(cle, message) {
 
 /* ── génération du code dès que le numéro est validé ──────────────────── */
 
-champWa.addEventListener('input', () => {
+if (champWa) champWa.addEventListener('input', () => {
   clearTimeout(MINUTEUR);
   const valeur = champWa.value.trim();
   CODE = null;
@@ -73,7 +73,7 @@ champWa.addEventListener('input', () => {
 
 /* ── soumission ───────────────────────────────────────────────────────── */
 
-form.addEventListener('submit', async (ev) => {
+if (form) form.addEventListener('submit', async (ev) => {
   ev.preventDefault();
   document.querySelectorAll('[data-erreur]').forEach((z) => {
     z.textContent = '';
