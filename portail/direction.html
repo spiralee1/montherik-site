@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montherik Direction</title>
+<meta name="theme-color" content="#0B2B45">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .filtres { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 4px; }
+  .filtre { border:1.5px solid var(--trait); background:#fff; border-radius:999px;
+    padding:7px 14px; font-size:.82rem; font-weight:600; cursor:pointer; }
+  .filtre.actif { background:var(--nuit); color:#fff; border-color:var(--nuit); }
+  .ligne-cliquable { cursor:pointer; }
+  .ligne-cliquable:active { background:#EDF1F6; }
+  table { min-width:560px; }
+  .carte .defilement { overflow-x:auto; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ CONNEXION DIRECTION ═══════════ -->
+<section class="connexion" id="connexion" hidden>
+  <img class="connexion__logo" src="logo.png" alt="Montherik" width="72" height="72">
+  <h1>Montherik Direction</h1>
+  <p class="sous">Le tableau de bord de l’équipe : partenaires, clés données,
+    paiements à confirmer.</p>
+
+  <div class="connexion__carte" id="carte-google-direction">
+    <button class="bouton bouton--large" id="btn-google-direction">
+      <svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px;margin-right:8px"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.2-2.2H12v4.1h6.6c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.6-5.2 3.6-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-6-2.1-6.9-5.1L1.3 17C3.3 21 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.8-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 3 1.3 6.7l3.8 3c.9-3 3.7-5 6.9-5z"/></svg>
+      Continuer avec Google
+    </button>
+    <p class="aide" style="text-align:center">Accès réservé aux e-mails de l’équipe Montherik.</p>
+    <p class="erreur-txt" id="message-connexion"></p>
+    <p class="aide" style="text-align:center">
+      <a href="#" id="btn-ancien-pin">Ouvrir avec le nom et le PIN</a>
+    </p>
+  </div>
+
+  <div class="connexion__carte" id="carte-pin" hidden>
+    <div class="groupe">
+      <label for="admin-nom">Nom de l’administrateur</label>
+      <input class="champ" id="admin-nom" type="text" autocomplete="off">
+    </div>
+    <div class="groupe">
+      <label for="admin-pin">Code PIN</label>
+      <input class="champ" id="admin-pin" type="password" inputmode="numeric" autocomplete="off">
+    </div>
+    <button class="bouton bouton--large" id="connexion-direction">Ouvrir le tableau de bord</button>
+    <p class="erreur-txt" id="message-pin"></p>
+    <p class="aide">Accès réservé à l’équipe Montherik. Aucun jeton n’est affiché
+      sur cette page.</p>
+    <p class="aide" style="text-align:center"><a href="#" id="btn-retour-google-dir">← Revenir à la connexion Google</a></p>
+  </div>
+</section>
+
+<!-- ═══════════ TABLEAU DE BORD ═══════════ -->
+<div id="zone-direction" hidden>
+
+  <header class="entete">
+    <img class="entete__logo" src="logo.png" alt="Montherik" width="38" height="38">
+    <div class="entete__noms">
+      <div class="entete__app">Montherik Direction</div>
+      <div class="entete__sous">Partenaires, clés et paiements</div>
+    </div>
+    <button class="entete__action" id="deconnexion">Fermer</button>
+  </header>
+
+  <div id="banniere" hidden></div>
+
+  <section class="vue">
+    <div class="grille-2" id="chiffres-direction"></div>
+
+    <div class="carte">
+      <h2>Partenaires</h2>
+      <p class="sous-titre">Touchez une ligne pour voir le détail d’un partenaire.</p>
+      <div class="defilement">
+        <table>
+          <thead><tr><th>Partenaire</th><th>Code</th><th class="numerique">1 mois</th>
+            <th class="numerique">1 an</th><th class="numerique">Part Montherik</th>
+            <th>Facture</th><th>État</th></tr></thead>
+          <tbody id="tableau-partenaires"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="detail-partenaire" hidden></div>
+
+    <div class="carte">
+      <h2>Factures</h2>
+      <p class="sous-titre">« Confirmer le paiement » apparaît seulement quand le partenaire
+        a vendu et que le règlement est reçu.</p>
+      <div class="filtres">
+        <button class="filtre actif" data-filtre="toutes">Toutes</button>
+        <button class="filtre" data-filtre="impayee">À encaisser</button>
+        <button class="filtre" data-filtre="payee">Réglées</button>
+      </div>
+      <div class="defilement">
+        <table>
+          <thead><tr><th>Partenaire</th><th>Période</th><th class="numerique">Clés</th>
+            <th class="numerique">Part Montherik</th><th>État</th><th class="numerique">Action</th></tr></thead>
+          <tbody id="tableau-factures"></tbody>
+        </table>
+      </div>
+      <div class="ligne-actions">
+        <button class="bouton bouton--clair" id="emettre">Émettre les factures des périodes closes</button>
+        <button class="bouton bouton--fantome" id="recharger">Actualiser</button>
+      </div>
+      <p class="indication" id="message-action"></p>
+      <p class="indication">Airtel Money Montherik : <strong id="airtel-direction">—</strong></p>
+    </div>
+
+    <div class="carte">
+      <h2>Équiper un nouveau partenaire</h2>
+      <p class="sous-titre">Pour un partenaire accompagné de près par l’équipe. La plupart
+        créent leur espace eux-mêmes depuis le site.</p>
+      <div class="groupe">
+        <label for="nouveau-nom">Nom du partenaire</label>
+        <input class="champ" id="nouveau-nom" type="text" placeholder="ex. Pharmacie Centrale">
+      </div>
+      <div class="grille-2">
+        <div class="groupe">
+          <label for="nouveau-whatsapp">WhatsApp</label>
+          <input class="champ" id="nouveau-whatsapp" type="tel" placeholder="ex. +243 810 000 000">
+        </div>
+        <div class="groupe">
+          <label for="nouveau-code">Code partenaire</label>
+          <input class="champ" id="nouveau-code" type="text" placeholder="MTP2-…">
+        </div>
+      </div>
+      <div class="grille-2">
+        <div class="groupe">
+          <label for="nouveau-vitrine">Lien de la vitrine (si elle existe)</label>
+          <input class="champ" id="nouveau-vitrine" type="url" placeholder="https://…">
+        </div>
+        <div class="groupe">
+          <label for="nouveau-modification">Lien privé (si elle existe)</label>
+          <input class="champ" id="nouveau-modification" type="url" placeholder="https://…">
+        </div>
+      </div>
+      <button class="bouton" id="creer-partenaire">Créer le partenaire</button>
+      <p class="erreur-txt" id="message-creation"></p>
+      <div id="carte-nouveau" hidden></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="mtp2.js"></script>
+<script src="api.js"></script>
+<script src="demo.js"></script>
+<script src="app-direction.js"></script>
+</body>
+</html>

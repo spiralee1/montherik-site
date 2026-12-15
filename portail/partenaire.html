@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montherik Partenaire</title>
+<meta name="theme-color" content="#0B2B45">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════ CONNEXION ═══════════ -->
+<section class="connexion" id="ecran-connexion">
+  <img class="connexion__logo" src="logo.png" alt="Montherik" width="72" height="72">
+  <h1>Montherik Partenaire</h1>
+  <p class="sous">Donnez des clés d’activation à vos clients,<br>suivez vos ventes et votre part de gains.</p>
+
+  <div class="connexion__carte" id="carte-google">
+    <button class="bouton bouton--large" id="btn-google">
+      <svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px;margin-right:8px"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.2-2.2H12v4.1h6.6c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.6-5.2 3.6-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-6-2.1-6.9-5.1L1.3 17C3.3 21 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.8-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 3 1.3 6.7l3.8 3c.9-3 3.7-5 6.9-5z"/></svg>
+      Continuer avec Google
+    </button>
+    <p class="aide" style="text-align:center">Votre compte Google ouvre votre espace — plus de lien à garder.</p>
+    <p class="aide" style="text-align:center">
+      <a href="#" id="btn-ancien-lien">J’ai encore mon lien de connexion</a>
+    </p>
+  </div>
+
+  <div class="connexion__carte" id="carte-lien" hidden>
+    <div class="groupe">
+      <label for="champ-lien">Votre lien de connexion</label>
+      <input class="champ" id="champ-lien" type="text" inputmode="url"
+             placeholder="https://montherik.com/partenaires/…?jeton=…"
+             autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="aide">Ce lien vaut votre mot de passe : gardez-le pour vous.</p>
+    </div>
+    <button class="bouton bouton--large" id="btn-connexion">Entrer dans mon espace</button>
+    <p class="aide" style="text-align:center">
+      <a href="#" id="btn-coller">Coller le lien depuis le presse-papiers</a>
+    </p>
+    <p class="erreur-txt" id="message-connexion"></p>
+    <p class="aide" style="text-align:center"><a href="#" id="btn-retour-google">← Revenir à la connexion Google</a></p>
+    <p class="aide">Pas de lien ? <a href="https://montherik.com/partenaires/creer-vitrine.html">Créez votre vitrine</a>
+      ou écrivez-nous sur WhatsApp : +243 983 009 563.</p>
+    <p class="aide"><a href="?demo=1">Voir une démonstration</a> (données d’exemple).</p>
+  </div>
+
+  <div class="connexion__carte" id="carte-premiere" hidden>
+    <h2 style="margin:0 0 6px">Créez votre accès</h2>
+    <p class="aide">Vous êtes connecté avec Google. Il reste une étape :
+      indiquez votre commerce.</p>
+    <div class="groupe">
+      <label for="prem-nom">Nom du commerce</label>
+      <input class="champ" id="prem-nom" type="text" autocomplete="organization"
+             placeholder="Pharmacie de la Paix">
+    </div>
+    <div class="groupe">
+      <label for="prem-wa">Numéro WhatsApp</label>
+      <input class="champ" id="prem-wa" type="tel" inputmode="tel" autocomplete="tel"
+             placeholder="+243 983 009 563">
+      <p class="aide">Si vous avez déjà une vitrine, donnez le même numéro :
+        on retrouve tout votre historique.</p>
+    </div>
+    <button class="bouton bouton--large" id="btn-creer-compte">Ouvrir mon espace</button>
+    <p class="erreur-txt" id="message-premiere"></p>
+    <p class="aide" style="text-align:center"><a href="#" id="btn-deconnexion-premiere">Utiliser un autre compte Google</a></p>
+  </div>
+</section>
+
+<!-- ═══════════ APPLICATION ═══════════ -->
+<div id="app" hidden>
+
+  <header class="entete">
+    <img class="entete__logo" src="logo.png" alt="Montherik" width="38" height="38">
+    <div class="entete__noms">
+      <div class="entete__app">Montherik Partenaire</div>
+      <div class="entete__sous" id="entete-nom">…</div>
+    </div>
+    <button class="entete__action" id="deconnexion">Quitter</button>
+  </header>
+
+  <div id="banniere" hidden></div>
+
+  <!-- ─── Accueil : donner une clé ─── -->
+  <section class="vue" id="vue-accueil">
+    <div class="grille-2" style="margin-bottom:14px">
+      <div class="mini-carte">
+        <div class="etiquette">Ma part cette période</div>
+        <div class="chiffre" id="mois-part">—</div>
+        <div class="detail" id="mois-detail">—</div>
+      </div>
+      <div class="mini-carte">
+        <div class="etiquette">Jours restants</div>
+        <div class="chiffre cyan" id="compte-a-rebours">—</div>
+        <div class="detail" id="compte-detail">—</div>
+      </div>
+    </div>
+
+    <div class="carte">
+      <div class="surtitre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Action du jour
+      </div>
+      <h2>Donner une clé à un client</h2>
+      <p class="sous-titre">Quand un client paie PharmaCaisse POS, sa clé se crée ici — 30 secondes.</p>
+
+      <div class="groupe">
+        <label for="appareil">1 · Le code appareil du client</label>
+        <input class="champ" id="appareil" type="text" placeholder="ex. PC-A1B2C3D4E5F6"
+               autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <p class="indication">Le client le trouve dans PharmaCaisse POS : Paramètres → Licence.</p>
+      </div>
+
+      <div class="groupe">
+        <label>2 · Ce que le client a payé</label>
+        <div class="offres">
+          <div class="offre">
+            <input type="radio" name="offre" id="offre-m" value="M" checked>
+            <label for="offre-m">
+              <div class="duree">1 mois</div>
+              <div class="prix">14,99 $ payés par le client</div>
+              <div class="gain">Vous gagnez 6,00 $</div>
+            </label>
+          </div>
+          <div class="offre">
+            <input type="radio" name="offre" id="offre-y" value="Y">
+            <label for="offre-y">
+              <div class="duree">1 an</div>
+              <div class="prix">149,99 $ payés par le client</div>
+              <div class="gain">Vous gagnez 60,00 $</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button class="bouton bouton--large" id="generer">3 · Créer la clé</button>
+      <p class="erreur-txt" id="message-generation"></p>
+
+      <div class="cle-boite" id="carte-cle" hidden>
+        <div class="formule" id="cle-formule"></div>
+        <div class="valeur" id="cle-valeur"></div>
+        <div class="expiration" id="cle-expiration"></div>
+        <div class="ligne-actions">
+          <button class="bouton bouton--or" id="copier-cle">Copier la clé</button>
+          <button class="bouton bouton--whatsapp" id="envoyer-whatsapp">Envoyer au client</button>
+        </div>
+        <div class="groupe" style="margin-top:12px">
+          <label for="numero-client" style="color:#B9C7D6">Numéro WhatsApp du client (optionnel)</label>
+          <input class="champ" id="numero-client" type="tel" placeholder="ex. +243 810 000 000">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Ventes ─── -->
+  <section class="vue" id="vue-ventes" hidden>
+    <div class="carte">
+      <h2>Mes ventes</h2>
+      <p class="sous-titre">Chaque clé que vous avez donnée à un client.</p>
+      <div class="grille-2" id="ventes-chiffres"></div>
+    </div>
+    <div class="carte">
+      <h2>Historique</h2>
+      <table>
+        <thead><tr><th>Clé</th><th>Appareil</th><th>Durée</th><th>Date</th></tr></thead>
+        <tbody id="historique"></tbody>
+      </table>
+    </div>
+    <div class="carte">
+      <h2>Vos gains par durée</h2>
+      <table>
+        <thead><tr><th>Durée</th><th class="numerique">Clés</th><th class="numerique">Votre part</th><th class="numerique">Part Montherik</th></tr></thead>
+        <tbody id="totaux-offres"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── Facture ─── -->
+  <section class="vue" id="vue-facture" hidden>
+    <div class="carte">
+      <h2>Ma facture</h2>
+      <p class="sous-titre">Tous les 30 jours, vous reversez à Montherik la part de Montherik
+        sur vos ventes. Votre part reste à vous.</p>
+      <div id="facture-corps"></div>
+    </div>
+    <div class="carte">
+      <h2>Factures précédentes</h2>
+      <table>
+        <thead><tr><th>Période</th><th class="numerique">Clés</th><th class="numerique">Versé</th><th>État</th></tr></thead>
+        <tbody id="factures-passees"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─── Rapports ─── -->
+  <section class="vue" id="vue-rapports" hidden>
+    <div class="carte">
+      <h2>Mes résultats</h2>
+      <p class="sous-titre">Vos ventes en un coup d’œil.</p>
+      <div id="barres-formules"></div>
+    </div>
+    <div class="carte">
+      <h2>Ce que vous gardez</h2>
+      <p class="sous-titre">Sur 100 $ de ventes de clés, vous gardez 40 $.</p>
+      <div id="barres-montants"></div>
+    </div>
+  </section>
+
+  <!-- ─── Liens ─── -->
+  <section class="vue" id="vue-liens" hidden>
+    <div class="carte">
+      <h2>Mes liens</h2>
+      <p class="sous-titre">À partager, à garder, à ne jamais donner.</p>
+      <div id="liste-liens"></div>
+    </div>
+    <div class="carte">
+      <h2>Changer mon numéro WhatsApp</h2>
+      <p class="sous-titre">Votre code partenaire dépend de votre numéro. En changeant de numéro,
+        pensez à donner le nouveau code à vos clients.</p>
+      <div class="groupe">
+        <label for="nouveau-numero">Nouveau numéro WhatsApp</label>
+        <input class="champ" id="nouveau-numero" type="tel" placeholder="ex. +243 810 000 000">
+      </div>
+      <div class="groupe">
+        <label for="nouveau-code">Nouveau code partenaire</label>
+        <input class="champ" id="nouveau-code" type="text" readonly>
+      </div>
+      <button class="bouton" id="enregistrer-numero">Enregistrer</button>
+      <p class="indication" id="message-numero"></p>
+    </div>
+  </section>
+
+  <!-- ─── API ─── -->
+  <section class="vue" id="vue-api" hidden>
+    <div class="carte">
+      <div class="surtitre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>
+        Option développeur
+      </div>
+      <h2>Créer les clés automatiquement</h2>
+      <p class="sous-titre">Cette page ne concerne que ceux qui ont un site web ou une
+        application. Les autres peuvent l’ignorer — vous donnez déjà les clés à la main,
+        c’est plus rapide.</p>
+
+      <div class="groupe">
+        <label>À quoi ça sert ?</label>
+        <p class="indication" style="margin-top:0">
+          Si un client paie PharmaCaisse POS en ligne sur votre site, votre site peut créer
+          la clé tout seul, sans vous — dès le paiement reçu. Pour cela, il appelle notre
+          système avec <strong>votre clé API</strong> ci-dessous. C’est un mot de passe
+          technique&nbsp;: ne le publiez jamais.
+        </p>
+      </div>
+
+      <div class="groupe">
+        <label>Ma clé API</label>
+        <div class="carte-lien" style="align-items:center">
+          <div class="corps"><div class="mono" id="cle-api" style="word-break:break-all">—</div></div>
+          <button class="bouton bouton--clair bouton--petit" id="copier-api">Copier</button>
+        </div>
+        <div class="ligne-actions">
+          <button class="bouton bouton--fantome bouton--petit" id="regenerer-api">En créer une nouvelle</button>
+          <a class="bouton bouton--clair bouton--petit" href="doc-api.html" target="_blank" rel="noopener">Lire la documentation</a>
+        </div>
+        <p class="indication" id="message-api">En créant une nouvelle clé, l’ancienne cesse
+          de fonctionner immédiatement.</p>
+      </div>
+    </div>
+
+    <div class="carte">
+      <h2>Exemple pour votre développeur</h2>
+      <p class="sous-titre">Une seule requête suffit pour créer une clé.</p>
+      <pre class="mono" id="exemple-api"></pre>
+    </div>
+  </section>
+
+  <!-- ─── Aide ─── -->
+  <section class="vue" id="vue-contact" hidden>
+    <div class="carte">
+      <h2>Besoin d’aide ?</h2>
+      <p class="sous-titre">WhatsApp : la réponse la plus rapide, du lundi au samedi.
+        Nous parlons français.</p>
+      <div class="ligne-actions">
+        <a class="bouton bouton--whatsapp" target="_blank" rel="noopener" id="contact-whatsapp" href="#">Écrire sur WhatsApp</a>
+        <a class="bouton bouton--clair" id="contact-tel" href="#">Appeler</a>
+        <a class="bouton bouton--fantome" id="contact-email" href="#">Envoyer un e-mail</a>
+      </div>
+    </div>
+    <div class="carte">
+      <h2>Nos coordonnées</h2>
+      <p style="margin:6px 0">WhatsApp / téléphone : <strong>+243 983 009 563</strong></p>
+      <p style="margin:6px 0">E-mail : <strong>contact@montherik.com</strong></p>
+      <p class="discret">Montherik Software — Kinshasa, République démocratique du Congo</p>
+    </div>
+    <div class="carte">
+      <h2>Rappel de sécurité</h2>
+      <p class="discret">Montherik ne vous demandera jamais de mot de passe, de code PIN ou de code
+        OTP. Si quelqu’un vous les demande au nom de Montherik, c’est une fraude.</p>
+    </div>
+  </section>
+
+  <nav class="barre-nav" aria-label="Menu">
+    <button data-vue="accueil" class="actif">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Accueil</button>
+    <button data-vue="ventes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16v13H4zM4 7l2-4h12l2 4M9 11h6"/></svg>
+      Ventes</button>
+    <button data-vue="facture">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+      Facture</button>
+    <button data-vue="rapports">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      Rapports</button>
+    <button data-vue="liens">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14 21 3M15 3h6v6"/><path d="M14 10 3 21M3 15v6h6"/></svg>
+      Liens</button>
+    <button data-vue="api">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>
+      API</button>
+    <button data-vue="contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 16.5v.1"/></svg>
+      Aide</button>
+  </nav>
+
+</div>
+
+<script src="mtp2.js"></script>
+<script src="api.js"></script>
+<script src="demo.js"></script>
+<script src="app-partenaire.js"></script>
+</body>
+</html>
