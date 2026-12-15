@@ -13,6 +13,7 @@
     cle: 'sb_publishable_dyH8QgP3qvGSj8amsGHqDA_JsfIIALx'
   };
 
+  const BASE_MONTHERIK = 'https://montherik.com/partenaires/';
   const CLE_JETON_PARTENAIRE = 'portail.jeton.partenaire';
   const CLE_JETON_DIRECTION  = 'portail.jeton.direction';
 
@@ -85,8 +86,17 @@
     document.body.appendChild(b);
   }
 
+  /* Les liens affichés au partenaire portent TOUJOURS le domaine Montherik,
+     même si la base renvoie une autre adresse (ancien domaine, miroir…). */
+  function normaliserLien(url) {
+    const u = String(url || '').trim();
+    if (!u) return '';
+    const m = u.match(/https?:\/\/[^/]+\/(?:[^?]*\/)?(p\/[^#]*|modifier\.html[^#]*|portail\.html[^#]*)$/);
+    return m ? BASE_MONTHERIK + m[1] : u;
+  }
+
   window.Portail = {
-    SUPABASE, rpc, jetonPartenaire, jetonDirection, lienWhatsApp,
+    SUPABASE, BASE: BASE_MONTHERIK, normaliserLien, rpc, jetonPartenaire, jetonDirection, lienWhatsApp,
     montant, dateCourte, echapper,
     estDemo: () => demo,
     estApk: () => location.protocol === 'file:',

@@ -199,19 +199,19 @@
   function afficherLiens() {
     const liens = etat.liens || {};
     const cases = [
-      ['Ma vitrine', liens.vitrine, 'La page publique de mon commerce, à partager.'],
-      ['Mon espace de travail', liens.portail, 'À garder sur mon téléphone.'],
-      ['Mon lien privé', liens.modification, 'Pour corriger ma vitrine — ne jamais donner.'],
+      ['Ma vitrine', liens.vitrine, 'Ma page publique — à partager avec mes clients.'],
+      ['Mon espace de travail', liens.portail, 'CE LIEN VAUT MON MOT DE PASSE : à garder, jamais à donner.'],
+      ['Mon lien privé', liens.modification, 'Pour corriger ma vitrine — ne jamais donner non plus.'],
       ['L’application Android', liens.apk_portail, 'Le fichier à installer sur un téléphone.']
     ];
     $('liste-liens').innerHTML = cases.map(function (c) {
-      const adresse = c[1] || '—';
+      const adresse = P.normaliserLien(c[1]) || '—';
       return '<div class="carte-lien"><div class="pastille-icone">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14 21 3M15 3h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '</div><div class="corps"><div class="titre">' + c[0] + '</div>' +
         '<div class="adresse">' + P.echapper(adresse) + '</div>' +
         '<div class="discret" style="font-size:.8rem">' + c[2] + '</div></div>' +
-        (c[1] ? '<button class="bouton bouton--clair bouton--petit" data-copier="' + P.echapper(c[1]) + '">Copier</button>' : '') +
+        (c[1] ? '<button class="bouton bouton--clair bouton--petit" data-copier="' + P.echapper(P.normaliserLien(c[1])) + '">Copier</button>' : '') +
         '</div>';
     }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#liste-liens [data-copier]'), function (b) {

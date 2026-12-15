@@ -153,9 +153,9 @@
         p_jeton: P.jetonDirection(), p_nom: nom, p_code: code, p_whatsapp: whatsapp,
         p_vitrine: vitrine, p_modification: modification
       });
-      const lien = location.origin + location.pathname.replace(/[^/]*$/, '') + '?jeton=' + r.jeton;
+      const lien = P.BASE + 'portail.html?jeton=' + r.jeton;
       const message = 'Bonjour ' + r.nom + ', voici votre accès à Montherik Partenaire. ' +
-        'Ce lien vous est propre, gardez-le : il ouvre votre espace pour donner les clés de PharmaCaisse POS à vos clients. ' +
+        'Ce lien vous est propre et vaut votre mot de passe : gardez-le bien, ne le donnez à personne. Il ouvre votre espace pour donner les clés de PharmaCaisse POS à vos clients. ' +
         lien;
       $('carte-nouveau').hidden = false;
       $('carte-nouveau').innerHTML =
