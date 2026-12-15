@@ -26,7 +26,19 @@
   <p class="sous">Le tableau de bord de l’équipe : partenaires, clés données,
     paiements à confirmer.</p>
 
-  <div class="connexion__carte">
+  <div class="connexion__carte" id="carte-google-direction">
+    <button class="bouton bouton--large" id="btn-google-direction">
+      <svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px;margin-right:8px"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.2-2.2H12v4.1h6.6c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.6-5.2 3.6-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-6-2.1-6.9-5.1L1.3 17C3.3 21 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.8-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 3 1.3 6.7l3.8 3c.9-3 3.7-5 6.9-5z"/></svg>
+      Continuer avec Google
+    </button>
+    <p class="aide" style="text-align:center">Accès réservé aux e-mails de l’équipe Montherik.</p>
+    <p class="erreur-txt" id="message-connexion"></p>
+    <p class="aide" style="text-align:center">
+      <a href="#" id="btn-ancien-pin">Ouvrir avec le nom et le PIN</a>
+    </p>
+  </div>
+
+  <div class="connexion__carte" id="carte-pin" hidden>
     <div class="groupe">
       <label for="admin-nom">Nom de l’administrateur</label>
       <input class="champ" id="admin-nom" type="text" autocomplete="off">
@@ -36,9 +48,10 @@
       <input class="champ" id="admin-pin" type="password" inputmode="numeric" autocomplete="off">
     </div>
     <button class="bouton bouton--large" id="connexion-direction">Ouvrir le tableau de bord</button>
-    <p class="erreur-txt" id="message-connexion"></p>
+    <p class="erreur-txt" id="message-pin"></p>
     <p class="aide">Accès réservé à l’équipe Montherik. Aucun jeton n’est affiché
       sur cette page.</p>
+    <p class="aide" style="text-align:center"><a href="#" id="btn-retour-google-dir">← Revenir à la connexion Google</a></p>
   </div>
 </section>
 

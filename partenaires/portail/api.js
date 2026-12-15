@@ -124,8 +124,140 @@
     return m ? BASE_MONTHERIK + m[1] : u;
   }
 
+  /* ── Connexion Google (Supabase Auth) ───────────────────────────────────
+     « Continuer avec Google » remplace le lien-mot de passe. Le jeton interne
+     est rendu par etat_compte() / creer_compte_partenaire() ensuite, et tout
+     le reste de l'application fonctionne comme avant. */
+  const CLE_SESSION = 'montherik.session';
+
+  function session() {
+    try {
+      const s = JSON.parse(lire(CLE_SESSION) || 'null');
+      if (!s || !s.access) return null;
+      if (s.expire && Date.now() > s.expire - 60000) return null;   // expirée
+      return s;
+    } catch (e) { return null; }
+  }
+  function ecrireSession(s) { if (s) ecrire(CLE_SESSION, JSON.stringify(s)); }
+
+  function urlRetour() {
+    if (location.protocol === 'file:') {
+      return /direction\.html/.test(location.pathname)
+        ? 'montherik://connexion-direction'
+        : 'montherik://connexion-partenaire';
+    }
+    return location.origin + location.pathname;
+  }
+
+  /* « Continuer avec Google » : on part vers Supabase, qui ouvre Google. */
+  function connexionGoogle() {
+    const cible = SUPABASE.url + '/auth/v1/authorize?provider=google' +
+      '&redirect_to=' + encodeURIComponent(urlRetour());
+    location.href = cible;
+  }
+
+  /* Au retour : les jetons arrivent dans le #fragment (ou ?code= en secours
+     web). On les range, puis on nettoie l'adresse. */
+  function sauverSessionDepuisUrl() {
+    const h = location.hash.replace(/^#/, '');
+    const q = location.search.replace(/^\?/, '');
+    const p = new URLSearchParams(h || q);
+    const access = p.get('access_token');
+    if (!access) return false;
+    ecrireSession({
+      access: access,
+      refresh: p.get('refresh_token') || '',
+      expire: Date.now() + (Number(p.get('expires_in')) || 3600) * 1000
+    });
+    try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]error=[^&]*/, '')); }
+    catch (e) { /* file:// : tant pis */ }
+    return true;
+  }
+
+  async function rafraichirSession() {
+    const s = session() || (function () {
+      try { return JSON.parse(lire(CLE_SESSION) || 'null'); } catch (e) { return null; }
+    })();
+    if (!s || !s.refresh) return null;
+    let r;
+    try {
+      r = await fetch(SUPABASE.url + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { 'apikey': SUPABASE.cle, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s.refresh })
+      });
+    } catch (e) { return null; }
+    if (!r.ok) return null;
+    const d = await r.json();
+    ecrireSession({
+      access: d.access_token, refresh: d.refresh_token || s.refresh,
+      expire: Date.now() + (Number(d.expires_in) || 3600) * 1000
+    });
+    return session();
+  }
+
+  function deconnexion() {
+    const s = session();
+    if (s) {
+      try {
+        fetch(SUPABASE.url + '/auth/v1/logout', {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE.cle, 'Authorization': 'Bearer ' + s.access }
+        });
+      } catch (e) { /* hors ligne */ }
+    }
+    try { localStorage.removeItem(CLE_SESSION); } catch (e) { ecrire(CLE_SESSION, ''); }
+    sessionStorage.removeItem('montherik.liens');
+    sessionStorage.removeItem('montherik.direction');
+  }
+
+  /* RPC appelée AVEC la session Google : auth.uid() fonctionne côté SQL. */
+  async function rpcAuth(nom, args) {
+    if (demo) {
+      if (window.Portail && window.Portail.Demo) return window.Portail.Demo.rpc(nom, args);
+      throw new Error('Le mode démonstration n’est pas chargé.');
+    }
+    let s = session();
+    if (!s) s = await rafraichirSession();
+    if (!s) throw new Error('NON_CONNECTE : connectez-vous avec Google.');
+    let r = await fetch(SUPABASE.url + '/rest/v1/rpc/' + nom, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE.cle,
+        'Authorization': 'Bearer ' + s.access,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(args || {})
+    });
+    if (r.status === 401) {                    // jeton expiré : on réessaie
+      s = await rafraichirSession();
+      if (s) {
+        r = await fetch(SUPABASE.url + '/rest/v1/rpc/' + nom, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE.cle,
+            'Authorization': 'Bearer ' + s.access,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(args || {})
+        });
+      }
+    }
+    const txt = await r.text();
+    let d;
+    try { d = JSON.parse(txt); } catch (e) { throw new Error('Réponse illisible du serveur.'); }
+    if (!r.ok) throw new Error((d && (d.message || d.error_description)) || 'Erreur ' + r.status);
+    return d;
+  }
+
+  const Auth = {
+    session, connexionGoogle, sauverSessionDepuisUrl, deconnexion,
+    urlRetour, rpcAuth,
+    connecte: function () { return !!session(); }
+  };
+
   window.Portail = {
-    SUPABASE, BASE: BASE_MONTHERIK, normaliserLien, copierTexte, rpc, jetonPartenaire, jetonDirection, lienWhatsApp,
+    SUPABASE, BASE: BASE_MONTHERIK, normaliserLien, copierTexte, rpc, rpcAuth, Auth, jetonPartenaire, jetonDirection, lienWhatsApp,
     montant, dateCourte, echapper,
     estDemo: () => demo,
     estApk: () => location.protocol === 'file:',

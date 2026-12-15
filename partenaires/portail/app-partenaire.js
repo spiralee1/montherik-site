@@ -58,6 +58,96 @@
     }
   });
 
+  /* ── connexion Google : le remplaçant du lien-mot de passe ─────────────── */
+  function afficherCarte(id) {
+    ['carte-google', 'carte-lien', 'carte-premiere'].forEach(function (c) {
+      $(c).hidden = (c !== id);
+    });
+    $('message-connexion') && ($('message-connexion').textContent = '');
+    $('message-premiere') && ($('message-premiere').textContent = '');
+  }
+  $('btn-google').addEventListener('click', function () {
+    $('message-connexion').textContent = '';
+    P.Auth.connexionGoogle();
+  });
+  $('btn-ancien-lien').addEventListener('click', function (e) {
+    e.preventDefault();
+    afficherCarte('carte-lien');
+  });
+  $('btn-retour-google').addEventListener('click', function (e) {
+    e.preventDefault();
+    afficherCarte('carte-google');
+  });
+  $('btn-deconnexion-premiere').addEventListener('click', function (e) {
+    e.preventDefault();
+    P.Auth.deconnexion();
+    location.reload();
+  });
+
+  function slugifier(s) {
+    return String(s || '').toLowerCase().normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '').slice(0, 40) || 'partenaire';
+  }
+
+  $('btn-creer-compte').addEventListener('click', async function () {
+    const err = $('message-premiere');
+    const nom = $('prem-nom').value.trim();
+    const wa = $('prem-wa').value.trim();
+    if (nom.length < 2) { err.textContent = 'Indiquez le nom de votre commerce.'; return; }
+    if (wa.replace(/\D/g, '').length < 8) { err.textContent = 'Indiquez votre numéro WhatsApp (avec l’indicatif du pays).'; return; }
+    const code = window.encoderCodePartenaire ? window.encoderCodePartenaire(wa, '') : null;
+    if (!code || !code.ok) {
+      err.textContent = (code && code.message) || 'Numéro WhatsApp invalide.'; return;
+    }
+    this.disabled = true;
+    err.textContent = 'Création de votre espace…';
+    try {
+      const r = await P.rpcAuth('creer_compte_partenaire', {
+        p_nom: nom, p_whatsapp: wa, p_code: code.code, p_slug: slugifier(nom)
+      });
+      if (r && r.ok) {
+        P.jetonPartenaire(r.jeton);
+        afficherApplication();
+      } else {
+        err.textContent = (r && r.message) || 'Création impossible.';
+      }
+    } catch (e) {
+      err.textContent = e.message;
+    }
+    this.disabled = false;
+  });
+
+  /* Au retour de Google : quel est mon compte ? */
+  async function demarrageGoogle() {
+    if (P.estDemo()) { afficherConnexion(); return; }
+    let retour = false;
+    try { retour = P.Auth.sauverSessionDepuisUrl(); } catch (e) { /* rien */ }
+    if (!retour && !P.Auth.connecte()) { afficherConnexion(); return; }
+    try {
+      const e = await P.rpcAuth('etat_compte');
+      if (e.statut === 'lie' && e.jeton) {
+        P.jetonPartenaire(e.jeton);
+        afficherApplication();
+      } else if (e.statut === 'direction') {
+        afficherConnexion();
+        afficherCarte('carte-google');
+        $('message-connexion').textContent =
+          'Ce compte Google est un compte direction : ouvrez l’application Montherik Direction.';
+      } else {
+        afficherConnexion();
+        afficherCarte('carte-premiere');
+      }
+    } catch (e) {
+      afficherConnexion();
+      afficherCarte('carte-google');
+      if (!/NON_CONNECTE/.test(e.message)) {
+        $('message-connexion').textContent = e.message;
+      }
+    }
+  }
+
   /* ── menu ─────────────────────────────────────────────────────────────── */
   const VUES = ['accueil', 'ventes', 'facture', 'rapports', 'liens', 'api', 'contact'];
   function ouvrirVue(nom) {
@@ -385,6 +475,6 @@
   } else if (P.jetonPartenaire()) {
     afficherApplication();
   } else {
-    afficherConnexion();
+    demarrageGoogle();
   }
 })();

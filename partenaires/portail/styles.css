@@ -236,6 +236,21 @@ td.numerique, th.numerique { text-align: right; white-space: nowrap; }
 .indication { font-size: .8rem; color: var(--pale); margin-top: 6px; }
 textarea.champ { resize: vertical; min-height: 80px; }
 
+/* ── blocs de code (API) ───────────────────────────────────────────────── */
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  max-width: 100%;
+  background: #F4F6F9;
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  padding: 13px;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: .74rem;
+  line-height: 1.55;
+}
+
 /* ── écran de démonstration ─────────────────────────────────────────────── */
 .badge-demo {
   position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 90;

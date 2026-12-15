@@ -15,23 +15,55 @@
   <h1>Montherik Partenaire</h1>
   <p class="sous">Donnez des clés d’activation à vos clients,<br>suivez vos ventes et votre part de gains.</p>
 
-  <div class="connexion__carte">
+  <div class="connexion__carte" id="carte-google">
+    <button class="bouton bouton--large" id="btn-google">
+      <svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align:-4px;margin-right:8px"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.2-2.2H12v4.1h6.6c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.6-5.2 3.6-8.6z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-6-2.1-6.9-5.1L1.3 17C3.3 21 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.1 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.7C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l3.8-3z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 3 1.3 6.7l3.8 3c.9-3 3.7-5 6.9-5z"/></svg>
+      Continuer avec Google
+    </button>
+    <p class="aide" style="text-align:center">Votre compte Google ouvre votre espace — plus de lien à garder.</p>
+    <p class="aide" style="text-align:center">
+      <a href="#" id="btn-ancien-lien">J’ai encore mon lien de connexion</a>
+    </p>
+  </div>
+
+  <div class="connexion__carte" id="carte-lien" hidden>
     <div class="groupe">
       <label for="champ-lien">Votre lien de connexion</label>
       <input class="champ" id="champ-lien" type="text" inputmode="url"
              placeholder="https://montherik.com/partenaires/…?jeton=…"
              autocomplete="off" autocapitalize="off" spellcheck="false">
-      <p class="aide">Ce lien vaut votre mot de passe : gardez-le pour vous, ne le donnez
-        à personne. Collez-le en entier pour entrer dans votre espace.</p>
+      <p class="aide">Ce lien vaut votre mot de passe : gardez-le pour vous.</p>
     </div>
     <button class="bouton bouton--large" id="btn-connexion">Entrer dans mon espace</button>
     <p class="aide" style="text-align:center">
       <a href="#" id="btn-coller">Coller le lien depuis le presse-papiers</a>
     </p>
     <p class="erreur-txt" id="message-connexion"></p>
+    <p class="aide" style="text-align:center"><a href="#" id="btn-retour-google">← Revenir à la connexion Google</a></p>
     <p class="aide">Pas de lien ? <a href="https://montherik.com/partenaires/creer-vitrine.html">Créez votre vitrine</a>
       ou écrivez-nous sur WhatsApp : +243 983 009 563.</p>
     <p class="aide"><a href="?demo=1">Voir une démonstration</a> (données d’exemple).</p>
+  </div>
+
+  <div class="connexion__carte" id="carte-premiere" hidden>
+    <h2 style="margin:0 0 6px">Créez votre accès</h2>
+    <p class="aide">Vous êtes connecté avec Google. Il reste une étape :
+      indiquez votre commerce.</p>
+    <div class="groupe">
+      <label for="prem-nom">Nom du commerce</label>
+      <input class="champ" id="prem-nom" type="text" autocomplete="organization"
+             placeholder="Pharmacie de la Paix">
+    </div>
+    <div class="groupe">
+      <label for="prem-wa">Numéro WhatsApp</label>
+      <input class="champ" id="prem-wa" type="tel" inputmode="tel" autocomplete="tel"
+             placeholder="+243 983 009 563">
+      <p class="aide">Si vous avez déjà une vitrine, donnez le même numéro :
+        on retrouve tout votre historique.</p>
+    </div>
+    <button class="bouton bouton--large" id="btn-creer-compte">Ouvrir mon espace</button>
+    <p class="erreur-txt" id="message-premiere"></p>
+    <p class="aide" style="text-align:center"><a href="#" id="btn-deconnexion-premiere">Utiliser un autre compte Google</a></p>
   </div>
 </section>
 
@@ -201,25 +233,44 @@
   <!-- ─── API ─── -->
   <section class="vue" id="vue-api" hidden>
     <div class="carte">
-      <h2>Automatiser les clés — facultatif</h2>
-      <p class="sous-titre">Si vous avez un développeur : votre site peut créer les clés tout seul,
-        dès que le client a payé. Pour la plupart des partenaires, cette page ne sert pas.</p>
+      <div class="surtitre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M13 5l-2 14"/></svg>
+        Option développeur
+      </div>
+      <h2>Créer les clés automatiquement</h2>
+      <p class="sous-titre">Cette page ne concerne que ceux qui ont un site web ou une
+        application. Les autres peuvent l’ignorer — vous donnez déjà les clés à la main,
+        c’est plus rapide.</p>
+
+      <div class="groupe">
+        <label>À quoi ça sert ?</label>
+        <p class="indication" style="margin-top:0">
+          Si un client paie PharmaCaisse POS en ligne sur votre site, votre site peut créer
+          la clé tout seul, sans vous — dès le paiement reçu. Pour cela, il appelle notre
+          système avec <strong>votre clé API</strong> ci-dessous. C’est un mot de passe
+          technique&nbsp;: ne le publiez jamais.
+        </p>
+      </div>
+
       <div class="groupe">
         <label>Ma clé API</label>
-        <div class="lien-carte" style="align-items:center">
+        <div class="carte-lien" style="align-items:center">
           <div class="corps"><div class="mono" id="cle-api" style="word-break:break-all">—</div></div>
           <button class="bouton bouton--clair bouton--petit" id="copier-api">Copier</button>
         </div>
+        <div class="ligne-actions">
+          <button class="bouton bouton--fantome bouton--petit" id="regenerer-api">En créer une nouvelle</button>
+          <a class="bouton bouton--clair bouton--petit" href="doc-api.html" target="_blank" rel="noopener">Lire la documentation</a>
+        </div>
+        <p class="indication" id="message-api">En créant une nouvelle clé, l’ancienne cesse
+          de fonctionner immédiatement.</p>
       </div>
-      <div class="ligne-actions">
-        <button class="bouton bouton--fantome" id="regenerer-api">Régénérer</button>
-        <a class="bouton bouton--clair" href="doc-api.html" target="_blank" rel="noopener">Lire la documentation</a>
-      </div>
-      <p class="indication" id="message-api"></p>
     </div>
+
     <div class="carte">
-      <h2>Exemple de requête</h2>
-      <pre class="mono discret" id="exemple-api" style="white-space:pre-wrap;font-size:.76rem"></pre>
+      <h2>Exemple pour votre développeur</h2>
+      <p class="sous-titre">Une seule requête suffit pour créer une clé.</p>
+      <pre class="mono" id="exemple-api"></pre>
     </div>
   </section>
 

@@ -204,8 +204,11 @@
 
   $('deconnexion').addEventListener('click', function () {
     P.jetonDirection('');
+    try { P.Auth.deconnexion(); } catch (e) { /* rien */ }
     $('zone-direction').hidden = true;
     $('connexion').hidden = false;
+    $('carte-pin').hidden = true;
+    $('carte-google-direction').hidden = false;
     $('message-connexion').textContent = '';
   });
 
@@ -224,13 +227,49 @@
       P.jetonDirection(r.jeton);
       ouvrirTableauDeBord();
     }).catch(function (e) {
-      $('message-connexion').textContent = e.message;
+      $('message-pin').textContent = e.message;
     });
   }
   $('connexion-direction').addEventListener('click', traiterConnexion);
   $('admin-pin').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') traiterConnexion();
   });
+
+  /* ── connexion Google (équipe Montherik) ────────────────────────────────── */
+  $('btn-google-direction').addEventListener('click', function () {
+    $('message-connexion').textContent = '';
+    P.Auth.connexionGoogle();
+  });
+  $('btn-ancien-pin').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('carte-google-direction').hidden = true;
+    $('carte-pin').hidden = false;
+  });
+  $('btn-retour-google-dir').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('carte-pin').hidden = true;
+    $('carte-google-direction').hidden = false;
+    $('message-pin') && ($('message-pin').textContent = '');
+  });
+
+  async function demarrageGoogle() {
+    let retour = false;
+    try { retour = P.Auth.sauverSessionDepuisUrl(); } catch (e) { /* rien */ }
+    if (!retour && !P.Auth.connecte()) return false;
+    try {
+      const r = await P.rpcAuth('connexion_google_direction');
+      if (r && r.ok && r.jeton) {
+        P.jetonDirection(r.jeton);
+        ouvrirTableauDeBord();
+        return true;
+      }
+    } catch (e) {
+      $('message-connexion').textContent = /ACCES_REFUSE/.test(e.message)
+        ? 'Ce compte Google n’est pas autorisé pour la direction.'
+        : e.message;
+    }
+    return false;
+  }
 
   const params = new URLSearchParams(location.search);
   const lienSpecial = params.get('admin');
@@ -243,6 +282,7 @@
   } else {
     $('connexion').hidden = false;
     $('zone-direction').hidden = true;
+    demarrageGoogle();
   }
 
   async function recharger() {
