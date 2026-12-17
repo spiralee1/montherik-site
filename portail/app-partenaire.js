@@ -123,8 +123,16 @@
   async function demarrageGoogle() {
     if (P.estDemo()) { afficherConnexion(); return; }
     let retour = false;
-    try { retour = P.Auth.sauverSessionDepuisUrl(); } catch (e) { /* rien */ }
-    if (!retour && !P.Auth.connecte()) { afficherConnexion(); return; }
+    try { retour = await P.Auth.sauverSessionDepuisUrl(); } catch (e) { /* rien */ }
+    if (!retour && !P.Auth.connecte()) {
+      afficherConnexion();
+      afficherCarte('carte-google');
+      if (/[?#&](code|access_token|error)=/.test(location.search + location.hash)) {
+        $('message-connexion').textContent =
+          'La connexion Google n’a pas abouti. Réessayez — ou utilisez votre lien de connexion.';
+      }
+      return;
+    }
     try {
       const e = await P.rpcAuth('etat_compte');
       if (e.statut === 'lie' && e.jeton) {

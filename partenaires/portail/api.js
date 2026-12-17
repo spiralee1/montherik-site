@@ -171,29 +171,79 @@
     return location.origin + location.pathname;
   }
 
-  /* « Continuer avec Google » : on part vers Supabase, qui ouvre Google. */
+  /* « Continuer avec Google » : on part vers Supabase, qui ouvre Google.
+     PKCE : le code de retour voyage dans la REQUÊTE (et non le fragment),
+     ce qui survit aux liens profonds Android où le fragment peut être perdu. */
+  function base64UrlDeHex(hex) {
+    const octets = [];
+    for (let i = 0; i < hex.length; i += 2) octets.push(parseInt(hex.substr(i, 2), 16));
+    let bin = '';
+    for (let i = 0; i < octets.length; i++) bin += String.fromCharCode(octets[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
   function connexionGoogle() {
+    let verif = '';
+    try {
+      const tab = new Uint8Array(32);
+      if (window.crypto && window.crypto.getRandomValues) {
+        crypto.getRandomValues(tab);
+        for (let i = 0; i < tab.length; i++) verif += tab[i].toString(16).padStart(2, '0');
+      } else {
+        verif = String(Date.now()) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+      }
+    } catch (e) {
+      verif = String(Date.now()) + Math.random().toString(36).slice(2);
+    }
+    ecrire('montherik.verif', verif);
+    const defi = base64UrlDeHex(window.sha256Hex(verif));
     const cible = SUPABASE.url + '/auth/v1/authorize?provider=google' +
+      '&code_challenge=' + defi + '&code_challenge_method=S256' +
       '&redirect_to=' + encodeURIComponent(urlRetour());
     location.href = cible;
   }
 
-  /* Au retour : les jetons arrivent dans le #fragment (ou ?code= en secours
-     web). On les range, puis on nettoie l'adresse. */
-  function sauverSessionDepuisUrl() {
+  /* Au retour de Google : deux formats possibles.
+     1) #access_token=…           (jetons directs)
+     2) ?code=…                   (PKCE — échange contre les jetons) */
+  async function sauverSessionDepuisUrl() {
     const h = location.hash.replace(/^#/, '');
     const q = location.search.replace(/^\?/, '');
     const p = new URLSearchParams(h || q);
     const access = p.get('access_token');
-    if (!access) return false;
-    ecrireSession({
-      access: access,
-      refresh: p.get('refresh_token') || '',
-      expire: Date.now() + (Number(p.get('expires_in')) || 3600) * 1000
-    });
-    try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]error=[^&]*/, '')); }
-    catch (e) { /* file:// : tant pis */ }
-    return true;
+    if (access) {
+      ecrireSession({
+        access: access,
+        refresh: p.get('refresh_token') || '',
+        expire: Date.now() + (Number(p.get('expires_in')) || 3600) * 1000
+      });
+      try { history.replaceState(null, '', location.pathname); }
+      catch (e) { /* file:// : tant pis */ }
+      return true;
+    }
+    const code = p.get('code');
+    if (code) {
+      const verif = lire('montherik.verif') || '';
+      try {
+        const r = await fetch(SUPABASE.url + '/auth/v1/token?grant_type=pkce', {
+          method: 'POST',
+          headers: { 'apikey': SUPABASE.cle, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ auth_code: code, code_verifier: verif })
+        });
+        if (r.ok) {
+          const d = await r.json();
+          ecrireSession({
+            access: d.access_token,
+            refresh: d.refresh_token || '',
+            expire: Date.now() + (Number(d.expires_in) || 3600) * 1000
+          });
+          try { history.replaceState(null, '', location.pathname); }
+          catch (e) { /* file:// : tant pis */ }
+          return true;
+        }
+      } catch (e) { /* réseau */ }
+      return false;
+    }
+    return false;
   }
 
   async function rafraichirSession() {

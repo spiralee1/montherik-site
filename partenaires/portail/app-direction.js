@@ -254,8 +254,14 @@
 
   async function demarrageGoogle() {
     let retour = false;
-    try { retour = P.Auth.sauverSessionDepuisUrl(); } catch (e) { /* rien */ }
-    if (!retour && !P.Auth.connecte()) return false;
+    try { retour = await P.Auth.sauverSessionDepuisUrl(); } catch (e) { /* rien */ }
+    if (!retour && !P.Auth.connecte()) {
+      if (/[?#&](code|access_token|error)=/.test(location.search + location.hash)) {
+        $('message-connexion').textContent =
+          'La connexion Google n’a pas abouti. Réessayez — ou ouvrez avec le nom et le PIN.';
+      }
+      return false;
+    }
     try {
       const r = await P.rpcAuth('connexion_google_direction');
       if (r && r.ok && r.jeton) {
