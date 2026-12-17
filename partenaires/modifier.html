@@ -9,6 +9,20 @@
 <style>
   .bandeau-prive { background: #0f172a; color: #fff; font-size: .84rem; padding: 8px 0; }
   .bandeau-prive .enveloppe { display: flex; gap: .5rem; align-items: center; }
+  /* cadrage de la page de modification : rien ne déborde, tout respire */
+  main.enveloppe.etroit { padding-left: 14px; padding-right: 14px; }
+  form.carte { padding: 20px 16px 24px; }
+  .champ { min-width: 0; }
+  .ligne { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .champ input, .champ textarea, .champ select { max-width: 100%; }
+  .code-bloc { overflow-wrap: anywhere; }
+  .bouton { max-width: 100%; }
+  /* confirmation après enregistrement */
+  .confirmation { display: none; margin-top: 14px; padding: 13px 15px;
+    background: #e8f8ef; border: 1.5px solid #34a867; border-radius: 12px; }
+  .confirmation.visible { display: block; }
+  .confirmation .forte { font-weight: 800; color: #14663c; }
+  .confirmation .bouton { margin-top: 10px; display: inline-block; }
 </style>
 <link rel="icon" href="../assets/img/montherik.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="512x512" href="../assets/img/montherik-logo-512.png">
@@ -67,7 +81,7 @@ $('#zone').classList.remove('cache');
 
 $('#zone').innerHTML = `
   <h1 class="marge-haut-2" style="font-size:1.35rem">Modifier « ${echapper(V.marque)} »</h1>
-  <p class="doux">Vos changements sont visibles immédiatement sur <a href="p/${echapper(V.slug)}" target="_blank" rel="noopener">votre vitrine</a>.</p>
+  <p class="doux">Vos changements sont visibles immédiatement sur <a id="lien-vitrine" href="p/${echapper(V.slug)}" target="_blank" rel="noopener">votre vitrine</a>.</p>
   ${apercuActif() ? `<div class="encart encart-alerte" style="margin-bottom:12px">Aperçu de démonstration : rien n’est réellement enregistré.</div>` : ''}
 
   <form class="carte" id="form" novalidate>
@@ -104,6 +118,12 @@ $('#zone').innerHTML = `
     </div>
 
     <button class="bouton bouton-large marge-haut" type="submit" id="btn">Enregistrer mes modifications</button>
+
+    <div class="confirmation" id="confirmation">
+      <div class="forte">✓ Modifications enregistrées</div>
+      <div id="confirmation-heure" class="doux"></div>
+      <a class="bouton" id="btn-voir" href="p/${echapper(V.slug)}" target="_blank" rel="noopener">Voir ma vitrine</a>
+    </div>
   </form>
 `;
 
@@ -121,6 +141,15 @@ $('#form').addEventListener('submit', async (ev) => {
       nomAffiche: $('#nomAffiche').value.trim(),
       reseaux: Object.fromEntries([...document.querySelectorAll('[data-reseau]')].map((i) => [i.dataset.reseau, i.value.trim()]))
     });
+    /* enregistré POUR DE VRAI : confirmation visible + lien vers la vitrine
+       avec anti-cache, pour que les changements se voient tout de suite. */
+    const heure = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    const versVitrine = 'p/' + encodeURIComponent(V.slug) + '?v=' + Date.now();
+    $('#confirmation-heure').textContent =
+      'Enregistré à ' + heure + ' — les changements sont en ligne sur votre vitrine.';
+    $('#btn-voir').href = versVitrine;
+    $('#lien-vitrine').href = versVitrine;
+    $('#confirmation').classList.add('visible');
     toast('Modifications enregistrées.');
   } catch (e) {
     toast(e.corps?.message || e.message || 'L’enregistrement a échoué.');

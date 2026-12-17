@@ -440,10 +440,13 @@
     }
   });
 
-  /* ── quitter son espace (changer de partenaire) ───────────────────────── */
-  $('deconnexion').addEventListener('click', function () {
+  /* ── se déconnecter de cet appareil (jeton ET compte Google) ───────────── */
+  $('deconnexion').addEventListener('click', function (e) {
+    e.preventDefault();
     P.jetonPartenaire('');
+    try { P.Auth.deconnexion(); } catch (err) { /* hors ligne */ }
     afficherConnexion();
+    afficherCarte('carte-google');
   });
 
   /* ── chargement ───────────────────────────────────────────────────────── */
