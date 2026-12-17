@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Montherik Partenaire</title>
 <meta name="theme-color" content="#0B2B45">
-<link rel="stylesheet" href="styles.css?v=g3">
+<link rel="stylesheet" href="styles.css?v=g4">
 </head>
 <body>
 
@@ -55,11 +55,41 @@
              placeholder="Pharmacie de la Paix">
     </div>
     <div class="groupe">
+      <label for="prem-pays">Pays</label>
+      <select class="champ" id="prem-pays">
+        <option value="RDC" selected>RD Congo (+243)</option>
+        <option value="Congo">Congo (+242)</option>
+        <option value="Cameroun">Cameroun (+237)</option>
+        <option value="Côte d’Ivoire">Côte d’Ivoire (+225)</option>
+        <option value="Sénégal">Sénégal (+221)</option>
+        <option value="Mali">Mali (+223)</option>
+        <option value="Burkina Faso">Burkina Faso (+226)</option>
+        <option value="Bénin">Bénin (+229)</option>
+        <option value="Togo">Togo (+228)</option>
+        <option value="Niger">Niger (+227)</option>
+        <option value="Guinée">Guinée (+224)</option>
+        <option value="Gabon">Gabon (+241)</option>
+        <option value="Tchad">Tchad (+235)</option>
+        <option value="Rwanda">Rwanda (+250)</option>
+        <option value="Burundi">Burundi (+257)</option>
+        <option value="Ouganda">Ouganda (+256)</option>
+        <option value="Tanzanie">Tanzanie (+255)</option>
+        <option value="Kenya">Kenya (+254)</option>
+        <option value="Nigeria">Nigeria (+234)</option>
+        <option value="Ghana">Ghana (+233)</option>
+        <option value="Afrique du Sud">Afrique du Sud (+27)</option>
+        <option value="France">France (+33)</option>
+        <option value="Belgique">Belgique (+32)</option>
+        <option value="">Autre pays (numéro avec +)</option>
+      </select>
+    </div>
+    <div class="groupe">
       <label for="prem-wa">Numéro WhatsApp</label>
       <input class="champ" id="prem-wa" type="tel" inputmode="tel" autocomplete="tel"
-             placeholder="+243 983 009 563">
-      <p class="aide">Si vous avez déjà une vitrine, donnez le même numéro :
-        on retrouve tout votre historique.</p>
+             placeholder="083 009 563">
+      <p class="aide">Votre numéro national est accepté tel quel (avec son zéro).
+        Si vous avez déjà une vitrine, donnez le même numéro : on retrouve
+        tout votre historique.</p>
     </div>
     <button class="bouton bouton--large" id="btn-creer-compte">Ouvrir mon espace</button>
     <p class="erreur-txt" id="message-premiere"></p>
@@ -326,9 +356,9 @@
 </div>
 
 <script src="mtp2.js"></script>
-<script src="sha256.js?v=g3"></script>
-<script src="api.js?v=g3"></script>
+<script src="sha256.js?v=g4"></script>
+<script src="api.js?v=g4"></script>
 <script src="demo.js"></script>
-<script src="app-partenaire.js?v=g3"></script>
+<script src="app-partenaire.js?v=g4"></script>
 </body>
 </html>

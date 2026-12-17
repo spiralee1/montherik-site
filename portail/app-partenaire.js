@@ -101,7 +101,8 @@
     const wa = $('prem-wa').value.trim();
     if (nom.length < 2) { err.textContent = 'Indiquez le nom de votre commerce.'; return; }
     if (wa.replace(/\D/g, '').length < 8) { err.textContent = 'Indiquez votre numéro WhatsApp (avec l’indicatif du pays).'; return; }
-    const code = window.encoderCodePartenaire ? window.encoderCodePartenaire(wa, '') : null;
+    const pays = $('prem-pays').value;
+    const code = window.encoderCodePartenaire ? window.encoderCodePartenaire(wa, pays) : null;
     if (!code || !code.ok) {
       err.textContent = (code && code.message) || 'Numéro WhatsApp invalide.'; return;
     }
@@ -109,7 +110,7 @@
     err.textContent = 'Création de votre espace…';
     try {
       const r = await P.rpcAuth('creer_compte_partenaire', {
-        p_nom: nom, p_whatsapp: wa, p_code: code.code, p_slug: slugifier(nom)
+        p_nom: nom, p_whatsapp: code.numero, p_code: code.code, p_slug: slugifier(nom)
       });
       if (r && r.ok) {
         P.jetonPartenaire(r.jeton);
