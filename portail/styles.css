@@ -85,7 +85,8 @@ a { color: var(--nuit); }
   box-shadow: 0 16px 40px rgba(11,43,69,.10);
 }
 .champ { width: 100%; border: 1.5px solid var(--trait); border-radius: 12px;
-  padding: 13px 14px; background: #fff; font-size: 1rem; }
+  padding: 13px 14px; background: #fff; color: var(--nuit); font-size: 1rem; }
+.champ::placeholder { color: #8FA3B5; }
 .champ:focus { outline: 2px solid var(--nuit); outline-offset: 1px; }
 .aide { font-size: .82rem; color: var(--pale); margin: 10px 2px 0; }
 .erreur-txt { color: var(--rouge); font-size: .88rem; margin: 10px 2px 0; min-height: 1.2em; }

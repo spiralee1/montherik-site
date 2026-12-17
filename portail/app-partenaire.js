@@ -389,6 +389,13 @@
     });
   });
 
+  /* Dans l'APK, window.open est bloqué par le WebView : on navigue et le
+     système ouvre l'application WhatsApp (voir MainActivity.java). */
+  function ouvrirWhatsApp(lien) {
+    if (P.estApk()) { location.href = lien; }
+    else { window.open(lien, '_blank'); }
+  }
+
   $('envoyer-whatsapp').addEventListener('click', function () {
     if (!derniereCle) return;
     const numero = $('numero-client').value.trim() || (etat && etat.partenaire.whatsapp) || '';
@@ -397,7 +404,7 @@
       '\n\nValable jusqu’au ' + P.dateCourte(derniereCle.expire_le) +
       '.\nDans PharmaCaisse POS : Paramètres → Licence → coller la clé → Activer.\n\n' +
       etat.partenaire.nom + ' · assistance WhatsApp +243 983 009 563';
-    window.open(P.lienWhatsApp(numero, message), '_blank');
+    ouvrirWhatsApp(P.lienWhatsApp(numero, message));
   });
 
   /* ── liens : modifier son numéro WhatsApp ─────────────────────────────── */
