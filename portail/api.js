@@ -19,6 +19,28 @@
 
   const demo = /[?&]demo=1/.test(location.search);
 
+  /* ── erreurs : jamais de message SQL brut à l'écran ────────────────────── */
+  function messageAmical(brut) {
+    const m = String(brut || '');
+    if (!m) return 'Une erreur est survenue. Réessayez.';
+    if (/NON_CONNECTE/.test(m)) return 'Connectez-vous d’abord avec Google.';
+    if (/ACCES_REFUSE/.test(m)) return 'Accès refusé : ce compte n’est pas autorisé.';
+    if (/vitrines_pays_check|pays_check/.test(m))
+      return 'Le pays n’a pas été reconnu. Réessayez, ou écrivez-nous sur WhatsApp : +243 983 009 563.';
+    if (/violates check constraint/.test(m))
+      return 'Une information donnée n’a pas été acceptée. Vérifiez les champs et réessayez.';
+    if (/violates unique constraint|duplicate key/.test(m))
+      return 'Cette information existe déjà (numéro ou code déjà utilisé).';
+    if (/new row for relation|violates/.test(m))
+      return 'Le serveur a refusé une information. Réessayez, ou écrivez-nous sur WhatsApp : +243 983 009 563.';
+    if (/PGRST202|Could not find the function/.test(m))
+      return 'Le serveur n’est pas encore à jour. Réessayez dans quelques minutes.';
+    if (/permission denied/.test(m)) return 'Accès refusé par le serveur.';
+    if (/fetch|NetworkError|network/i.test(m))
+      return 'Connexion impossible : vérifiez votre réseau, puis réessayez.';
+    return m;
+  }
+
   async function rpc(nom, args) {
     if (demo) {
       if (window.Portail && window.Portail.Demo) return window.Portail.Demo.rpc(nom, args);
@@ -42,7 +64,7 @@
     if (!r.ok) {
       let message = texte;
       try { message = JSON.parse(texte).message || texte; } catch (e) { /* texte brut */ }
-      throw new Error(message);
+      throw new Error(messageAmical(message));
     }
     return texte ? JSON.parse(texte) : true;
   }
@@ -246,7 +268,7 @@
     const txt = await r.text();
     let d;
     try { d = JSON.parse(txt); } catch (e) { throw new Error('Réponse illisible du serveur.'); }
-    if (!r.ok) throw new Error((d && (d.message || d.error_description)) || 'Erreur ' + r.status);
+    if (!r.ok) throw new Error(messageAmical((d && (d.message || d.error_description)) || 'Erreur ' + r.status));
     return d;
   }
 
