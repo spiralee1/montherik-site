@@ -195,9 +195,12 @@
       verif = String(Date.now()) + Math.random().toString(36).slice(2);
     }
     ecrire('montherik.verif', verif);
-    const defi = base64UrlDeHex(window.sha256Hex(verif));
+    let defi = '';
+    try {
+      if (window.sha256Hex) defi = base64UrlDeHex(window.sha256Hex(verif));
+    } catch (e) { defi = ''; }
     const cible = SUPABASE.url + '/auth/v1/authorize?provider=google' +
-      '&code_challenge=' + defi + '&code_challenge_method=S256' +
+      (defi ? '&code_challenge=' + defi + '&code_challenge_method=S256' : '') +
       '&redirect_to=' + encodeURIComponent(urlRetour());
     location.href = cible;
   }

@@ -238,7 +238,11 @@
   /* ── connexion Google (équipe Montherik) ────────────────────────────────── */
   $('btn-google-direction').addEventListener('click', function () {
     $('message-connexion').textContent = '';
-    P.Auth.connexionGoogle();
+    try {
+      P.Auth.connexionGoogle();
+    } catch (e) {
+      $('message-connexion').textContent = 'Impossible de lancer la connexion : ' + e.message;
+    }
   });
   $('btn-ancien-pin').addEventListener('click', function (e) {
     e.preventDefault();

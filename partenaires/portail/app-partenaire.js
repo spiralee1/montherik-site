@@ -68,7 +68,11 @@
   }
   $('btn-google').addEventListener('click', function () {
     $('message-connexion').textContent = '';
-    P.Auth.connexionGoogle();
+    try {
+      P.Auth.connexionGoogle();
+    } catch (e) {
+      $('message-connexion').textContent = 'Impossible de lancer la connexion : ' + e.message;
+    }
   });
   $('btn-ancien-lien').addEventListener('click', function (e) {
     e.preventDefault();
