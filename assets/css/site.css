@@ -1497,3 +1497,25 @@ h2.phare__dit { margin:0 }
 
 .verifie code { font-size:12px; color:var(--azur-900); background:rgba(63,160,216,.1);
   padding:1px 5px; border-radius:5px; word-break:break-all }
+
+/* ══ accueil : typographie « partenaires » (Bricolage/Manrope, noir & bleu) + tableau défilant — ajout ══ */
+@font-face{font-family:'Bricolage';src:url(../typo/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Manrope';src:url(../typo/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+.accueil{font-family:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif}
+.accueil .entree__titre{font-family:'Bricolage','Trebuchet MS',system-ui,sans-serif;font-weight:800;
+  font-size:clamp(26px,3.6vw,44px);line-height:1.04;letter-spacing:-.032em;max-width:21ch;
+  text-wrap:balance;color:#0B2B45}
+.accueil .entree__titre em{font-style:normal;color:#12A5C9;display:block;margin-top:.12em;letter-spacing:-.028em}
+.accueil .prose h2{font-family:'Bricolage','Trebuchet MS',system-ui,sans-serif;font-weight:800;
+  font-size:clamp(23px,2.6vw,33px);line-height:1.12;letter-spacing:-.028em;max-width:26ch;
+  text-wrap:balance;color:#0B2B45}
+.accueil .prose h2 em{font-style:normal;color:#12A5C9}
+.accueil .prose h3{font-family:'Bricolage','Trebuchet MS',system-ui,sans-serif;font-weight:700;
+  font-size:clamp(18px,1.9vw,23px);letter-spacing:-.02em;line-height:1.26;color:#0B2B45}
+.accueil .prose h4{font-family:'Bricolage','Trebuchet MS',system-ui,sans-serif;font-weight:700;color:#0B2B45}
+.accueil .phare__dit{font-family:'Bricolage','Trebuchet MS',system-ui,sans-serif;font-weight:800;letter-spacing:-.028em}
+.accueil .phare__dit i{font-style:normal;color:#7FE3F5}
+.accueil .prose table{font-family:'Manrope','Segoe UI',system-ui,sans-serif;font-size:16px}
+.accueil .prose th{font-family:'Manrope','Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.03em}
+.accueil .comparatif__cadre{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.accueil .comparatif__cadre table{min-width:780px}
