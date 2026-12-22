@@ -1515,3 +1515,5 @@ h2.phare__dit { margin:0 }
 .accueil .comparatif__cadre tbody tr:nth-child(even) td{background:rgba(10,62,88,.035)}
 .accueil .comparatif__cadre tbody tr:nth-child(even) td:first-child{background:rgba(63,160,216,.1)}
 .accueil .comparatif__cadre td strong{font-weight:700}
+.accueil .phare__dit{font-family:'Bricolage','Trebuchet MS',system-ui,sans-serif;font-weight:800;letter-spacing:-.028em}
+.accueil .phare__dit i{font-style:normal;color:#12A5C9}
