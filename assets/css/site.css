@@ -544,6 +544,14 @@ body.menu-ouvert .panneau a{opacity:1;transform:none}
 .prose th{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--texte-pale);
   font-weight:400;padding-right:16px;white-space:nowrap}
 .prose code{font-size:13px;background:var(--azur-50);padding:2px 6px;border-radius:4px}
+/* page entreprise : niveaux de titres, filets de section et listes imbriquées */
+.prose h3{font-family:var(--voix);font-size:clamp(18px,1.9vw,23px);line-height:1.16;color:var(--encre);
+  margin-top:clamp(28px,3.4vw,42px);letter-spacing:-.015em}
+.prose h4{font-family:var(--voix);font-size:clamp(15.5px,1.55vw,18.5px);line-height:1.24;color:var(--encre);
+  margin-top:clamp(22px,2.7vw,30px)}
+.prose hr{border:0;border-top:1px solid var(--filet);margin:clamp(26px,3.2vw,38px) 0}
+.prose ul ul{margin-top:8px}
+.prose ul ul li::before{width:5px;height:5px;border-radius:50%;top:.62em;background:var(--azur-300)}
 
 /* ─────────────────────────── 7. LE MOUVEMENT ─────────────────────────── */
 [data-monter]{opacity:0;transform:translateY(26px);
