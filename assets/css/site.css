@@ -552,6 +552,23 @@ body.menu-ouvert .panneau a{opacity:1;transform:none}
 .prose hr{border:0;border-top:1px solid var(--filet);margin:clamp(26px,3.2vw,38px) 0}
 .prose ul ul{margin-top:8px}
 .prose ul ul li::before{width:5px;height:5px;border-radius:50%;top:.62em;background:var(--azur-300)}
+/* lisibilité : titres longs & tableau comparatif (ajout — rien n'est modifié ci-dessus) */
+.entree__titre{line-height:1.06;letter-spacing:-.012em;max-width:22ch}
+.entree__titre .l2{display:block;font-style:normal;color:var(--encre);font-size:.76em;
+  line-height:1.3;letter-spacing:0;margin-top:.24em;padding-left:0}
+.prose h2{line-height:1.24;letter-spacing:-.006em}
+.prose h3{line-height:1.3;letter-spacing:0}
+.prose h4{line-height:1.34}
+.prose table{font-size:15px}
+.prose th{font-size:12.5px;letter-spacing:.05em;white-space:normal;color:var(--encre);
+  padding:13px 14px;background:var(--azur-50)}
+.prose td{overflow-wrap:normal;word-break:normal;padding:13px 14px;line-height:1.56}
+.prose th,.prose td{border-bottom:1px solid rgba(10,62,88,.22);border-right:1px solid rgba(10,62,88,.1)}
+.prose tr th:last-child,.prose tr td:last-child{border-right:0}
+.prose tbody tr td:first-child{background:rgba(63,160,216,.06)}
+.prose tbody tr:nth-child(even) td{background:rgba(10,62,88,.035)}
+.prose tbody tr:nth-child(even) td:first-child{background:rgba(63,160,216,.1)}
+.prose thead th{border-bottom:1.5px solid rgba(10,62,88,.34)}
 
 /* ─────────────────────────── 7. LE MOUVEMENT ─────────────────────────── */
 [data-monter]{opacity:0;transform:translateY(26px);
