@@ -874,3 +874,21 @@ body.mode-apercu { padding-top: 25px; }
   .entree { padding-top: clamp(120px, 15vh, 150px); }
   .marque__mot { font-size: 17px; }
 }
+
+/* ── ajout : listes, tableaux défilants, titre long (règles ajoutées) ── */
+.entree__titre--long{font-size:clamp(28px,3.9vw,54px);max-width:26ch;line-height:1.06}
+.corps ul{list-style:none;margin-top:16px;padding-left:0}
+.corps li{position:relative;padding-left:22px;margin-top:14px;line-height:1.7}
+.corps li::before{content:'';position:absolute;left:0;top:.82em;width:8px;height:2px;background:var(--cyan)}
+.corps ul ul{margin-top:8px}
+.cadre-tableau{overflow-x:auto;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin-top:20px}
+.cadre-tableau table{width:100%;min-width:760px;border-collapse:collapse;font-family:var(--lecture);font-size:15px;line-height:1.55}
+.cadre-tableau th,.cadre-tableau td{padding:13px 15px;text-align:left;vertical-align:top;
+  border-bottom:1px solid rgba(11,43,69,.16);border-right:1px solid rgba(11,43,69,.08)}
+.cadre-tableau tr th:last-child,.cadre-tableau tr td:last-child{border-right:0}
+.cadre-tableau thead th{font-family:var(--lecture);font-size:12.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--nuit);background:var(--cyan-clair);border-bottom:1.5px solid rgba(11,43,69,.3)}
+.cadre-tableau tbody tr td:first-child{background:rgba(18,165,201,.07)}
+.cadre-tableau tbody tr:nth-child(even) td{background:rgba(11,43,69,.03)}
+.cadre-tableau tbody tr:nth-child(even) td:first-child{background:rgba(18,165,201,.11)}
+.cadre-tableau td strong{font-weight:800;color:var(--nuit)}
