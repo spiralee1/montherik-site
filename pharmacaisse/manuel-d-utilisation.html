@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuel d'utilisation · PharmaCaisse POS</title>
+<meta name="description" content="Manuel d'utilisation de PharmaCaisse POS — 3 PDF téléchargeables : Terminal point de vente, Branche propriétaire et Branche entreprise. Écrit à partir du code source, chapitre par chapitre.">
+<link rel="canonical" href="https://montherik.com/pharmacaisse/manuel-d-utilisation.html">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Montherik Software">
+<meta property="og:locale" content="fr_CD">
+<meta property="og:title" content="Manuel d'utilisation · PharmaCaisse POS">
+<meta property="og:description" content="Trois PDF de référence pour PharmaCaisse POS — Terminal point de vente, Branche propriétaire, Branche entreprise — écrits à partir du code source de la v3.4.2.">
+<meta property="og:image" content="https://montherik.com/assets/medias/maquette-stockia.jpg">
+<meta property="og:url" content="https://montherik.com/pharmacaisse/manuel-d-utilisation.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/montherik-logo-512.png">
+<link rel="preload" href="assets/typo/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/typo/InstrumentSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=03bf397a">
+<script type="application/ld+json">
+{
+  "@type": "WebPage",
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Montherik Software",
+    "url": "https://montherik.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Montherik Software",
+    "url": "https://montherik.com/"
+  },
+  "@context": "https://schema.org",
+  "name": "Manuel d'utilisation · PharmaCaisse POS",
+  "description": "Trois PDF de référence pour PharmaCaisse POS — Terminal point de vente, Branche propriétaire, Branche entreprise.",
+  "url": "https://montherik.com/pharmacaisse/manuel-d-utilisation.html"
+}
+</script>
+<style>
+  .manuel-pdfs { display: grid; gap: 22px; margin-top: 26px; }
+  .manuel-pdf { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+    background: rgba(255,255,255,.9); border: 1px solid rgba(63,160,216,.26); border-radius: 20px;
+    padding: clamp(20px,2.6vw,30px) clamp(20px,2.6vw,32px);
+    box-shadow: 0 18px 40px -30px rgba(10,62,88,.5); transition: transform .5s var(--sortie), box-shadow .5s var(--sortie); }
+  .manuel-pdf:hover { transform: translateY(-3px); box-shadow: 0 30px 60px -36px rgba(10,62,88,.55); }
+  .manuel-pdf__etiquette { display:inline-flex; align-items:center; gap:8px; font-size:10.5px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--azur-700); font-weight:600; margin-bottom:10px; }
+  .manuel-pdf h3 { font-family:var(--voix); font-size:clamp(20px,2.2vw,29px); line-height:1.14; letter-spacing:-.015em; color:var(--encre); margin:0 0 8px; }
+  .manuel-pdf p { font-size:14.6px; line-height:1.6; color:var(--texte-doux); margin:0; max-width:62ch; }
+  .manuel-pdf__meta { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; font-size:11.5px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--texte-pale); }
+  .manuel-pdf__meta span b { color:var(--encre); }
+  .manuel-pdf__action { display:flex; flex-direction:column; gap:10px; align-items:stretch; min-width:210px; }
+  .manuel-pdf__action .bouton { justify-content:center; }
+  .manuel-pdf__action small { font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--texte-pale); text-align:center; }
+  .manuel-pdf__code { font-size:10.5px; letter-spacing:.06em; color:var(--texte-pale); text-align:center; margin-top:6px; word-break:break-all; }
+  .manuel-note { display:flex; gap:14px; align-items:flex-start; background:var(--nuage); border:1px solid var(--filet); border-radius:14px; padding:16px 18px; margin-top:24px; }
+  .manuel-note svg { width:20px; height:20px; flex:0 0 auto; margin-top:2px; color:var(--azur-700); }
+  .manuel-note p { font-size:14.6px; line-height:1.6; color:var(--texte-doux); margin:0; }
+  .manuel-note strong { color:var(--encre); }
+  @media (max-width:820px){ .manuel-pdf { grid-template-columns: 1fr; } .manuel-pdf__action { min-width:0; flex-direction:row; align-items:center; flex-wrap:wrap; } .manuel-pdf__action small { flex:1 1 100%; } }
+</style>
+</head>
+<body>
+
+<header class="barre">
+  <a class="marque" href="../" aria-label="Montherik Software — accueil">
+    <svg class="marque__sceau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="#3FA0D8" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="252 28" transform="rotate(128 50 50)"/><text x="50" y="53" text-anchor="middle" dominant-baseline="central" fill="#0A3E58" font-family="Instrument Serif, Georgia, serif" font-size="46" font-style="italic">M</text><circle cx="50" cy="7" r="4.6" fill="#3FA0D8"/></svg>
+    <span><span class="marque__mot">Montherik<i>.</i></span><span class="marque__sous">Software · Kinshasa</span></span>
+  </a>
+  <nav class="barre__nav" aria-label="Navigation principale">
+        <a class="barre__lien" href="../#pourquoi">Pourquoi nous</a>
+        <a class="barre__lien" href="../#comparatif">Comparatif</a>
+        <a class="barre__lien" href="../#ecosysteme">Solutions</a>
+        <a class="barre__lien" href="../#tarifs">Tarifs</a>
+        <a class="barre__lien" href="../#faq">Questions</a>
+        <a class="barre__lien barre__lien--branche" href="./terminal-point-de-vente.html">Terminal POS</a>
+        <a class="barre__lien barre__lien--branche" href="./branche-proprietaire.html">Propriétaire</a>
+        <a class="barre__lien barre__lien--branche" href="./branche-entreprise.html">Entreprise</a>
+        <a class="barre__lien" href="./manuel-d-utilisation.html" aria-current="page">Manuel</a>
+        <a class="barre__lien" href="../contact.html">Contact</a>
+  </nav>
+  <a class="barre__appel" href="../contact.html">Nous écrire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<div class="panneau">
+  <a href="../#pourquoi">Pourquoi nous<small>La référence incontournable des pharmaciens</small></a>
+  <a href="../#comparatif">Comparatif<small>PharmaCaisse face aux autres solutions en RDC</small></a>
+  <a href="../#ecosysteme">Solutions<small>PharmaCaisse POS &amp; Enterprise · D.D- Spirity</small></a>
+  <a href="./terminal-point-de-vente.html">Terminal point de vente<small>La branche pour l'officine indépendante</small></a>
+  <a href="./branche-proprietaire.html">Branche propriétaire<small>20,99 $ / pharmacie + 9,00 $ par nouvelle pharmacie</small></a>
+  <a href="./branche-entreprise.html">Branche entreprise<small>Chaînes, cliniques &amp; dépôts · 5 sites inclus</small></a>
+  <a href="./manuel-d-utilisation.html">Manuel d'utilisation<small>Les 3 PDF de référence — terminal POS, propriétaire, entreprise</small></a>
+  <a href="../#tarifs">Tarifs<small>Sans frais cachés, sans facturation par poste</small></a>
+  <a href="../#faq">Questions fréquentes<small>Réponses aux pharmaciens &amp; décideurs</small></a>
+  <a href="../contact.html">Contact<small>Obtenir ou activer une licence</small></a>
+  <div class="panneau__pied">Kinshasa, République démocratique du Congo<br>WhatsApp +243 983 009 563<br>Heure de l'atelier : <span data-heure>—</span></div>
+</div>
+
+<section class="section bande--1" style="padding-top:calc(var(--barre) + clamp(24px,4vw,52px));padding-bottom:0">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__arc bande__arc--3"></span><span class="bande__halo bande__halo--a"></span><span class="bande__halo bande__halo--b"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="produit-tete">
+      <div>
+        <div class="produit-fil" data-monter>
+          <a href="../">Accueil</a><span>·</span><a href="./">PharmaCaisse POS</a><span>·</span><span>Manuel d'utilisation</span>
+        </div>
+        <div class="phare" data-ligne>
+          <div class="phare__filet"></div>
+          <span class="etiquette" style="margin-bottom:14px;display:inline-block">Manuel d'utilisation</span>
+          <h1 class="phare__dit">Chaque écran,<br><i>chaque geste.</i></h1>
+        </div>
+        <p class="chapo" data-monter data-rang="1">Trois PDF de référence — Terminal point de vente, Branche Propriétaire, Branche Entreprise — écrits à partir du code source de la version livrée v3.4.2, sans recette ni raccourci. Le manuel décrit ce que l'application fait vraiment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--nuage">
+  <div class="section__page">
+    <h2 class="etiquette" style="margin-bottom:16px">Les 3 manuels de référence</h2>
+    <p class="chapo" style="max-width:62ch">Chaque branche a son manuel. Choisissez celui de votre usage — les trois décrivent la même application, avec le vocabulaire propre à chaque branche.</p>
+
+    <div class="manuel-pdfs">
+
+      <article class="manuel-pdf" data-monter>
+        <div>
+          <span class="manuel-pdf__etiquette">Branche standard · Terminal point de vente</span>
+          <h3>Le manuel de l'officine indépendante</h3>
+          <p>Le manuel pour la pharmacie au comptoir : caisse, stock FEFO, patients, rapports PDF et configuration — les 6 menus de l'application, dans l'ordre où on les utilise.</p>
+          <div class="manuel-pdf__meta"><span><b>18 pages</b></span><span><b>11 chapitres</b></span><span><b>Version livrée</b> v3.4.2</span></div>
+        </div>
+        <div class="manuel-pdf__action">
+          <a class="bouton bouton--plein" href="assets/pdfs/manuel-terminal-point-de-vente.pdf" download>Télécharger le PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 11.5L12 17l5.5-5.5M5 21h14"/></svg></a>
+          <small>PDF · 18 pages · 114 Ko</small>
+          <span class="manuel-pdf__code">manuel-terminal-point-de-vente.pdf</span>
+        </div>
+      </article>
+
+      <article class="manuel-pdf" data-monter data-rang="1">
+        <div>
+          <span class="manuel-pdf__etiquette">Branche propriétaire · 20,99 $ / pharmacie</span>
+          <h3>Le manuel du propriétaire de pharmacies</h3>
+          <p>Le manuel pour les officines qui achètent leur licence en toute responsabilité : modèle, activation, déploiement multi-pharmacies, administration quotidienne et checklist.</p>
+          <div class="manuel-pdf__meta"><span><b>8 pages</b></span><span><b>5 chapitres</b></span><span><b>20,99 $</b> + 9,00 $ / nouvelle pharmacie</span></div>
+        </div>
+        <div class="manuel-pdf__action">
+          <a class="bouton bouton--plein" href="assets/pdfs/manuel-branche-proprietaire.pdf" download>Télécharger le PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 11.5L12 17l5.5-5.5M5 21h14"/></svg></a>
+          <small>PDF · 8 pages · 68 Ko</small>
+          <span class="manuel-pdf__code">manuel-branche-proprietaire.pdf</span>
+        </div>
+      </article>
+
+      <article class="manuel-pdf" data-monter data-rang="2">
+        <div>
+          <span class="manuel-pdf__etiquette">Branche entreprise · 5 sites inclus</span>
+          <h3>Le manuel de la chaîne, de la clinique et du dépôt</h3>
+          <p>Le manuel pour les réseaux : le mécanisme 3-états (masqué → observation → actif), le tour de contrôle, le dépôt central FEFO, les assurances, la gouvernance OHADA — chaque fonctionnalité dite livrée ou en route, sans mensonge.</p>
+          <div class="manuel-pdf__meta"><span><b>11 pages</b></span><span><b>7 chapitres</b></span><span><b>49,99 $</b>/mois · 499,99 $/an · 5 sites inclus</span></div>
+        </div>
+        <div class="manuel-pdf__action">
+          <a class="bouton bouton--plein" href="assets/pdfs/manuel-branche-entreprise.pdf" download>Télécharger le PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 11.5L12 17l5.5-5.5M5 21h14"/></svg></a>
+          <small>PDF · 11 pages · 74 Ko</small>
+          <span class="manuel-pdf__code">manuel-branche-entreprise.pdf</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="manuel-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <p><strong>Lecture recommandée :</strong> ouvrez le PDF après l'installation. Les trois manuels reflètent la version <strong>v3.4.2</strong> — si votre version est différente, contactez-nous pour une mise à jour. Les PDF sont 100 % hors-ligne : vous les gardez, vous les imprimez, vous les partagez avec vos vendeuses.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bande--2">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__arc bande__arc--3"></span><span class="bande__halo bande__halo--a"></span><span class="bande__halo bande__halo--b"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="phare" data-ligne>
+      <div class="phare__filet"></div>
+      <h2 class="phare__dit" style="font-size:clamp(26px,3.4vw,44px)">Ce que contient chaque manuel</h2>
+    </div>
+    <div class="coord" style="margin-top:26px">
+      <div class="coord__ligne">
+        <dt>Terminal point de vente</dt>
+        <dd>18 pages · 11 chapitres<small>Introduction · Démarrage &amp; sécurisation · Accueil · Caisse · Stock · Historique · Patients · Réglages · Sécurité &amp; données · Rapports &amp; sauvegarde · FAQ</small></dd>
+      </div>
+      <div class="coord__ligne">
+        <dt>Branche propriétaire</dt>
+        <dd>8 pages · 5 chapitres<small>Le modèle propriétaire · Activation &amp; licences · Déploiement multi-pharmacies · Administration quotidienne · Checklist &amp; FAQ propriétaire</small></dd>
+      </div>
+      <div class="coord__ligne">
+        <dt>Branche entreprise</dt>
+        <dd>11 pages · 7 chapitres<small>La branche Entreprise · Ce qui fonctionne aujourd'hui · Tour de contrôle · Dépôt central &amp; transferts FEFO · Tiers-payant &amp; assurances · RBAC &amp; gouvernance OHADA · Déploiement &amp; FAQ entreprise</small></dd>
+      </div>
+      <div class="coord__ligne">
+        <dt>Pourquoi ces trois PDF</dt>
+        <dd>Un manuel par usage, pas un seul document trop chargé<small>Le même écran décrit 3 fois — une fois par profil d'usage. Vous ne lisez que le vôtre, en français simple.</small></dd>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bande--3">
+  <div class="bande__decor" aria-hidden="true"><span class="bande__arc bande__arc--1"></span><span class="bande__arc bande__arc--2"></span><span class="bande__arc bande__arc--3"></span><span class="bande__halo bande__halo--a"></span><span class="bande__halo bande__halo--b"></span><span class="bande__points"></span></div>
+  <div class="section__page">
+    <div class="deux">
+      <div class="phare" data-ligne>
+        <div class="phare__filet"></div>
+        <h2 class="phare__dit" style="font-size:clamp(26px,3.4vw,44px)">Écrit à partir du code.<br><i>Rien ne se devine.</i></h2>
+      </div>
+      <div class="corps" data-monter>
+        <p>Chaque fonctionnalité, chaque champ et chaque date du manuel provient du code source de la version livrée — pas d'une liste marketing, pas d'une promesse ancienne.</p>
+        <p>Si une fonctionnalité n'existe pas dans le code, elle n'apparaît pas dans le manuel. Si elle est annoncée sans être livrée, elle porte le mot <strong>« en route »</strong> à côté. C'est la seule façon de garantir que le manuel reste juste.</p>
+        <p>La branche entreprise est claire à ce sujet : chaque chapitre distingue les fonctionnalités <strong>livrées</strong> (vérifiées dans la v3.4.2) des fonctionnalités <strong>en route</strong> (annoncées, pas encore livrées). Aucune promesse non livrée ne se cache derrière un chapitre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bande--4">
+  <div class="section__page">
+    <div class="phare" data-ligne>
+      <div class="phare__filet"></div>
+      <h2 class="phare__dit">Le manuel qui répond,<br><i>dès la première lecture.</i></h2>
+    </div>
+    <p class="chapo" data-monter style="margin-top:18px;color:rgba(255,255,255,.86)">Trois PDF téléchargeables gratuitement. En cas de doute, contactez-nous — WhatsApp ou email — nous répondons du mardi au samedi.</p>
+    <p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap" data-monter>
+      <a class="bouton bouton--plein" href="assets/pdfs/manuel-terminal-point-de-vente.pdf" download>Télécharger Terminal POS</a>
+      <a class="bouton bouton--blanc" href="../contact.html">Poser une question</a>
+    </p>
+    <div class="suite">
+      <a class="suite__lien" href="./terminal-point-de-vente.html"><span><small>Branche</small>Terminal point de vente</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></span></a>
+      <a class="suite__lien" href="./branche-proprietaire.html"><span><small>Branche</small>Branche propriétaire</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></span></a>
+      <a class="suite__lien" href="./branche-entreprise.html"><span><small>Branche</small>Branche entreprise</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="pied__inner">
+    <span>© <span id="annee">2026</span> Montherik Software · Kinshasa, RDC</span>
+    <span class="pied__liens">
+      <a href="../telecharger.html">Télécharger PharmaCaisse POS</a>
+      <a href="./terminal-point-de-vente.html">Terminal point de vente</a>
+      <a href="./branche-proprietaire.html">Branche propriétaire</a>
+      <a href="./branche-entreprise.html">Branche entreprise</a>
+      <a href="./manuel-d-utilisation.html">Manuel d'utilisation</a>
+      <a href="../partenaires/">Nos partenaires</a>
+      <a href="../faq.html">Questions fréquentes</a>
+      <a href="../liens.html">Nos liens</a>
+      <a href="../contact.html">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script src="assets/js/versions.js?v=8bcf884d"></script>
+<script src="assets/js/site.js?v=c011288b"></script>
+<script>document.getElementById('annee').textContent = new Date().getFullYear();</script>
+</body>
+</html>
